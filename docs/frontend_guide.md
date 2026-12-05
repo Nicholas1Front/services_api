@@ -1,0 +1,560 @@
+# Frontend Guide
+
+> **Projeto:** Service API  
+> **Objetivo:** Definir a organização, os padrões técnicos e a direção visual do frontend antes do início da implementação.
+
+Este documento deve ser consultado antes de criar ou alterar componentes, páginas, hooks, chamadas HTTP ou estilos. A implementação será incremental: primeiro a base da aplicação, depois autenticação e layout, e então os módulos.
+
+---
+
+## 1. Direção visual e experiência
+
+A interface seguirá uma linha **minimalista, limpa e funcional**, inspirada em ferramentas como Linear. A prioridade é facilitar o uso diário sem excesso de elementos visuais.
+
+### Princípios
+
+- Interface clara, com hierarquia visual fácil de entender.
+- Poucas cores; cores de destaque usadas com intenção.
+- Espaçamentos consistentes e componentes compactos, sem sacrificar legibilidade.
+- Bordas discretas e sombras apenas quando ajudarem a separar áreas.
+- Ícones simples e consistentes.
+- Evitar gradientes, animações decorativas, excesso de cards e gráficos sem utilidade.
+- Estados de carregamento, vazio e erro devem fazer parte do desenho de cada tela.
+- Layout responsivo: desktop como experiência principal, mas utilizável em telas menores.
+
+### Tema e paleta
+
+- Tema inicial: **claro**.
+- Fundo geral: branco ou cinza muito claro.
+- Superfícies: branco, com bordas suaves.
+- Texto principal: cinza muito escuro; texto secundário em cinza médio.
+- Cor primária: azul discreto, reservado para ações principais, links e foco.
+- Estados: cores semânticas moderadas para sucesso, alerta, erro e informação.
+- Preparar tokens CSS para permitir tema escuro futuramente, sem implementar alternância de tema na primeira etapa.
+
+Não espalhar valores hexadecimais diretamente pelos componentes. Usar tokens semânticos definidos no CSS.
+
+### Estrutura visual da aplicação
+
+- **Sidebar:** navegação principal à esquerda, com opção de recolher e comportamento de drawer em telas pequenas.
+- **Header:** título ou breadcrumb da página e ações contextuais; manter altura compacta.
+- **Área principal:** conteúdo com largura e espaçamento consistentes.
+- **Navegação:** Dashboard, Services, Tasks, Notes e Users. A exibição dos itens deverá respeitar as permissões do usuário.
+- **Conteúdo:** tabelas e listas serão preferidas a grades de cards quando apresentarem dados operacionais. Cards serão usados para indicadores ou agrupamentos que realmente precisem deles.
+
+### Comportamento e acessibilidade
+
+- Ações destrutivas devem pedir confirmação.
+- Formulários devem apresentar erros próximos aos campos.
+- Botões precisam indicar estados de carregamento e evitar envios duplicados.
+- Elementos interativos devem ter rótulos acessíveis, foco visível e suporte a teclado.
+- Não usar `window.alert` ou `window.confirm`; usar componentes de diálogo/toast.
+- Não depender somente de cor para comunicar status.
+
+---
+
+## 2. Stack do frontend
+
+A aplicação já utiliza React, TypeScript e Vite. As seguintes ferramentas serão adotadas para completar a base:
+
+| Tecnologia | Responsabilidade |
+| --- | --- |
+| React | Construção da interface |
+| TypeScript | Tipagem estática |
+| Vite | Desenvolvimento e build |
+| Tailwind CSS | Estilização utilitária |
+| shadcn/ui | Componentes de interface acessíveis e customizáveis |
+| Lucide React | Ícones |
+| React Router | Rotas e navegação |
+| Axios | Comunicação HTTP com a API |
+| TanStack Query | Cache, sincronização e mutations de dados remotos |
+
+As dependências ainda não instaladas deverão ser adicionadas quando iniciarmos a implementação. Não assumir que um pacote já está disponível apenas por estar descrito neste guia.
+
+### Princípio de uso das bibliotecas
+
+- Tailwind será a ferramenta principal de estilo.
+- shadcn/ui será usado como base para componentes comuns, com ajustes visuais para manter a identidade minimalista.
+- Não criar uma camada de abstração própria para cada componente da biblioteca.
+- React Router cuidará da navegação; não implementar roteamento manual com condicionais.
+- TanStack Query cuidará do estado remoto; não duplicar os mesmos dados em `useState`.
+- Axios ficará centralizado em uma instância compartilhada.
+
+---
+
+## 3. Estrutura de diretórios
+
+A estrutura será organizada por responsabilidade global e por módulo de negócio. Cada módulo concentra suas páginas, chamadas à API, hooks, tipos e componentes específicos.
+
+```text
+frontend/
+└── src/
+    ├── app/
+    │   ├── providers/
+    │   │   └── query-provider.tsx
+    │   └── router.tsx
+    │
+    ├── api/
+    │   ├── axios.ts
+    │   └── api-error.ts
+    │
+    ├── assets/
+    │
+    ├── components/
+    │   ├── layout/
+    │   │   ├── app-layout.tsx
+    │   │   ├── app-sidebar.tsx
+    │   │   ├── app-header.tsx
+    │   │   └── page-container.tsx
+    │   └── ui/
+    │       └── componentes-base/
+    │
+    ├── hooks/
+    │   └── use-auth.ts
+    │
+    ├── modules/
+    │   ├── auth/
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── hooks/
+    │   │   ├── pages/
+    │   │   └── types/
+    │   ├── dashboard/
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── hooks/
+    │   │   ├── pages/
+    │   │   └── types/
+    │   ├── services/
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── hooks/
+    │   │   ├── pages/
+    │   │   └── types/
+    │   ├── tasks/
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── hooks/
+    │   │   ├── pages/
+    │   │   └── types/
+    │   ├── notes/
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── hooks/
+    │   │   ├── pages/
+    │   │   └── types/
+    │   └── users/
+    │       ├── api/
+    │       ├── components/
+    │       ├── hooks/
+    │       ├── pages/
+    │       └── types/
+    │
+    ├── styles/
+    │   └── globals.css
+    │
+    ├── types/
+    │   └── api.ts
+    │
+    ├── App.tsx
+    └── main.tsx
+```
+
+A estrutura é uma referência inicial, não uma obrigação de criar todos os diretórios vazios. Criar arquivos conforme cada módulo for implementado.
+
+### Responsabilidades
+
+- `app/`: configuração da aplicação, providers e rotas.
+- `api/`: configuração compartilhada do Axios e tratamento comum de erros HTTP.
+- `components/layout/`: estrutura visual compartilhada entre páginas.
+- `components/ui/`: componentes-base instalados/adaptados do shadcn/ui.
+- `hooks/`: hooks realmente compartilhados entre módulos, como autenticação.
+- `modules/<module>/api/`: funções que executam requisições HTTP daquele módulo.
+- `modules/<module>/hooks/`: hooks TanStack Query daquele módulo.
+- `modules/<module>/types/`: tipos e DTOs usados pelo módulo.
+- `modules/<module>/components/`: componentes exclusivos daquele módulo.
+- `modules/<module>/pages/`: páginas associadas às rotas.
+- `styles/`: tokens e estilos globais.
+
+Um componente só deve sair de um módulo e ir para `components/` quando for reutilizado por áreas diferentes. Evitar criar pastas ou abstrações sem necessidade concreta.
+
+---
+
+## 4. Fluxo da aplicação
+
+### Inicialização
+
+1. `main.tsx` importa os estilos globais e renderiza a aplicação.
+2. Os providers globais são configurados em `app/providers`.
+3. O `QueryClientProvider` disponibiliza o cache do TanStack Query.
+4. O React Router define as rotas públicas e privadas.
+5. A aplicação verifica se existe uma sessão/token válido conforme a estratégia de autenticação implementada.
+6. Usuários autenticados acessam o layout principal; usuários não autenticados são direcionados ao login.
+
+### Fluxo de autenticação
+
+A API atual disponibiliza:
+
+- `POST /auth/login`
+- `POST /auth/logout`
+
+O login retorna os dados de autenticação dentro do envelope `{ status, data }`. O frontend deverá tipar a resposta conforme o retorno real do backend, sem inventar propriedades.
+
+Fluxo esperado:
+
+1. Usuário informa email e senha.
+2. A página chama a mutation de login.
+3. Em caso de sucesso, os dados de autenticação são armazenados conforme a estratégia definida para o token.
+4. O estado do usuário autenticado é atualizado.
+5. O usuário é direcionado ao Dashboard.
+6. No logout, chamar o endpoint e descartar o token/dados locais, mesmo que a API informe apenas que o cliente deve descartar o access token.
+
+**Segurança:** não armazenar senha. A estratégia de persistência do access token deverá ser confirmada durante a implementação. Como a API atual trabalha com Bearer Token e não possui fluxo de refresh documentado, não assumir que existe renovação automática de sessão. Preferir uma solução com cookie `HttpOnly` se o backend evoluir para suportá-la; caso seja necessário persistir o token no cliente na primeira versão, documentar conscientemente o risco de exposição a XSS e limitar sua duração.
+
+### Fluxo de uma página com dados
+
+```text
+Page
+  │
+  ▼
+TanStack Query Hook
+  │
+  ▼
+API function (Axios)
+  │
+  ▼
+Backend REST API
+  │
+  ▼
+Response
+  │
+  ▼
+TanStack Query Cache
+  │
+  ▼
+Page / Components
+```
+
+A página não deverá importar Axios nem executar chamadas HTTP diretamente. Ela consome hooks do módulo.
+
+---
+
+## 5. Requisições HTTP com Axios
+
+Criar uma única instância em `src/api/axios.ts`.
+
+Responsabilidades dessa instância:
+
+- Definir a URL base da API por variável de ambiente do Vite, por exemplo `VITE_API_URL`.
+- Definir o header `Content-Type: application/json` quando aplicável.
+- Adicionar o access token no header `Authorization: Bearer <token>` quando existir.
+- Centralizar comportamentos comuns de erro HTTP.
+- Não registrar senhas, tokens ou headers de autorização em logs.
+
+Não criar uma instância Axios para cada módulo.
+
+### Separação entre API e hooks
+
+As funções de API devem ser pequenas e responsáveis somente pela requisição e pelo retorno tipado.
+
+Exemplo ilustrativo:
+
+```ts
+// modules/services/api/services.api.ts
+import { api } from "../../../api/axios";
+import type { Service } from "../types/service.types";
+
+export async function getServices(): Promise<Service[]> {
+  const response = await api.get<{ data: Service[] }>("/services");
+  return response.data.data;
+}
+```
+
+O formato acima é um exemplo. Antes de implementar cada função, conferir o endpoint, os parâmetros e o envelope de resposta real do backend. Não presumir que todas as rotas retornam exatamente o mesmo formato.
+
+### Variáveis de ambiente
+
+No Vite, variáveis acessíveis ao navegador devem possuir prefixo `VITE_`.
+
+Exemplo de variável local:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+Nunca colocar segredos, senhas, chaves privadas ou credenciais de banco em variáveis `VITE_*`, pois elas são incluídas no bundle do frontend.
+
+---
+
+## 6. TanStack Query: hooks, queries e mutations
+
+TanStack Query será responsável pelo estado dos dados vindos do servidor.
+
+### Queries
+
+Usar `useQuery` para operações de leitura:
+
+- listar serviços;
+- consultar detalhes de um serviço;
+- listar tarefas;
+- consultar notas;
+- carregar dashboard;
+- listar usuários.
+
+Cada query deverá possuir uma query key estável e específica.
+
+Exemplo:
+
+```ts
+export const serviceKeys = {
+  all: ["services"] as const,
+  lists: () => [...serviceKeys.all, "list"] as const,
+  detail: (id: string) => [...serviceKeys.all, "detail", id] as const,
+};
+```
+
+### Mutations
+
+Usar `useMutation` para operações que alteram dados:
+
+- criar;
+- atualizar;
+- excluir;
+- login/logout;
+- alterar status ou atribuição.
+
+Após uma mutation bem-sucedida, invalidar as queries relacionadas usando `queryClient.invalidateQueries`. Exemplo: criar ou atualizar uma tarefa deve atualizar a lista de tarefas e, quando aplicável, os dados do Dashboard e do serviço relacionado.
+
+Não atualizar o cache manualmente quando uma invalidação simples resolver o caso. Usar atualização otimista apenas se houver benefício claro de experiência e se o rollback estiver bem definido.
+
+### Organização dos hooks
+
+Os hooks ficam dentro do módulo responsável:
+
+```text
+modules/services/hooks/
+├── use-services.ts
+├── use-service.ts
+├── use-create-service.ts
+└── use-update-service.ts
+```
+
+Os nomes podem ser agrupados em menos arquivos quando isso deixar o módulo mais simples. Não criar um arquivo para cada hook por regra rígida.
+
+### Regras importantes
+
+- Não usar `useEffect` + Axios para substituir uma query.
+- Não copiar dados remotos para `useState` sem necessidade.
+- Configurar estados de loading, error e empty nas páginas.
+- Definir `staleTime` e `gcTime` conforme o tipo de dado, sem adicionar configurações globais complexas prematuramente.
+- Evitar refetch agressivo e chamadas duplicadas.
+- Query keys devem ser centralizadas por módulo para facilitar invalidação.
+
+---
+
+## 7. Types e contratos da API
+
+Os tipos do frontend devem representar os contratos reais da API, não os modelos internos do Prisma.
+
+Exemplo:
+
+```ts
+// modules/tasks/types/task.types.ts
+export type TaskStatus =
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "BLOCKED"
+  | "COMPLETED"
+  | "CANCELLED";
+
+export interface Task {
+  id: string;
+  title: string;
+  description: string;
+  status: TaskStatus;
+  serviceId: string;
+  creatorId: string;
+  assignedToId: string | null;
+  deliveryDate: string | null;
+}
+```
+
+Regras:
+
+- Preferir `type` para unions e composições; `interface` para objetos quando melhorar a leitura.
+- Criar tipos de request e response quando forem diferentes da entidade exibida.
+- Datas recebidas em JSON devem ser tratadas como strings ISO no frontend.
+- Campos opcionais e anuláveis devem refletir o contrato real (`?` não é a mesma coisa que `| null`).
+- Evitar `any`; usar `unknown` quando o formato ainda não for conhecido e tratar o valor antes de utilizá-lo.
+- Não duplicar tipos compartilhados em vários módulos.
+- Não tentar importar tipos do backend diretamente: frontend e backend são aplicações separadas. Manter contratos alinhados e atualizá-los conscientemente.
+
+---
+
+## 8. Componentes de interface
+
+shadcn/ui será a base para componentes genéricos. Os componentes adicionados ficam em `components/ui/`.
+
+Componentes que provavelmente serão úteis:
+
+| Componente | Uso |
+| --- | --- |
+| Button | Ações principais e secundárias |
+| Input / Textarea | Formulários |
+| Label | Identificação de campos |
+| Card | Indicadores e agrupamentos pontuais |
+| Dialog | Formulários em modal e confirmações |
+| Dropdown Menu | Ações contextuais |
+| Select | Filtros e seleção |
+| Table | Listagens tabulares |
+| Tabs | Alternância entre visões relacionadas |
+| Tooltip | Explicação curta de ícones/ações |
+| Skeleton | Carregamento |
+| Sonner | Toasts de feedback |
+| Sidebar | Navegação principal |
+
+Não é necessário instalar todos de uma vez. Adicionar somente os componentes exigidos pela etapa atual.
+
+### Componentes de negócio
+
+Componentes específicos, como `TaskStatusBadge`, `ServiceTable` ou `NoteEditor`, ficam dentro do módulo correspondente.
+
+Evitar componentes gigantes que concentrem página, formulário, chamadas HTTP e regras de negócio. Separar quando existir uma responsabilidade clara, sem fragmentar excessivamente a interface.
+
+---
+
+## 9. Styles e Tailwind CSS
+
+Tailwind será usado diretamente nos componentes para layout, espaçamento, tipografia, responsividade e estados.
+
+### Regras de estilo
+
+- Manter tokens globais em `styles/globals.css`.
+- Utilizar classes utilitárias para a maior parte dos estilos.
+- Evitar CSS separado para componentes simples.
+- CSS próprio será permitido quando houver necessidade real, como animações específicas ou estilos complexos que fiquem difíceis de expressar com utilitários.
+- Evitar valores arbitrários repetidos; transformar padrões recorrentes em tokens ou componentes.
+- Não misturar abordagens diferentes de estilização no mesmo componente sem necessidade.
+- Usar variantes consistentes para tamanhos, estados e intenções dos botões.
+
+### Tokens
+
+Definir tokens semânticos para:
+
+- background e foreground;
+- card/surface;
+- muted;
+- border e input;
+- primary e primary-foreground;
+- destructive;
+- ring/focus;
+- cores de status.
+
+Os componentes devem consumir tokens, não depender de uma cor específica aplicada diretamente em cada tela.
+
+### Responsividade
+
+- Sidebar fixa/recolhível no desktop.
+- Sidebar em drawer no mobile.
+- Tabelas devem possuir estratégia para telas estreitas: scroll horizontal controlado ou apresentação alternativa em lista.
+- Formulários devem ocupar a largura disponível sem ficarem excessivamente largos.
+- Evitar larguras e alturas fixas que quebrem em telas menores.
+
+---
+
+## 10. Icons
+
+Utilizar **Lucide React** como biblioteca única de ícones.
+
+Regras:
+
+- Importar somente os ícones utilizados.
+- Manter tamanhos consistentes, normalmente 16px ou 18px em ações e navegação.
+- Ícones de ação precisam de `aria-label` ou tooltip quando não houver texto visível.
+- Não misturar emojis, Font Awesome e outras bibliotecas de ícones na interface.
+- Evitar ícones decorativos em excesso; usar ícone quando ajudar a identificar uma ação ou seção.
+
+---
+
+## 11. Rotas e permissões
+
+As rotas serão centralizadas em `app/router.tsx`.
+
+Rotas previstas:
+
+| Rota | Página |
+| --- | --- |
+| `/login` | Login |
+| `/` | Redirecionamento para Dashboard |
+| `/dashboard` | Dashboard |
+| `/services` | Lista de serviços |
+| `/services/:id` | Detalhes do serviço |
+| `/tasks` | Lista de tarefas |
+| `/notes` | Lista de notas |
+| `/users` | Usuários |
+
+Acesso às páginas e itens da navegação deverá considerar o usuário autenticado e seu papel. Isso melhora a experiência, mas **não substitui a autorização do backend**. O backend continua sendo a fonte de verdade e deve validar cada operação.
+
+Se uma rota não for permitida, apresentar uma página/estado de acesso negado ou redirecionar conforme a regra definida. Não esconder apenas o botão e considerar a operação protegida.
+
+---
+
+## 12. Estados de interface e feedback
+
+Toda tela que carrega dados deverá considerar:
+
+- **Loading:** skeleton ou indicador discreto, preservando a estrutura para evitar saltos visuais.
+- **Error:** mensagem clara e ação de tentar novamente quando fizer sentido.
+- **Empty:** explicar que ainda não existem registros e, se permitido, oferecer a ação de criação.
+- **Success:** atualizar os dados e apresentar feedback breve quando a ação exigir confirmação visual.
+
+Para mutations, desabilitar o botão enquanto a operação estiver em andamento e evitar duplo envio. Erros retornados pela API devem ser convertidos em mensagens compreensíveis, sem expor stack traces ou detalhes internos.
+
+---
+
+## 13. Ordem de implementação
+
+O frontend será desenvolvido em etapas pequenas e verificáveis:
+
+1. **Base e dependências:** Tailwind, TanStack Query, Axios, React Router, shadcn/ui e Lucide React; configuração global e limpeza do template Vite.
+2. **Fundação visual:** tokens, tipografia, layout, sidebar, header e componentes-base necessários.
+3. **Autenticação:** login, estado de sessão, proteção de rotas e logout.
+4. **Dashboard:** integrar os endpoints existentes e apresentar serviços/tarefas por status.
+5. **Services:** listagem, criação/edição conforme endpoints existentes e página de detalhes.
+6. **Tasks:** listagem, filtros, detalhes e mutations de status/atribuição.
+7. **Notes:** listagem, criação, edição e exclusão.
+8. **Users:** listagem e ações permitidas pelo backend.
+9. **Revisão:** responsividade, acessibilidade, estados de erro/vazio/loading, lint e build.
+
+Cada etapa deverá ser revisada antes de iniciar a próxima. Não implementar telas com dados fictícios como se fossem integrações concluídas.
+
+---
+
+## 14. Definition of Done do frontend
+
+Uma etapa será considerada concluída quando:
+
+- [ ] A implementação respeitar a estrutura e os padrões deste guia.
+- [ ] Os contratos e endpoints utilizados forem conferidos no backend.
+- [ ] Não houver chamadas HTTP diretamente nas páginas/componentes.
+- [ ] Queries e mutations estiverem organizadas em hooks.
+- [ ] Tipos refletirem os contratos reais.
+- [ ] Loading, error e empty states estiverem tratados.
+- [ ] Layout estiver utilizável em desktop e mobile.
+- [ ] Elementos interativos tiverem foco visível e rótulos acessíveis.
+- [ ] Não houver erros de TypeScript.
+- [ ] Lint e build forem executados e aprovados.
+- [ ] A documentação for atualizada quando alguma decisão estrutural mudar.
+
+---
+
+## 15. Decisões que exigem atenção durante a implementação
+
+- Conferir os endpoints e os formatos de resposta reais antes de escrever as funções Axios.
+- Confirmar a forma de armazenamento do access token e a estratégia de expiração; a API atual não deve ser tratada como se já oferecesse refresh token ou cookie de sessão.
+- Confirmar a origem/URL da API em cada ambiente.
+- Manter a autorização no backend, usando as permissões do frontend apenas para adaptar a navegação e a experiência.
+- Adicionar bibliotecas e componentes somente quando forem necessários.
+- Priorizar a solução mais simples que mantenha o código legível e fácil de explicar.
+
+Este guia define a direção inicial. Mudanças serão feitas de forma consciente, documentadas e alinhadas com a evolução real do backend.

@@ -1,5 +1,15 @@
+import { BrowserRouter } from "react-router-dom";
+import { QueryProvider } from "@/app/providers/query-provider";
+import { AppRouter } from "@/app/router";
+
 function App() {
-  return <main className="min-h-svh" />;
+  return (
+    <QueryProvider>
+      <BrowserRouter>
+        <AppRouter />
+      </BrowserRouter>
+    </QueryProvider>
+  );
 }
 
 export default App;

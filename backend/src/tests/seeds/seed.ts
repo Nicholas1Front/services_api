@@ -191,8 +191,8 @@ const seed = async () => {
         description:
           "Conferir se as alterações em serviços e tarefas invalidam corretamente os dados do dashboard.",
         status: "BLOCKED",
-        creatorId: ids.admin,
-        assignedToId: ids.developer,
+        creatorId: admin.id,
+        assignedToId: developer.id,
         deliveryDate: addDays(1),
         observations: "Aguardando confirmação dos cenários de teste de integração.",
         roles: ["DEVELOPER", "QA"],

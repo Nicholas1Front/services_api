@@ -19,10 +19,7 @@ import {
 } from "../api/auth.api";
 import { AuthContext } from "./auth-context";
 import type { AuthContextValue } from "./auth-context";
-import type {
-  AuthUser,
-  LoginCredentials,
-} from "../types/auth.types";
+import type { LoginCredentials } from "../types/auth.types";
 
 const authKeys = {
   currentUser: ["auth", "current-user"] as const,

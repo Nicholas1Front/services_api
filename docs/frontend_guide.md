@@ -512,7 +512,24 @@ Cada etapa deverá ser revisada antes de iniciar a próxima. Não implementar te
 
 ---
 
-## 14. Definition of Done do frontend
+## 14. Estado atual da fundação
+
+A fundação técnica foi preparada em uma branch de trabalho. Já estão implementados:
+
+- Instância Axios compartilhada, tipos de envelopes/paginação e normalização de erros.
+- Access token em `sessionStorage` e envio automático do Bearer Token.
+- API de autenticação para login, perfil atual (`GET /users/me`) e logout.
+- `AuthProvider`, `useAuth` e `ProtectedRoute` com suporte a restrição por papel.
+- `QueryClient` e `QueryProvider`, integrados ao `App.tsx`.
+- React Router conectado; por enquanto, o roteador contém somente uma página-base vazia e o redirecionamento de rotas desconhecidas.
+- Tailwind CSS 4, tokens globais, Inter Variable e shadcn/ui inicializado.
+- Lucide React configurado como biblioteca de ícones. Importar os ícones necessários diretamente de `lucide-react`; não foi criada uma camada de ícones própria porque ela não agregaria valor nesta fase.
+
+Ainda não foram implementados a página visual de login, o layout autenticado, nem as telas dos módulos. Esses itens pertencem às próximas etapas e deverão consumir os serviços/hooks específicos de cada módulo.
+
+---
+
+## 15. Definition of Done do frontend
 
 Uma etapa será considerada concluída quando:
 

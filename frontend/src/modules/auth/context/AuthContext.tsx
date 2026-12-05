@@ -62,7 +62,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
   } = useMutation({
     mutationFn: loginRequest,
     onSuccess: (session) => {
-      queryClient.clear();
       setAccessToken(session.token);
       setToken(session.token);
       queryClient.setQueryData(authKeys.currentUser, session.user);
@@ -81,9 +80,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const login = useCallback(
     async (credentials: LoginCredentials) => {
+      queryClient.clear();
       await loginAsync(credentials);
     },
-    [loginAsync],
+    [loginAsync, queryClient],
   );
 
   const logout = useCallback(async () => {

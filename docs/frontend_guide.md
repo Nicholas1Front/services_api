@@ -524,7 +524,7 @@ A fundação técnica foi preparada em uma branch de trabalho. Já estão implem
 - Access token em `sessionStorage` e envio automático do Bearer Token.
 - API de autenticação para login, perfil atual (`GET /users/me`) e logout, conferida com os endpoints e envelopes reais do backend.
 - `AuthProvider`, `useAuth` e `ProtectedRoute` com suporte a restrição por papel.
-- Tela de login com validação HTML básica, estado de envio e exibição dos erros normalizados da API.
+- Tela de login com validação HTML básica, estado de envio, exibição dos erros normalizados da API e controle acessível para mostrar/ocultar a senha.
 - Tela inicial autenticada em `/dashboard`, consumindo `GET /dashboard` para exibir indicadores e registros recentes de serviços, tarefas e anotações conforme as permissões aplicadas no backend.
 - Logout na tela inicial; o token local é descartado mesmo quando a API não responde, conforme a implementação do backend.
 - `QueryClient` e `QueryProvider`, integrados ao `App.tsx`.

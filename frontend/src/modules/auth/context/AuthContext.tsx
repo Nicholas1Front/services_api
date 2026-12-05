@@ -56,7 +56,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
     staleTime: 30_000,
   });
 
-  const loginMutation = useMutation({
+  const {
+    mutateAsync: loginAsync,
+    isPending: isLoggingIn,
+  } = useMutation({
     mutationFn: loginRequest,
     onSuccess: (session) => {
       queryClient.clear();
@@ -78,9 +81,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const login = useCallback(
     async (credentials: LoginCredentials) => {
-      await loginMutation.mutateAsync(credentials);
+      await loginAsync(credentials);
     },
-    [loginMutation],
+    [loginAsync],
   );
 
   const logout = useCallback(async () => {
@@ -100,14 +103,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
       user: currentUserQuery.data ?? null,
       isAuthenticated: Boolean(token),
       isLoading: Boolean(token) && currentUserQuery.isPending,
-      loginMutation.isPending,
+      isLoggingIn,
       login,
       logout,
     }),
     [
       currentUserQuery.data,
       currentUserQuery.isPending,
-      isLoggingIn: loginMutation.isPending,
+      isLoggingIn,
       token,
       login,
       logout,

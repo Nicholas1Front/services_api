@@ -552,6 +552,87 @@ Uma etapa será considerada concluída quando:
 - [ ] Lint e build forem executados e aprovados.
 - [ ] A documentação for atualizada quando alguma decisão estrutural mudar.
 
+
+## 17. Processo de design e pasta `/design`
+
+A partir desta etapa, o projeto terá uma área própria para decisões visuais e de experiência do usuário. A pasta `/design` será a referência para layout, identidade visual, padrões de interação e modelos aprovados das telas. O objetivo é separar a exploração de design da implementação do frontend, evitando que decisões visuais importantes sejam tomadas improvisadamente durante a escrita dos componentes.
+
+### Direção visual aprovada
+
+A direção escolhida para o `services_api` é **Dark Technical**, com **densidade de informação equilibrada** e abordagem minimalista.
+
+- **Dark Technical:** aparência de ferramenta profissional de trabalho, com referências visuais a produtos técnicos e ferramentas de produtividade, sem copiar interfaces existentes.
+- **Densidade equilibrada:** mostrar informação suficiente para executar tarefas com eficiência, mantendo respiro visual e leitura confortável. Evitar tanto telas vazias quanto excesso de informação compactada.
+- **Minimalismo funcional:** cada elemento deve ter uma função clara. Evitar decoração gratuita, gradientes chamativos, sombras pesadas, excesso de cards e gráficos sem utilidade.
+- **Identidade consistente:** cores, tipografia, espaçamentos, bordas, ícones e estados devem seguir decisões compartilhadas entre as telas.
+- **Tema escuro fixo:** manter o tema escuro como padrão único, sem implementar alternância light/dark.
+
+A direção visual não deve ser interpretada como obrigação de usar preto absoluto, azul em todos os elementos ou reproduzir literalmente Linear, GitHub ou qualquer outra ferramenta. Referências servem para orientar qualidade e linguagem visual; o resultado deve ter identidade própria.
+
+### Ferramentas e responsabilidades
+
+O processo de design utilizará duas ferramentas integradas ao fluxo de trabalho:
+
+- **Product Design:** estruturar o problema, levantar requisitos e estados da interface, mapear fluxos, avaliar hierarquia e usabilidade e revisar propostas antes da implementação.
+- **MagicPath:** explorar e produzir propostas visuais de telas e componentes, iterar sobre layout e estilo e preparar modelos para avaliação.
+
+As ferramentas apoiam o processo, mas não substituem a validação das regras reais do produto. Toda proposta deve respeitar os contratos do backend, permissões, dados disponíveis e tarefas que o usuário realmente precisa executar.
+
+### Fluxo obrigatório antes de implementar uma tela
+
+1. **Entender a tela:** definir objetivo, público, ações principais, dados disponíveis, permissões e estados necessários.
+2. **Definir experiência:** mapear hierarquia, navegação, comportamento responsivo e estados de loading, vazio, erro, sucesso e acesso negado quando aplicável.
+3. **Explorar visualmente:** criar e iterar propostas no MagicPath com apoio da análise de UX do Product Design.
+4. **Revisar e aprovar:** avaliar clareza, consistência com a direção Dark Technical, densidade equilibrada, acessibilidade e aderência às regras do backend.
+5. **Registrar em `/design`:** guardar a proposta aprovada, referências úteis, decisões e observações de implementação. Identificar claramente rascunhos e versões aprovadas.
+6. **Implementar:** somente depois da aprovação visual, transformar o modelo em componentes React, TypeScript e Tailwind, reutilizando a stack e os componentes existentes.
+7. **Comparar e validar:** conferir a implementação contra o modelo aprovado, corrigir diferenças relevantes e executar lint/build.
+
+Não é necessário criar uma especificação extensa para cada ajuste pequeno. O nível de documentação deve ser proporcional à complexidade da tela, mas decisões visuais que afetem outras áreas devem ser registradas.
+
+### Organização da pasta `/design`
+
+Estrutura inicial:
+
+```text
+design/
+├── README.md
+├── design-system/
+│   └── README.md
+├── references/
+│   └── README.md
+└── screens/
+    ├── login/
+    │   └── README.md
+    └── dashboard/
+        └── README.md
+```
+
+Responsabilidades:
+
+- `design/README.md`: processo, direção visual, ferramentas e organização geral.
+- `design/design-system/`: decisões compartilhadas de cores, tipografia, espaçamento, bordas, componentes e estados. Registrar tokens aprovados sem duplicar desnecessariamente os tokens implementados em `globals.css`.
+- `design/references/`: referências visuais e observações sobre o que deve ou não ser aproveitado.
+- `design/screens/<screen>/`: objetivo, conteúdo, hierarquia, interações, estados e artefatos da tela correspondente.
+
+Quando fizer sentido, cada tela poderá conter imagens exportadas (`wireframe.png`, `mockup.png`), link para protótipo e notas de revisão. Arquivos-fonte pesados ou editáveis devem permanecer preferencialmente na ferramenta de design; o repositório deve guardar os artefatos necessários para consulta e implementação, além dos links correspondentes.
+
+### Critérios de revisão visual
+
+Antes de aprovar um design, verificar:
+
+- A ação principal da tela está evidente?
+- A hierarquia visual permite entender a tela rapidamente?
+- A quantidade de informação está equilibrada para uso frequente?
+- Há consistência com a direção Dark Technical e com as demais telas?
+- Os estados de loading, erro, vazio e permissões foram considerados?
+- A proposta funciona em desktop e em larguras menores?
+- Contraste, foco, teclado e rótulos acessíveis foram considerados?
+- O design representa dados e operações que realmente existem no backend?
+- O layout evita padrões genéricos de template e elementos decorativos sem propósito?
+
+O guia continua sendo a referência técnica da implementação. A pasta `/design` passa a ser a referência visual e de experiência; em caso de divergência, registrar a decisão e atualizar os dois lados antes de seguir.
+
 ---
 
 ## 16. Decisões que exigem atenção durante a implementação

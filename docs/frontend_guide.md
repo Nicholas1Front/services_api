@@ -109,7 +109,8 @@ frontend/
     │   │   ├── components/
     │   │   │   └── ProtectedRoute.tsx
     │   │   ├── context/
-    │   │   │   └── AuthContext.tsx
+    │   │   │   ├── AuthContext.tsx
+    │   │   │   └── auth-context.ts
     │   │   ├── hooks/
     │   │   │   └── useAuth.ts
     │   │   └── types/

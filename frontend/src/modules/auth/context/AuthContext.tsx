@@ -91,7 +91,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const value = useMemo<AuthContextValue>(
     () => ({
       user: isUnauthorized ? null : currentUserQuery.data ?? null,
-      isAuthenticated: Boolean(token) && !isUnauthorized,
+      isAuthenticated: Boolean(token) && Boolean(currentUserQuery.data) && !isUnauthorized,
       isLoading:
         Boolean(token) && !isUnauthorized && currentUserQuery.isPending,
       isLoggingIn,

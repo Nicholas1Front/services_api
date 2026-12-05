@@ -28,7 +28,7 @@ export function LoginPage() {
 
     try {
       await login({ email: email.trim(), password });
-      navigate(from ?? "/", { replace: true });
+      navigate(from ?? "/dashboard", { replace: true });
     } catch (error: unknown) {
       setErrorMessage(
         error instanceof ApiError
@@ -50,7 +50,7 @@ export function LoginPage() {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return (

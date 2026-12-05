@@ -135,9 +135,9 @@ A estrutura é uma referência inicial, não uma obrigação de criar todos os d
 - `components/layout/`: estrutura visual compartilhada entre páginas.
 - `components/ui/`: componentes-base instalados/adaptados do shadcn/ui.
 - `lib/`: instâncias e configurações de bibliotecas compartilhadas, começando pelo QueryClient.
-- `modules/auth/context/`: estado global de autenticação disponibilizado por React Context.
-- `modules/auth/components/`: componentes de autenticação, incluindo a proteção de rotas.
-- `modules/auth/hooks/`: hooks do módulo de autenticação, incluindo `useAuth`.
+- `modules/auth/context/`: estado global de autenticação disponibilizado por React Context, com token, perfil atual, login e logout.
+- `modules/auth/components/`: componentes de autenticação, incluindo `ProtectedRoute`, que valida a sessão e pode restringir papéis na navegação.
+- `modules/auth/hooks/`: hooks do módulo de autenticação, incluindo `useAuth`, que consome o contexto e exige estar dentro de `AuthProvider`.
 - `modules/<module>/api/`: funções Axios que executam requisições daquele módulo.
 - `modules/<module>/hooks/`: hooks TanStack Query daquele módulo.
 - `modules/<module>/types/`: tipos e DTOs específicos do módulo.
@@ -178,7 +178,7 @@ Fluxo esperado:
 5. O usuário é direcionado ao Dashboard.
 6. No logout, chamar o endpoint e descartar o token/dados locais, mesmo que a API informe apenas que o cliente deve descartar o access token.
 
-**Segurança:** não armazenar senha. A estratégia de persistência do access token deverá ser confirmada durante a implementação. Como a API atual trabalha com Bearer Token e não possui fluxo de refresh documentado, não assumir que existe renovação automática de sessão. Preferir uma solução com cookie `HttpOnly` se o backend evoluir para suportá-la; caso seja necessário persistir o token no cliente na primeira versão, documentar conscientemente o risco de exposição a XSS e limitar sua duração.
+**Segurança:** não armazenar senha. A implementação atual mantém o access token em `sessionStorage`, consulta o perfil em `GET /users/me` ao restaurar a sessão e remove o token quando recebe 401. O token dura 1 hora no backend; não existe refresh token. O logout atual descarta o token no cliente, mas não revoga o JWT no servidor. Como o token fica acessível a JavaScript, continua sujeito a roubo em caso de XSS. Preferir cookie `HttpOnly` se o backend evoluir para suportá-lo.
 
 ### Fluxo de uma página com dados
 

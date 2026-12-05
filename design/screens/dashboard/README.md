@@ -1,6 +1,6 @@
 # Dashboard — Briefing de design
 
-<badge>Briefing inicial · aguardando exploração</badge>
+**Status:** Briefing inicial — aguardando exploração.
 
 ## Objetivo
 

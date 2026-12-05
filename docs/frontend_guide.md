@@ -24,13 +24,13 @@ A interface seguirá uma linha **minimalista, limpa e funcional**, inspirada em 
 
 ### Tema e paleta
 
-- Tema inicial: **claro**.
-- Fundo geral: branco ou cinza muito claro.
-- Superfícies: branco, com bordas suaves.
-- Texto principal: cinza muito escuro; texto secundário em cinza médio.
+- Tema padrão: **escuro fixo**. Não haverá controle para alternância entre temas.
+- Fundo geral: azul-acinzentado muito escuro.
+- Superfícies: tons escuros ligeiramente mais claros que o fundo, com bordas discretas.
+- Texto principal: quase branco; texto secundário em cinza azulado com contraste legível.
 - Cor primária: azul discreto, reservado para ações principais, links e foco.
 - Estados: cores semânticas moderadas para sucesso, alerta, erro e informação.
-- Preparar tokens CSS para permitir tema escuro futuramente, sem implementar alternância de tema na primeira etapa.
+- O tema escuro é aplicado na inicialização e não depende da preferência de aparência do sistema.
 
 Não espalhar valores hexadecimais diretamente pelos componentes. Usar tokens semânticos definidos no CSS.
 
@@ -436,7 +436,7 @@ Definir tokens semânticos para:
 
 Os componentes devem consumir tokens, não depender de uma cor específica aplicada diretamente em cada tela.
 
-A base atual já define tokens claros e escuros, paleta primária azul discreta, estados semânticos success/warning/info, cores de gráficos, Inter Variable e variáveis de espaçamento `page`, `section` e `control`. O Tailwind expõe essas variáveis como utilitários; por exemplo, `p-page`, `gap-section` e `h-control`.
+A base atual já define tokens semânticos para o tema escuro padrão e paleta primária azul discreta, estados semânticos success/warning/info, cores de gráficos, Inter Variable e variáveis de espaçamento `page`, `section` e `control`. O Tailwind expõe essas variáveis como utilitários; por exemplo, `p-page`, `gap-section` e `h-control`.
 
 ### Responsividade
 

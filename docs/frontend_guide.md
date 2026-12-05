@@ -84,78 +84,43 @@ As dependências ainda não instaladas deverão ser adicionadas quando iniciarmo
 
 ## 3. Estrutura de diretórios
 
-A estrutura será organizada por responsabilidade global e por módulo de negócio. Cada módulo concentra suas páginas, chamadas à API, hooks, tipos e componentes específicos.
+A estrutura será organizada por responsabilidade global e por módulo de negócio. A pasta `api/` centraliza a comunicação HTTP compartilhada; cada módulo mantém suas funções de endpoint, hooks TanStack Query e tipos específicos. Páginas e componentes globais ficam nas pastas compartilhadas.
 
 ```text
 frontend/
 └── src/
+    ├── api/
+    │   ├── api.error.ts
+    │   ├── api.types.ts
+    │   └── axios.ts
     ├── app/
     │   ├── providers/
     │   │   └── query-provider.tsx
     │   └── router.tsx
-    │
-    ├── api/
-    │   ├── axios.ts
-    │   └── api-error.ts
-    │
     ├── assets/
-    │
     ├── components/
     │   ├── layout/
-    │   │   ├── app-layout.tsx
-    │   │   ├── app-sidebar.tsx
-    │   │   ├── app-header.tsx
-    │   │   └── page-container.tsx
     │   └── ui/
-    │       └── componentes-base/
-    │
-    ├── hooks/
-    │   └── use-auth.ts
-    │
+    ├── lib/
+    │   └── query-client.ts
     ├── modules/
     │   ├── auth/
     │   │   ├── api/
     │   │   ├── components/
+    │   │   │   └── ProtectedRoute.tsx
+    │   │   ├── context/
+    │   │   │   └── AuthContext.tsx
     │   │   ├── hooks/
-    │   │   ├── pages/
+    │   │   │   └── useAuth.ts
     │   │   └── types/
-    │   ├── dashboard/
-    │   │   ├── api/
-    │   │   ├── components/
-    │   │   ├── hooks/
-    │   │   ├── pages/
-    │   │   └── types/
-    │   ├── services/
-    │   │   ├── api/
-    │   │   ├── components/
-    │   │   ├── hooks/
-    │   │   ├── pages/
-    │   │   └── types/
-    │   ├── tasks/
-    │   │   ├── api/
-    │   │   ├── components/
-    │   │   ├── hooks/
-    │   │   ├── pages/
-    │   │   └── types/
-    │   ├── notes/
-    │   │   ├── api/
-    │   │   ├── components/
-    │   │   ├── hooks/
-    │   │   ├── pages/
-    │   │   └── types/
-    │   └── users/
-    │       ├── api/
-    │       ├── components/
-    │       ├── hooks/
-    │       ├── pages/
-    │       └── types/
-    │
+    │   ├── dashboard/{api,hooks,types}/
+    │   ├── services/{api,hooks,types}/
+    │   ├── tasks/{api,hooks,types}/
+    │   ├── notes/{api,hooks,types}/
+    │   └── users/{api,hooks,types}/
+    ├── pages/
     ├── styles/
     │   └── globals.css
-    │
-    ├── types/
-    │   └── api.ts
-    │
     ├── App.tsx
     └── main.tsx
 ```
@@ -165,15 +130,19 @@ A estrutura é uma referência inicial, não uma obrigação de criar todos os d
 ### Responsabilidades
 
 - `app/`: configuração da aplicação, providers e rotas.
-- `api/`: configuração compartilhada do Axios e tratamento comum de erros HTTP.
+- `api/`: instância Axios compartilhada, tipos genéricos de API e normalização de erros.
+- `app/`: configuração das rotas e providers globais.
 - `components/layout/`: estrutura visual compartilhada entre páginas.
 - `components/ui/`: componentes-base instalados/adaptados do shadcn/ui.
-- `hooks/`: hooks realmente compartilhados entre módulos, como autenticação.
-- `modules/<module>/api/`: funções que executam requisições HTTP daquele módulo.
+- `lib/`: instâncias e configurações de bibliotecas compartilhadas, começando pelo QueryClient.
+- `modules/auth/context/`: estado global de autenticação disponibilizado por React Context.
+- `modules/auth/components/`: componentes de autenticação, incluindo a proteção de rotas.
+- `modules/auth/hooks/`: hooks do módulo de autenticação, incluindo `useAuth`.
+- `modules/<module>/api/`: funções Axios que executam requisições daquele módulo.
 - `modules/<module>/hooks/`: hooks TanStack Query daquele módulo.
-- `modules/<module>/types/`: tipos e DTOs usados pelo módulo.
-- `modules/<module>/components/`: componentes exclusivos daquele módulo.
-- `modules/<module>/pages/`: páginas associadas às rotas.
+- `modules/<module>/types/`: tipos e DTOs específicos do módulo.
+- `pages/`: páginas de nível de rota que compõem os módulos.
+- `assets/`: imagens e arquivos estáticos importados pela aplicação.
 - `styles/`: tokens e estilos globais.
 
 Um componente só deve sair de um módulo e ir para `components/` quando for reutilizado por áreas diferentes. Evitar criar pastas ou abstrações sem necessidade concreta.
@@ -241,7 +210,7 @@ A página não deverá importar Axios nem executar chamadas HTTP diretamente. El
 
 ## 5. Requisições HTTP com Axios
 
-Criar uma única instância em `src/api/axios.ts`.
+Criar uma única instância em `src/api/axios.ts`. Os módulos importam essa instância em seus arquivos de API; páginas e componentes não importam Axios diretamente.
 
 Responsabilidades dessa instância:
 
@@ -354,7 +323,7 @@ Os nomes podem ser agrupados em menos arquivos quando isso deixar o módulo mais
 
 ## 7. Types e contratos da API
 
-Os tipos do frontend devem representar os contratos reais da API, não os modelos internos do Prisma.
+Os tipos compartilhados de envelope/erro e contratos genéricos ficam em `src/api/api.types.ts`; tipos específicos de cada domínio ficam em `modules/<module>/types/`. Todos devem representar os contratos reais da API, não os modelos internos do Prisma.
 
 Exemplo:
 

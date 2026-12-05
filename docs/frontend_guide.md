@@ -69,7 +69,7 @@ A aplicação já utiliza React, TypeScript e Vite. As seguintes ferramentas ser
 | Axios | Comunicação HTTP com a API |
 | TanStack Query | Cache, sincronização e mutations de dados remotos |
 
-As dependências ainda não instaladas deverão ser adicionadas quando iniciarmos a implementação. Não assumir que um pacote já está disponível apenas por estar descrito neste guia.
+As dependências da stack descrita acima já estão declaradas em `frontend/package.json`. O Tailwind CSS 4 está integrado pelo plugin do Vite, e o shadcn/ui já foi inicializado em `components.json`. Antes de adicionar qualquer pacote, conferir o que já existe para evitar dependências duplicadas.
 
 ### Princípio de uso das bibliotecas
 
@@ -153,9 +153,9 @@ Um componente só deve sair de um módulo e ir para `components/` quando for reu
 
 ### Inicialização
 
-1. `main.tsx` importa os estilos globais e renderiza a aplicação.
-2. Os providers globais são configurados em `app/providers`.
-3. O `QueryClientProvider` disponibiliza o cache do TanStack Query.
+1. `main.tsx` importa os estilos globais e renderiza a aplicação dentro de `StrictMode`.
+2. `App.tsx` compõe os providers globais e o roteador.
+3. O `QueryProvider` disponibiliza o cache do TanStack Query.
 4. O React Router define as rotas públicas e privadas.
 5. A aplicação verifica se existe uma sessão/token válido conforme a estratégia de autenticação implementada.
 6. Usuários autenticados acessam o layout principal; usuários não autenticados são direcionados ao login.
@@ -222,6 +222,12 @@ Responsabilidades dessa instância:
 
 Não criar uma instância Axios para cada módulo.
 
+### Tipos e erros compartilhados
+
+`api.types.ts` define os envelopes de sucesso, respostas paginadas e o formato de erro real do backend (`status`, `message`, `code`). A paginação atual contém `page`, `limit`, `total` e `totalPages`.
+
+`api.error.ts` converte falhas Axios em `ApiError`, mantendo o status HTTP e o código de erro do backend. Falhas de rede, timeout e erros sem resposta também recebem códigos próprios. Os componentes devem tratar `unknown` e usar `isApiError`/ `instanceof ApiError`, sem acessar propriedades de Axios diretamente.
+
 ### Separação entre API e hooks
 
 As funções de API devem ser pequenas e responsáveis somente pela requisição e pelo retorno tipado.
@@ -258,6 +264,10 @@ Nunca colocar segredos, senhas, chaves privadas ou credenciais de banco em vari�
 ## 6. TanStack Query: hooks, queries e mutations
 
 TanStack Query será responsável pelo estado dos dados vindos do servidor.
+
+### Configuração inicial
+
+O `QueryClient` compartilhado fica em `lib/query-client.ts` e é disponibilizado pelo `QueryProvider` em `app/providers`. A configuração inicial usa `staleTime` de 30 segundos e `gcTime` de 5 minutos. Queries não repetem erros 4xx; falhas de rede e erros 5xx podem ser repetidos uma vez. Mutations não são repetidas automaticamente para evitar duplicar operações de escrita.
 
 ### Queries
 
@@ -421,6 +431,8 @@ Definir tokens semânticos para:
 
 Os componentes devem consumir tokens, não depender de uma cor específica aplicada diretamente em cada tela.
 
+A base atual já define tokens claros e escuros, paleta primária azul discreta, estados semânticos success/warning/info, cores de gráficos, Inter Variable e variáveis de espaçamento `page`, `section` e `control`. O Tailwind expõe essas variáveis como utilitários; por exemplo, `p-page`, `gap-section` e `h-control`.
+
 ### Responsividade
 
 - Sidebar fixa/recolhível no desktop.
@@ -433,11 +445,11 @@ Os componentes devem consumir tokens, não depender de uma cor específica aplic
 
 ## 10. Icons
 
-Utilizar **Lucide React** como biblioteca única de ícones.
+Utilizar **Lucide React** como biblioteca única de ícones. O pacote já está instalado e o shadcn está configurado com `iconLibrary: "lucide"` em `components.json`.
 
 Regras:
 
-- Importar somente os ícones utilizados.
+- Importar somente os ícones utilizados diretamente de `lucide-react`; não criar um registry/barrel de ícones sem uma necessidade concreta.
 - Manter tamanhos consistentes, normalmente 16px ou 18px em ações e navegação.
 - Ícones de ação precisam de `aria-label` ou tooltip quando não houver texto visível.
 - Não misturar emojis, Font Awesome e outras bibliotecas de ícones na interface.

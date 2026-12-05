@@ -119,6 +119,8 @@ frontend/
     │   ├── notes/{api,hooks,types}/
     │   └── users/{api,hooks,types}/
     ├── pages/
+    │   ├── HomePage.tsx
+    │   └── LoginPage.tsx
     ├── styles/
     │   └── globals.css
     ├── App.tsx
@@ -500,7 +502,7 @@ O frontend será desenvolvido em etapas pequenas e verificáveis:
 
 1. **Base e dependências:** Tailwind, TanStack Query, Axios, React Router, shadcn/ui e Lucide React; configuração global e limpeza do template Vite.
 2. **Fundação visual:** tokens, tipografia, layout, sidebar, header e componentes-base necessários.
-3. **Autenticação:** login, estado de sessão, proteção de rotas e logout.
+3. **Autenticação:** login, estado de sessão, proteção de rotas e logout. (Concluída a primeira versão.)
 4. **Dashboard:** integrar os endpoints existentes e apresentar serviços/tarefas por status.
 5. **Services:** listagem, criação/edição conforme endpoints existentes e página de detalhes.
 6. **Tasks:** listagem, filtros, detalhes e mutations de status/atribuição.
@@ -518,14 +520,17 @@ A fundação técnica foi preparada em uma branch de trabalho. Já estão implem
 
 - Instância Axios compartilhada, tipos de envelopes/paginação e normalização de erros.
 - Access token em `sessionStorage` e envio automático do Bearer Token.
-- API de autenticação para login, perfil atual (`GET /users/me`) e logout.
+- API de autenticação para login, perfil atual (`GET /users/me`) e logout, conferida com os endpoints e envelopes reais do backend.
 - `AuthProvider`, `useAuth` e `ProtectedRoute` com suporte a restrição por papel.
+- Tela de login com validação HTML básica, estado de envio e exibição dos erros normalizados da API.
+- Tela inicial autenticada em `/dashboard`, exibindo confirmação de entrada e dados básicos do usuário, sem consultas dos módulos de negócio.
+- Logout na tela inicial; o token local é descartado mesmo quando a API não responde, conforme a implementação do backend.
 - `QueryClient` e `QueryProvider`, integrados ao `App.tsx`.
-- React Router conectado; por enquanto, o roteador contém somente uma página-base vazia e o redirecionamento de rotas desconhecidas.
+- React Router conectado com rota pública de login, rota privada de dashboard/home, proteção de sessão e redirecionamento de rotas desconhecidas.
 - Tailwind CSS 4, tokens globais, Inter Variable e shadcn/ui inicializado.
 - Lucide React configurado como biblioteca de ícones. Importar os ícones necessários diretamente de `lucide-react`; não foi criada uma camada de ícones própria porque ela não agregaria valor nesta fase.
 
-Ainda não foram implementados a página visual de login, o layout autenticado, nem as telas dos módulos. Esses itens pertencem às próximas etapas e deverão consumir os serviços/hooks específicos de cada módulo.
+Ainda não foram implementados o layout autenticado completo (sidebar/header de navegação) nem as telas/consultas dos módulos. A home atual é propositalmente simples e serve apenas para validar o fluxo de entrada e saída.
 
 ---
 

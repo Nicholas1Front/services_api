@@ -214,13 +214,14 @@ Criar uma única instância em `src/api/axios.ts`. Os módulos importam essa ins
 
 Responsabilidades dessa instância:
 
-- Definir a URL base da API por variável de ambiente do Vite, por exemplo `VITE_API_URL`.
-- Definir o header `Content-Type: application/json` quando aplicável.
+- Definir a URL base por `VITE_API_URL`; o valor deve ser a origem do backend, por exemplo `http://localhost:3000`. A instância acrescenta `/api` automaticamente, sem duplicar o sufixo se ele já estiver presente.
+- Definir os headers padrão para JSON.
 - Adicionar o access token no header `Authorization: Bearer <token>` quando existir.
-- Centralizar comportamentos comuns de erro HTTP.
+- Aplicar timeout de 10 segundos.
+- Normalizar erros HTTP, de rede e timeout para a classe `ApiError`.
 - Não registrar senhas, tokens ou headers de autorização em logs.
 
-Não criar uma instância Axios para cada módulo.
+O token é mantido em `sessionStorage` por enquanto: sobrevive a refresh na mesma aba, mas é descartado quando a sessão da aba termina. Isso ainda permite acesso via JavaScript e, portanto, não protege contra XSS. É uma decisão provisória para o fluxo atual de Bearer Token; cookie `HttpOnly` exigiria suporte correspondente no backend. Não criar uma instância Axios para cada módulo.
 
 ### Tipos e erros compartilhados
 

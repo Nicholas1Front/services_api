@@ -26,7 +26,7 @@ const seed = async () => {
   const defaultPasswordHash = await bcrypt.hash("12345678", PASSWORD_SALT_ROUNDS);
 
   await prisma.$transaction(async (transaction) => {
-    await transaction.user.upsert({
+    const admin = await transaction.user.upsert({
       where: { email: "admin@gmail.com" },
       update: {
         name: "Admin",
@@ -42,41 +42,53 @@ const seed = async () => {
       },
     });
 
-    const users = [
-      {
+    const developer = await transaction.user.upsert({
+      where: { email: "developer@gmail.com" },
+      update: {
+        name: "Alex Developer",
+        role: "DEVELOPER",
+        passwordHash: defaultPasswordHash,
+      },
+      create: {
         id: ids.developer,
         name: "Alex Developer",
         email: "developer@gmail.com",
+        passwordHash: defaultPasswordHash,
         role: "DEVELOPER",
       },
-      {
+    });
+
+    const designer = await transaction.user.upsert({
+      where: { email: "designer@gmail.com" },
+      update: {
+        name: "Sam Designer",
+        role: "DESIGNER",
+        passwordHash: defaultPasswordHash,
+      },
+      create: {
         id: ids.designer,
         name: "Sam Designer",
         email: "designer@gmail.com",
+        passwordHash: defaultPasswordHash,
         role: "DESIGNER",
       },
-      {
+    });
+
+    const qa = await transaction.user.upsert({
+      where: { email: "qa@gmail.com" },
+      update: {
+        name: "Taylor QA",
+        role: "QA",
+        passwordHash: defaultPasswordHash,
+      },
+      create: {
         id: ids.qa,
         name: "Taylor QA",
         email: "qa@gmail.com",
+        passwordHash: defaultPasswordHash,
         role: "QA",
       },
-    ];
-
-    for (const user of users) {
-      await transaction.user.upsert({
-        where: { email: user.email },
-        update: {
-          name: user.name,
-          role: user.role,
-          passwordHash: defaultPasswordHash,
-        },
-        create: {
-          ...user,
-          passwordHash: defaultPasswordHash,
-        },
-      });
-    }
+    });
 
     const services = [
       {
@@ -85,7 +97,7 @@ const seed = async () => {
         description:
           "Implementação e manutenção dos fluxos de autenticação, autorização e gerenciamento de usuários.",
         status: "IN_PROGRESS",
-        ownerId: ids.admin,
+        ownerId: admin.id,
         visibleTo: ["DEVELOPER", "QA"],
       },
       {
@@ -94,7 +106,7 @@ const seed = async () => {
         description:
           "Construção da interface principal, indicadores e componentes responsivos do painel.",
         status: "PENDING",
-        ownerId: ids.admin,
+        ownerId: admin.id,
         visibleTo: ["DEVELOPER", "DESIGNER"],
       },
       {
@@ -103,7 +115,7 @@ const seed = async () => {
         description:
           "Fluxo de notificações, atualização de status e integração com o cache.",
         status: "COMPLETED",
-        ownerId: ids.admin,
+        ownerId: admin.id,
         visibleTo: ["DEVELOPER", "QA"],
       },
     ] as const;
@@ -153,8 +165,8 @@ const seed = async () => {
         description:
           "Revisar login, geração do token, expiração e respostas de erro para credenciais inválidas.",
         status: "IN_PROGRESS",
-        creatorId: ids.admin,
-        assignedToId: ids.developer,
+        creatorId: admin.id,
+        assignedToId: developer.id,
         deliveryDate: addDays(3),
         observations: "Validar também o comportamento quando o token estiver expirado.",
         roles: ["DEVELOPER", "QA"],
@@ -166,8 +178,8 @@ const seed = async () => {
         description:
           "Montar a hierarquia visual, navegação lateral e organização dos cards de indicadores.",
         status: "PENDING",
-        creatorId: ids.admin,
-        assignedToId: ids.designer,
+        creatorId: admin.id,
+        assignedToId: designer.id,
         deliveryDate: addDays(7),
         observations: "Priorizar layout responsivo para desktop e tablet.",
         roles: ["DEVELOPER", "DESIGNER"],
@@ -192,8 +204,8 @@ const seed = async () => {
         description:
           "Registrar rotas, parâmetros, exemplos de resposta e regras de acesso do módulo.",
         status: "COMPLETED",
-        creatorId: ids.admin,
-        assignedToId: ids.qa,
+        creatorId: admin.id,
+        assignedToId: qa.id,
         deliveryDate: addDays(-2),
         observations: "Documentação inicial revisada.",
         roles: ["DEVELOPER", "QA"],
@@ -229,7 +241,7 @@ const seed = async () => {
           "Conferir a expiração do JWT e manter a mesma resposta para e-mail inexistente e senha incorreta, evitando revelar se uma conta está cadastrada.",
         entityId: ids.apiService,
         entityTable: "services",
-        userId: ids.admin,
+        userId: admin.id,
       },
       {
         id: ids.dashboardNote,
@@ -238,7 +250,7 @@ const seed = async () => {
           "Manter os indicadores mais importantes no início da página. Os cards devem continuar legíveis em telas menores e não depender apenas de cores para comunicar status.",
         entityId: ids.dashboardTask,
         entityTable: "tasks",
-        userId: ids.admin,
+        userId: admin.id,
       },
       {
         id: ids.cacheNote,
@@ -247,16 +259,16 @@ const seed = async () => {
           "Testar criação, atualização e exclusão de serviços e tarefas. Depois de cada operação, consultar o dashboard novamente e verificar se os dados antigos não permanecem em cache.",
         entityId: ids.cacheTask,
         entityTable: "tasks",
-        userId: ids.admin,
+        userId: admin.id,
       },
       {
         id: ids.adminNote,
         title: "Conta administrativa de desenvolvimento",
         content:
           "Conta criada pelas seeds para acessar o frontend durante o desenvolvimento. Trocar a senha antes de utilizar qualquer ambiente compartilhado ou de produção.",
-        entityId: ids.admin,
+        entityId: admin.id,
         entityTable: "users",
-        userId: ids.admin,
+        userId: admin.id,
       },
     ] as const;
 

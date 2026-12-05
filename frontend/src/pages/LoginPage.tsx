@@ -1,0 +1,127 @@
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { ArrowRight, Layers3, LoaderCircle } from "lucide-react";
+import { ApiError } from "@/api/api.error";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/modules/auth/hooks/useAuth";
+
+interface LoginLocationState {
+  from?: {
+    pathname?: string;
+  };
+}
+
+export function LoginPage() {
+  const { login, isAuthenticated, isLoading, isLoggingIn } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const from = (location.state as LoginLocationState | null)?.from?.pathname;
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErrorMessage(null);
+
+    try {
+      await login({ email: email.trim(), password });
+      navigate(from ?? "/", { replace: true });
+    } catch (error: unknown) {
+      setErrorMessage(
+        error instanceof ApiError
+          ? error.message
+          : error instanceof Error
+            ? error.message
+            : "Não foi possível entrar. Tente novamente.",
+      );
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <main className="flex min-h-svh items-center justify-center text-sm text-muted-foreground" role="status" aria-live="polite">
+        <LoaderCircle className="mr-2 size-4 animate-spin" aria-hidden="true" />
+        Verificando sua sessão...
+      </main>
+    );
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  return (
+    <main className="flex min-h-svh items-center justify-center bg-background px-4 py-10">
+      <section className="w-full max-w-sm">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+            <Layers3 className="size-6" aria-hidden="true" />
+          </div>
+          <h1 className="text-2xl font-semibold tracking-tight">Services API</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Entre com suas credenciais para continuar.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-border bg-card p-6 shadow-sm">
+          <div className="space-y-2">
+            <label htmlFor="email" className="text-sm font-medium">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="seu@email.com"
+              className="h-control w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="password" className="text-sm font-medium">Senha</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Sua senha"
+              className="h-control w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
+            />
+          </div>
+
+          {errorMessage && (
+            <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive" role="alert">
+              {errorMessage}
+            </p>
+          )}
+
+          <Button type="submit" className="w-full" disabled={isLoggingIn}>
+            {isLoggingIn ? (
+              <>
+                <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+                Entrando...
+              </>
+            ) : (
+              <>
+                Entrar
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </>
+            )}
+          </Button>
+        </form>
+
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          Acesso restrito a usuários autorizados.
+        </p>
+      </section>
+    </main>
+  );
+}

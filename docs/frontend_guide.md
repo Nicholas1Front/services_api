@@ -547,7 +547,7 @@ Uma etapa será considerada concluída quando:
 
 ---
 
-## 15. Decisões que exigem atenção durante a implementação
+## 16. Decisões que exigem atenção durante a implementação
 
 - Conferir os endpoints e os formatos de resposta reais antes de escrever as funções Axios.
 - Confirmar a forma de armazenamento do access token e a estratégia de expiração; a API atual não deve ser tratada como se já oferecesse refresh token ou cookie de sessão.

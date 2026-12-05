@@ -553,7 +553,7 @@ Uma etapa será considerada concluída quando:
 - [ ] A documentação for atualizada quando alguma decisão estrutural mudar.
 
 
-## 17. Processo de design e pasta `/design`
+## 16. Processo de design e pasta `/design`
 
 A partir desta etapa, o projeto terá uma área própria para decisões visuais e de experiência do usuário. A pasta `/design` será a referência para layout, identidade visual, padrões de interação e modelos aprovados das telas. O objetivo é separar a exploração de design da implementação do frontend, evitando que decisões visuais importantes sejam tomadas improvisadamente durante a escrita dos componentes.
 

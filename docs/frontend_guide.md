@@ -92,6 +92,7 @@ frontend/
     ├── api/
     │   ├── api.error.ts
     │   ├── api.types.ts
+    │   ├── auth-token.ts
     │   └── axios.ts
     ├── app/
     │   ├── providers/

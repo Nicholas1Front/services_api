@@ -1,6 +1,6 @@
 # Login — Briefing de design
 
-**Status:** Briefing inicial — aguardando exploração.
+**Status:** Exploração estrutural 01 criada — aguardando revisão e aprovação.
 
 ## Objetivo
 
@@ -23,14 +23,14 @@ Antes da implementação de qualquer mudança, conferir o comportamento atual no
 
 Aplicar Dark Technical com densidade equilibrada e minimalismo funcional. A tela deve transmitir confiabilidade e foco, com identidade visual própria. Evitar o padrão genérico de formulário centralizado sobre um fundo com gradientes, brilhos ou ilustrações decorativas sem função.
 
-## Pontos para explorar no MagicPath
+## Exploração 01 no MagicPath
 
-- Composição da tela e posicionamento do formulário.
-- Relação entre marca/nome do produto e formulário.
-- Hierarquia entre título, texto auxiliar, campos e ação principal.
-- Tratamento visual dos campos, foco e botão de revelar senha.
-- Uso sutil de superfícies, bordas e cor de destaque.
-- Comportamento em desktop e mobile.
+Foi criada uma primeira composição estrutural com marca discreta, título, texto auxiliar, campos de email e senha e ação principal.
+
+- [Abrir o projeto no MagicPath](https://www.magicpath.ai/files/479976342516011008)
+- Registro da exploração: [magicpath-exploration-01.md](../../references/magicpath-exploration-01.md)
+
+A composição ainda é um wireframe, não um mockup final. Proporções, foco, estados e responsividade precisam ser revistos.
 
 ## Estados obrigatórios
 
@@ -50,10 +50,11 @@ Aplicar Dark Technical com densidade equilibrada e minimalismo funcional. A tela
 
 ## Aprovação
 
-- [ ] Proposta visual explorada no MagicPath.
-- [ ] Fluxo e estados revisados com Product Design.
+- [ ] Wireframe revisado.
+- [ ] Hierarquia e composição aprovadas.
+- [ ] Estados revisados.
 - [ ] Desktop e mobile avaliados.
-- [ ] Design aprovado e artefatos adicionados.
+- [ ] Mockup visual aprovado e artefatos registrados.
 - [ ] Implementação comparada com o modelo aprovado.
 
-**Status atual:** briefing criado. Ainda não existe mockup aprovado.
+**Status atual:** exploração estrutural inicial criada; ainda não existe mockup aprovado.

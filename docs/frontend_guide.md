@@ -525,14 +525,14 @@ A fundação técnica foi preparada em uma branch de trabalho. Já estão implem
 - API de autenticação para login, perfil atual (`GET /users/me`) e logout, conferida com os endpoints e envelopes reais do backend.
 - `AuthProvider`, `useAuth` e `ProtectedRoute` com suporte a restrição por papel.
 - Tela de login com validação HTML básica, estado de envio e exibição dos erros normalizados da API.
-- Tela inicial autenticada em `/dashboard`, exibindo confirmação de entrada e dados básicos do usuário, sem consultas dos módulos de negócio.
+- Tela inicial autenticada em `/dashboard`, consumindo `GET /dashboard` para exibir indicadores e registros recentes de serviços, tarefas e anotações conforme as permissões aplicadas no backend.
 - Logout na tela inicial; o token local é descartado mesmo quando a API não responde, conforme a implementação do backend.
 - `QueryClient` e `QueryProvider`, integrados ao `App.tsx`.
 - React Router conectado com rota pública de login, rota privada de dashboard/home, proteção de sessão e redirecionamento de rotas desconhecidas.
 - Tailwind CSS 4, tokens globais, Inter Variable e shadcn/ui inicializado.
 - Lucide React configurado como biblioteca de ícones. Importar os ícones necessários diretamente de `lucide-react`; não foi criada uma camada de ícones própria porque ela não agregaria valor nesta fase.
 
-Ainda não foram implementados o layout autenticado completo (sidebar/header de navegação) nem as telas/consultas dos módulos. A home atual é propositalmente simples e serve apenas para validar o fluxo de entrada e saída.
+Ainda não foram implementados o layout autenticado completo (sidebar/header de navegação) nem as telas completas de gerenciamento dos módulos. A Home apresenta uma visão geral resumida, sem substituir as listagens, filtros e operações próprias de Services, Tasks e Notes.
 
 ---
 

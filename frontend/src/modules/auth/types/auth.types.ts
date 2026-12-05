@@ -1,8 +1,17 @@
+export type UserRole =
+  | "ADMIN"
+  | "DEVELOPER"
+  | "DESIGNER"
+  | "MARKETING"
+  | "QA"
+  | "FINANCE"
+  | "SALES";
+
 export interface AuthUser {
   id: string;
   name: string;
   email: string;
-  role: string;
+  role: UserRole;
 }
 
 export interface LoginCredentials {

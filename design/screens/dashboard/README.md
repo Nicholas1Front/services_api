@@ -1,6 +1,6 @@
 # Dashboard — Briefing de design
 
-**Status:** Briefing inicial — aguardando exploração.
+**Status:** Exploração estrutural 01 criada — aguardando revisão e aprovação.
 
 ## Objetivo
 
@@ -24,15 +24,14 @@ Antes de fechar o layout, conferir novamente:
 
 Aplicar Dark Technical, densidade equilibrada e minimalismo funcional. O dashboard deve parecer uma ferramenta de trabalho, não uma landing page ou painel genérico de métricas.
 
-## Pontos para explorar no MagicPath
+## Exploração 01 no MagicPath
 
-- Estrutura geral e hierarquia da área principal.
-- Saudação/contexto do usuário sem ocupar espaço excessivo.
-- Organização dos indicadores de serviços e tarefas.
-- Apresentação das atividades recentes e anotações.
-- Relação entre indicadores, listas e navegação futura.
-- Uso de tabelas, listas ou cards apenas quando fizer sentido para o conteúdo.
-- Comportamento em desktop, tablet e mobile.
+Foi criado um wireframe estrutural com proposta de sidebar, resumo e áreas de atividade recente.
+
+- [Abrir o projeto no MagicPath](https://www.magicpath.ai/files/479976342516011008)
+- Registro da exploração: [magicpath-exploration-01.md](../../references/magicpath-exploration-01.md)
+
+**Atenção:** os números apresentados no wireframe são fictícios e servem apenas para representar a hierarquia dos indicadores. Não representam dados reais do banco/API. Os itens de navegação adicionais são previstos no guia, mas não devem ser tratados como rotas já implementadas.
 
 ## Princípios de conteúdo
 
@@ -58,11 +57,11 @@ A implementação atual recebe a coleção retornada pelo endpoint, embora a int
 
 ## Aprovação
 
-- [ ] Estrutura de conteúdo e prioridades revisadas com Product Design.
-- [ ] Proposta visual explorada no MagicPath.
+- [ ] Estrutura de conteúdo e prioridades revisadas.
+- [ ] Wireframe revisado e hierarquia aprovada.
 - [ ] Dados e permissões conferidos com o backend.
 - [ ] Estados e responsividade avaliados.
-- [ ] Design aprovado e artefatos adicionados.
+- [ ] Mockup visual aprovado e artefatos registrados.
 - [ ] Implementação comparada com o modelo aprovado.
 
-**Status atual:** briefing criado. Ainda não existe mockup aprovado.
+**Status atual:** exploração estrutural inicial criada; ainda não existe mockup aprovado.

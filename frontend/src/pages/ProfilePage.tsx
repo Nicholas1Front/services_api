@@ -11,6 +11,7 @@ import {
   PencilLine,
   ShieldCheck,
   UserRound,
+  Users,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -132,6 +133,14 @@ export function ProfilePage() {
           >
             <LayoutDashboard className="size-4" aria-hidden="true" />
             Dashboard
+          </Link>
+          <Link
+            to="/users"
+            onClick={() => setIsSidebarOpen(false)}
+            className="mt-1 flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/75 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          >
+            <Users className="size-4" aria-hidden="true" />
+            Usuários
           </Link>
         </nav>
 

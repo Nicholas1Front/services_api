@@ -136,11 +136,18 @@ export function UsersPage() {
 
   function handleRoleFilter(value: UserRole | "") {
     setRoleFilter(value);
-    setFilters((current) => ({
-      ...current,
-      page: 1,
-      ...(value ? { role: value } : { role: undefined }),
-    }));
+    const searchValue = searchText.trim();
+    const nextFilters: UserFilters = { page: 1, limit: filters.limit };
+
+    if (searchValue) {
+      if (searchValue.includes("@")) nextFilters.email = searchValue;
+      else nextFilters.name = searchValue;
+    }
+
+    if (value) nextFilters.role = value;
+    setFilters(nextFilters);
+    setSuccessMessage(null);
+    setActionError(null);
   }
 
   function openCreateDialog() {
@@ -161,8 +168,15 @@ export function UsersPage() {
     if (!deletingUser || deletingUser.id === user?.id) return;
 
     try {
+      const shouldReturnToPreviousPage = users.length === 1 && (filters.page ?? 1) > 1;
       await deleteMutation.mutateAsync(deletingUser.id);
       setDeletingUser(null);
+      if (shouldReturnToPreviousPage) {
+        setFilters((current) => ({
+          ...current,
+          page: Math.max(1, (current.page ?? 1) - 1),
+        }));
+      }
       setSuccessMessage("Usuário excluído com sucesso.");
       setActionError(null);
     } catch (error) {

@@ -1,6 +1,6 @@
 # Padrões de Dialog — Design e UX
 
-**Status:** Wireframe estrutural criado no MagicPath; aguardando revisão e aprovação.
+**Status:** Base reutilizável implementada; validação visual final será feita durante a implementação da página Meu perfil.
 
 ## Objetivo
 
@@ -9,13 +9,21 @@ Padronizar o comportamento visual e funcional dos modais usados em diferentes m�
 ## Dialog de criação e edição
 
 Estrutura sugerida:
-1. Título contextual (por exemplo, “Novo usuário” ou “Editar usuário”).
+1. Título contextual (por exemplo, “Editar perfil” ou “Novo usuário”).
 2. Descrição curta explicando o objetivo.
 3. Campos do formulário com labels, validação e mensagens de erro.
 4. Rodapé com Cancelar e ação principal.
 5. Estado de envio que bloqueia submissões duplicadas.
 
-O componente compartilhado deve resolver apenas estrutura, acessibilidade e comportamento comum. Os campos, validações e regras de domínio ficam nos módulos. Reutilizar o mesmo formulário para criar/editar somente quando os campos e as regras forem compatíveis.
+O componente compartilhado resolve apenas estrutura, acessibilidade e comportamento comum. Os campos, validações e regras de domínio ficam nos módulos. Reutilizar o mesmo formulário para criar/editar somente quando os campos e as regras forem compatíveis.
+
+### Componentes implementados
+
+- `components/ui/dialog.tsx`: primitives reutilizáveis `Dialog`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`, `DialogTrigger` e `DialogClose`. Usar para formulários e interações comuns.
+- `components/ui/alert-dialog.tsx`: primitives acessíveis de `AlertDialog`, incluindo estrutura, título, descrição, cancelamento e ação.
+- `components/shared/ConfirmDialog.tsx`: confirmação pronta para uso com título, descrição, rótulos configuráveis, estado pendente e callback de confirmação.
+
+A composição do formulário deve continuar na página ou no módulo que conhece os campos e as regras. Não criar um componente genérico que tente controlar validação, mutation ou campos de domínios diferentes.
 
 ## Dialog de exclusão/ação destrutiva
 
@@ -31,15 +39,18 @@ Exemplo de texto:
 
 Não usar confirmação genérica como “Tem certeza?” sem identificar o objeto e o efeito.
 
+O `ConfirmDialog` mantém o diálogo aberto até que o componente responsável pelo fluxo altere `open`. Isso permite fechá-lo somente após o sucesso da mutation e mantê-lo aberto quando ocorrer um erro. Durante o envio, os controles ficam desabilitados e o fechamento é bloqueado.
+
 ## Comportamento comum
 
-- Usar Dialog acessível do shadcn/ui.
-- Gerenciar foco e permitir teclado.
+- Usar os componentes Radix UI já disponíveis pela dependência `radix-ui`, estilizados com os tokens do projeto.
+- Gerenciar foco e permitir navegação por teclado.
 - Permitir cancelar sem executar mutation.
 - Fechar após sucesso, atualizar/invalidate cache e apresentar feedback.
 - Manter o modal aberto quando a mutation falhar para que a pessoa possa corrigir ou tentar novamente.
-- Não usar window.alert ou window.confirm.
+- Não usar `window.alert` ou `window.confirm`.
 - A autorização da ação deve ser validada pelo backend; abrir um modal não significa que a ação está permitida.
+- Não adicionar dependências novas somente para implementar modais.
 
 ## Referência
 

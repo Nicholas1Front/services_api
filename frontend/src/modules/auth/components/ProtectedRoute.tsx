@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import type { UserRole } from "../types/auth.types";
 import { useAuth } from "../hooks/useAuth";
+import { AccessDeniedPage } from "@/pages/AccessDeniedPage";
 
 interface ProtectedRouteProps {
   allowedRoles?: UserRole[];
@@ -33,7 +34,7 @@ export function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   }
 
   if (allowedRoles && (!user || !allowedRoles.includes(user.role))) {
-    return <Navigate to="/dashboard" replace />;
+    return <AccessDeniedPage />;
   }
 
   return <Outlet />;

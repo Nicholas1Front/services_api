@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { AlertCircle, Check, LoaderCircle } from "lucide-react";
 import { ApiError } from "@/api/api.error";
@@ -72,6 +72,18 @@ export function UserFormDialog({
   const [confirmation, setConfirmation] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+
+  useEffect(() => {
+    if (!open) return;
+
+    setName(user?.name ?? "");
+    setEmail(user?.email ?? "");
+    setRole(user?.role ?? "");
+    setPassword("");
+    setConfirmation("");
+    setFormError(null);
+    setFieldErrors({});
+  }, [open, user]);
 
   function handleOpenChange(nextOpen: boolean) {
     if (isPending && !nextOpen) return;

@@ -35,6 +35,7 @@ export function EditOwnProfileDialog({
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; password?: string; confirmation?: string }>({});
 
   function handleOpenChange(nextOpen: boolean) {
     if (updateOwnUser.isPending && !nextOpen) {
@@ -47,6 +48,7 @@ export function EditOwnProfileDialog({
       setPassword("");
       setConfirmation("");
       setFormError(null);
+      setFieldErrors({});
     }
 
     onOpenChange(nextOpen);
@@ -63,32 +65,35 @@ export function EditOwnProfileDialog({
       formData.get("new-password-confirmation") ?? "",
     );
 
+    const nextFieldErrors: typeof fieldErrors = {};
+
     if (!normalizedName || normalizedName.length > 100) {
-      setFormError("Informe um nome válido com até 100 caracteres.");
-      return;
+      nextFieldErrors.name = "Informe um nome válido com até 100 caracteres.";
     }
 
     if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      setFormError("Informe um endereço de email válido.");
-      return;
+      nextFieldErrors.email = "Informe um endereço de email válido.";
     }
 
     if (newPassword) {
       if (newPassword.length < 8) {
-        setFormError("A nova senha deve ter pelo menos 8 caracteres.");
-        return;
-      }
-
-      if (new TextEncoder().encode(newPassword).length > 72) {
-        setFormError("A nova senha não pode exceder 72 bytes.");
-        return;
+        nextFieldErrors.password = "A senha deve ter pelo menos 8 caracteres.";
+      } else if (new TextEncoder().encode(newPassword).length > 72) {
+        nextFieldErrors.password = "A senha não pode exceder 72 bytes.";
       }
 
       if (newPassword !== passwordConfirmation) {
-        setFormError("A confirmação da senha não corresponde.");
-        return;
+        nextFieldErrors.confirmation = "A confirmação da senha não corresponde.";
       }
     }
+
+    if (Object.keys(nextFieldErrors).length > 0) {
+      setFieldErrors(nextFieldErrors);
+      setFormError(null);
+      return;
+    }
+
+    setFieldErrors({});
 
     const payload: UpdateOwnUserInput = {};
 
@@ -163,9 +168,17 @@ export function EditOwnProfileDialog({
               required
               maxLength={100}
               value={name}
-              onChange={(event) => setName(event.target.value)}
+              aria-invalid={Boolean(fieldErrors.name)}
+              aria-describedby={fieldErrors.name ? "profile-name-error" : undefined}
+              onChange={(event) => {
+                setName(event.target.value);
+                setFieldErrors((current) => ({ ...current, name: undefined }));
+              }}
               className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             />
+            {fieldErrors.name && (
+              <p id="profile-name-error" className="text-xs text-destructive" role="alert">{fieldErrors.name}</p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -179,9 +192,17 @@ export function EditOwnProfileDialog({
               autoComplete="email"
               required
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? "profile-email-error" : undefined}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                setFieldErrors((current) => ({ ...current, email: undefined }));
+              }}
               className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             />
+            {fieldErrors.email && (
+              <p id="profile-email-error" className="text-xs text-destructive" role="alert">{fieldErrors.email}</p>
+            )}
           </div>
 
           <div className="space-y-3 rounded-lg border border-border bg-muted/25 p-4">
@@ -207,12 +228,19 @@ export function EditOwnProfileDialog({
                 name="new-password"
                 type="password"
                 autoComplete="new-password"
-                minLength={8}
                 maxLength={72}
                 value={password}
-                onChange={(event) => setPassword(event.target.value)}
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={fieldErrors.password ? "profile-password-error" : undefined}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setFieldErrors((current) => ({ ...current, password: undefined }));
+                }}
                 className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
               />
+              {fieldErrors.password && (
+                <p id="profile-password-error" className="text-xs text-destructive" role="alert">{fieldErrors.password}</p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -230,12 +258,17 @@ export function EditOwnProfileDialog({
                 minLength={8}
                 maxLength={72}
                 value={confirmation}
-                onChange={(event) => setConfirmation(event.target.value)}
+                aria-invalid={Boolean(fieldErrors.confirmation)}
+                aria-describedby={fieldErrors.confirmation ? "profile-confirmation-error" : undefined}
+                onChange={(event) => {
+                  setConfirmation(event.target.value);
+                  setFieldErrors((current) => ({ ...current, confirmation: undefined }));
+                }}
                 className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
               />
-              {(password || confirmation) && password !== confirmation && (
-                <p className="text-xs text-destructive" role="alert">
-                  As senhas não coincidem.
+              {fieldErrors.confirmation && (
+                <p id="profile-confirmation-error" className="text-xs text-destructive" role="alert">
+                  {fieldErrors.confirmation}
                 </p>
               )}
             </div>

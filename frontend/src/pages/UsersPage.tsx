@@ -433,12 +433,13 @@ export function UsersPage() {
 
       <ConfirmDialog
         open={Boolean(deletingUser)}
-        onOpenChange={(open) => { if (!open) setDeletingUser(null); }}
+        onOpenChange={(open) => { if (!open) { setDeletingUser(null); setActionError(null); } }}
         title="Excluir usuário"
         description={
           deletingUser ? (
             <>
               Esta ação excluirá <strong>{deletingUser.name}</strong> ({deletingUser.email}) e removerá seu acesso ao workspace. Não poderá ser desfeita. Deseja continuar?
+              {actionError && <span className="mt-2 block text-xs text-destructive">{actionError}</span>}
             </>
           ) : "Confirme a exclusão do usuário."
         }

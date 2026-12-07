@@ -399,6 +399,17 @@ Componentes que provavelmente serão úteis:
 
 Não é necessário instalar todos de uma vez. Adicionar somente os componentes exigidos pela etapa atual.
 
+### Dialogs e modais reutilizáveis
+
+Usar Dialog do shadcn/ui como base para interações de criação, edição e confirmação. O padrão deve ser compartilhado entre módulos quando houver comportamento realmente comum, sem transformar cada formulário em um componente genérico excessivamente configurável.
+
+- **Criar/editar:** modal com título e descrição contextual, campos do formulário, validação próxima aos campos, ações Cancelar/Salvar e estado de envio. O mesmo componente de formulário pode receber valores iniciais para edição quando os campos e regras forem equivalentes.
+- **Excluir:** modal de confirmação separado do formulário. Deve identificar claramente o registro afetado e explicar a consequência da exclusão; por exemplo, “Esta ação excluirá [nome] e removerá seu acesso ao sistema. Não poderá ser desfeita. Deseja continuar?”. A ação destrutiva deve ser explícita e desabilitada durante a mutation.
+- **Fechamento:** permitir cancelar/fechar sem salvar; ao concluir com sucesso, fechar o modal, atualizar/invalidate queries relacionadas e exibir feedback breve.
+- **Acessibilidade:** título/descrição associados ao Dialog, foco gerenciado, navegação por teclado e foco visível.
+- **Reutilização:** criar uma base compartilhada em components/ somente para estrutura e comportamento visual comum. Campos e regras específicas permanecem no módulo.
+
+Não usar window.alert ou window.confirm. Não usar o modal de confirmação para mascarar uma operação sem autorização; permissões devem ser verificadas separadamente.
 ### Componentes de negócio
 
 Componentes específicos, como `TaskStatusBadge`, `ServiceTable` ou `NoteEditor`, ficam dentro do módulo correspondente.
@@ -485,6 +496,34 @@ Se uma rota não for permitida, apresentar uma página/estado de acesso negado o
 
 ---
 
+### Permissões por papel na interface
+
+A navegação e as ações devem comunicar claramente o que cada usuário pode fazer, sem tratar o frontend como camada de segurança.
+
+- Manter os itens de navegação visíveis quando a experiência exigir que o usuário saiba que a área existe. Um item restrito pode continuar clicável; ao abrir a rota, exibir um estado/página de **Acesso não permitido**, com uma ação para voltar ao Dashboard.
+- Reutilizar um componente de autorização visual (por exemplo, RoleGate) para controlar a exibição de ações e blocos específicos por papel. Ele recebe os papéis permitidos e, opcionalmente, um conteúdo alternativo. Não duplicar condicionais de role em cada botão.
+- Para rotas, utilizar/estender a proteção já existente em ProtectedRoute, com uma tela de acesso negado em vez de deixar uma página parcialmente funcional.
+- Para ações, ocultar ou desabilitar o controle conforme a decisão de UX registrada para o módulo; quando desabilitado, explicar o motivo com texto acessível. A interface não deve oferecer um botão que aparenta funcionar e falha somente depois.
+- O backend continua sendo a fonte de verdade. Mesmo que um botão ou rota esteja oculto/protegido no frontend, todas as operações devem continuar validando a autorização no serviço/backend.
+
+### Perfil próprio e administração de usuários
+
+O módulo de usuários possui dois contextos distintos:
+
+1. **Meu perfil:** acessível a qualquer usuário autenticado a partir da área de conta no rodapé da sidebar. O usuário pode consultar nome, email e papel. Pode alterar nome, email e senha. O papel é somente leitura e não pode ser alterado pelo próprio usuário, inclusive quando ele é ADMIN.
+2. **Usuários:** item de navegação visível para todos. Usuários sem papel ADMIN podem abrir o item, mas recebem o estado de Acesso não permitido. Somente ADMIN pode listar/pesquisar, consultar detalhes, criar, editar outros usuários, alterar papéis e excluir contas.
+
+Regras que a interface deve respeitar, conforme o backend atual:
+
+- A listagem aceita filtros por nome, email e role, com paginação.
+- Criação exige nome, email, senha e role.
+- Edição de outro usuário permite nome, email, senha e role; somente ADMIN pode alterar role.
+- O usuário não pode alterar seu próprio role nem excluir a própria conta.
+- O perfil próprio permite alterar somente nome, email e senha.
+- Senha deve ser opcional na edição e nunca exibida/preenchida com valor atual.
+- Papéis válidos: ADMIN, DEVELOPER, DESIGNER, MARKETING, QA, FINANCE e SALES.
+
+A página Users deve usar os dados retornados pelo backend (nome, email, role, createdAt, updatedAt) e a paginação real. Não inventar status de conta, último acesso, avatar ou permissões granulares que não existem no contrato.
 ## 12. Estados de interface e feedback
 
 Toda tela que carrega dados deverá considerar:
@@ -509,7 +548,7 @@ O frontend será desenvolvido em etapas pequenas e verificáveis:
 5. **Services:** listagem, criação/edição conforme endpoints existentes e página de detalhes.
 6. **Tasks:** listagem, filtros, detalhes e mutations de status/atribuição.
 7. **Notes:** listagem, criação, edição e exclusão.
-8. **Users:** listagem e ações permitidas pelo backend.
+8. **Users:** perfil próprio, listagem administrativa, filtros/paginação, criação/edição por modal, alteração de role e exclusão com confirmação; acesso negado para papéis não ADMIN.
 9. **Revisão:** responsividade, acessibilidade, estados de erro/vazio/loading, lint e build.
 
 Cada etapa deverá ser revisada antes de iniciar a próxima. Não implementar telas com dados fictícios como se fossem integrações concluídas.

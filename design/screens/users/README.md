@@ -1,6 +1,6 @@
 # Usuários — Briefing de design
 
-**Status:** Wireframe estrutural criado no MagicPath; aguardando revisão e aprovação.
+**Status:** Primeira implementação frontend concluída; aguardando validação local e revisão visual.
 
 ## Objetivo
 
@@ -98,3 +98,25 @@ Os nomes, emails e datas exibidos no wireframe são fictícios e servem apenas p
 - Não depender apenas da UI para autorização.
 - Não inventar filtros ou campos que o backend não oferece.
 - Preservar estados acessíveis, feedback e navegação por teclado.
+
+
+## Implementação frontend — primeira versão
+
+- Rota `/users` protegida para `ADMIN`; demais usuários autenticados visualizam a tela de acesso não permitido.
+- O item “Usuários” está presente na navegação lateral de Dashboard, Meu perfil e Administração para todos os usuários autenticados.
+- A listagem consome o endpoint paginado existente e apresenta nome, email, papel, data de criação e ações.
+- A pesquisa usa `name` ou `email` conforme o texto informado (contém `@` → email; caso contrário → nome), sem adicionar parâmetros inexistentes ao contrato.
+- O filtro de papel pode ser combinado com a pesquisa e reinicia a paginação.
+- O formulário compartilhado entre criação e edição valida nome, email, papel e senha; na edição, a senha é opcional e os campos sem alteração não são enviados.
+- A edição do próprio administrador não permite alterar o papel; a ação de excluir a própria conta não é exibida.
+- A exclusão utiliza `ConfirmDialog`, apresenta nome e email da conta afetada e mantém o diálogo aberto durante a operação ou quando a API retorna erro.
+- A autorização de rota é feita com `ProtectedRoute`; `RoleGate` também está disponível para ações condicionadas a papel.
+- A página possui estados de carregamento, erro com nova tentativa, lista vazia, sucesso e falha de mutation, além de tabela com rolagem horizontal em telas menores.
+
+Arquivos principais:
+- `frontend/src/pages/UsersPage.tsx`
+- `frontend/src/pages/AccessDeniedPage.tsx`
+- `frontend/src/components/shared/RoleGate.tsx`
+- `frontend/src/modules/users/components/UserFormDialog.tsx`
+
+A implementação ainda precisa ser validada localmente em desktop e mobile, incluindo lint, build e testes manuais dos fluxos administrativos.

@@ -35,7 +35,12 @@ export function EditOwnProfileDialog({
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; password?: string; confirmation?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    email?: string;
+    password?: string;
+    confirmation?: string;
+  }>({});
 
   function handleOpenChange(nextOpen: boolean) {
     if (updateOwnUser.isPending && !nextOpen) {
@@ -56,6 +61,10 @@ export function EditOwnProfileDialog({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!event.currentTarget.reportValidity()) {
+      return;
+    }
 
     const formData = new FormData(event.currentTarget);
     const normalizedName = String(formData.get("name") ?? "").trim();
@@ -143,19 +152,7 @@ export function EditOwnProfileDialog({
         <form
           id="edit-profile-form"
           className="space-y-5"
-          onSubmit={(event) => {
-            if (!event.currentTarget.reportValidity()) {
-              event.preventDefault();
-              return;
-            }
-
-            if (password && password !== confirmation) {
-              event.preventDefault();
-              return;
-            }
-
-            void handleSubmit(event);
-          }}
+          onSubmit={handleSubmit}
         >
           <div className="space-y-2">
             <label htmlFor="profile-name" className="text-sm font-medium">
@@ -177,7 +174,9 @@ export function EditOwnProfileDialog({
               className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             />
             {fieldErrors.name && (
-              <p id="profile-name-error" className="text-xs text-destructive" role="alert">{fieldErrors.name}</p>
+              <p id="profile-name-error" className="text-xs text-destructive" role="alert">
+                {fieldErrors.name}
+              </p>
             )}
           </div>
 
@@ -201,7 +200,9 @@ export function EditOwnProfileDialog({
               className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
             />
             {fieldErrors.email && (
-              <p id="profile-email-error" className="text-xs text-destructive" role="alert">{fieldErrors.email}</p>
+              <p id="profile-email-error" className="text-xs text-destructive" role="alert">
+                {fieldErrors.email}
+              </p>
             )}
           </div>
 
@@ -239,7 +240,9 @@ export function EditOwnProfileDialog({
                 className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
               />
               {fieldErrors.password && (
-                <p id="profile-password-error" className="text-xs text-destructive" role="alert">{fieldErrors.password}</p>
+                <p id="profile-password-error" className="text-xs text-destructive" role="alert">
+                  {fieldErrors.password}
+                </p>
               )}
             </div>
 
@@ -255,7 +258,6 @@ export function EditOwnProfileDialog({
                 name="new-password-confirmation"
                 type="password"
                 autoComplete="new-password"
-                minLength={8}
                 maxLength={72}
                 value={confirmation}
                 aria-invalid={Boolean(fieldErrors.confirmation)}

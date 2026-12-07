@@ -3,53 +3,55 @@
 **Data:** 2026-12-05  
 **Ferramenta:** MagicPath  
 **Projeto:** [services_api — Login e Dashboard](https://www.magicpath.ai/files/479976342516011008)  
-**Status:** Wireframes estruturais iniciais — não aprovados para implementação.
+**Status:** Wireframes estruturais usados como referência para a primeira implementação visual.
 
 ## Objetivo
 
-Fazer uma primeira exploração de hierarquia e composição para as telas Login e Dashboard existentes no frontend. Esta etapa não é um redesign final nem uma especificação de pixels. O foco foi tornar explícita uma possível estrutura visual antes de discutir acabamento.
+Explorar hierarquia e composição para as telas Login e Dashboard existentes no frontend. O foco foi estabelecer uma direção visual antes de discutir acabamento.
 
 ## Referências do projeto consideradas
 
 - `docs/frontend_guide.md`: direção Dark Technical, tema escuro fixo, densidade equilibrada, uso de tokens, preferência por listas para dados operacionais, responsividade e acessibilidade.
 - `design/screens/login/README.md`: preservar autenticação, estados e controles existentes.
 - `design/screens/dashboard/README.md`: respeitar dados e permissões reais do endpoint.
-- Implementação atual: `frontend/src/pages/LoginPage.tsx`, `frontend/src/pages/HomePage.tsx`, `frontend/src/styles/globals.css`.
+- Implementação: `frontend/src/pages/LoginPage.tsx`, `frontend/src/pages/HomePage.tsx`, `frontend/src/styles/globals.css`.
 - Contrato do dashboard: `frontend/src/modules/dashboard/types/dashboard.types.ts` e `backend/src/modules/dashboard/dashboard.service.ts` / `dashboard.repository.ts`.
 
-## Login — exploração inicial
+## Login — composição de referência
 
 A composição mantém o foco no formulário, com marca discreta, título direto, campos claramente identificados e ação principal destacada.
 
-Pontos a avaliar:
-- A tela atual já é simples; o ganho deve vir de refinamento de hierarquia, tipografia, largura do formulário, superfícies e estados de foco.
-- Evitar ilustração decorativa ou painel lateral sem função.
-- Preservar email, senha, revelar/ocultar senha, estado de envio, erro da API e navegação após autenticação.
-- A composição ainda precisa ser testada em viewport mobile e com mensagens de erro extensas.
+A primeira implementação:
+- Refinou a hierarquia entre marca, título, texto auxiliar e formulário.
+- Manteve uma superfície simples para o formulário, sem ilustração ou gradientes decorativos.
+- Preservou email, senha, revelar/ocultar senha, estado de envio, erro da API e navegação após autenticação.
+- Utiliza os tokens de tema existentes em vez de introduzir uma paleta paralela.
 
-## Dashboard — exploração inicial
+## Dashboard — composição de referência
 
-A exploração introduz uma sidebar e separa o conteúdo em resumo e atividade recente. A intenção é aproximar a interface de uma ferramenta operacional, não de uma landing page.
+A exploração introduziu uma sidebar e separou o conteúdo em resumo e atividade recente, aproximando a interface de uma ferramenta operacional.
 
-Pontos a avaliar:
-- A sidebar está alinhada à estrutura descrita no guia, mas as rotas de Services, Tasks, Notes e Users não devem ser apresentadas como destinos funcionais enquanto não existirem. A navegação deve refletir permissões e rotas reais.
-- Os indicadores ilustrados representam apenas os três agrupamentos atualmente exibidos: serviços visíveis, tarefas em aberto e anotações. Os números desenhados no wireframe são **fictícios** e não podem ser usados na implementação.
-- O layout precisa acomodar os estados loading, erro, ausência parcial de dados, conteúdo longo e diferentes permissões.
-- A API retorna coleções completas por status; a tela atual exibe apenas parte dos registros recentes. A exploração visual não resolve essa questão de payload/performance.
-- Avaliar se as listas devem ser independentes ou se uma composição com maior prioridade para tarefas em aberto ajuda mais o usuário. Essa decisão depende da finalidade operacional, não apenas da estética.
+A primeira implementação:
+- Incluiu sidebar fixa no desktop e drawer em telas menores.
+- Exibiu somente Dashboard como rota funcional; as demais áreas previstas no guia não foram apresentadas como links ativos porque ainda não possuem rotas implementadas.
+- Manteve os indicadores baseados nos três agrupamentos existentes: serviços visíveis, tarefas em aberto e anotações. Os números desenhados no wireframe eram fictícios e não foram usados.
+- Organizou serviços e tarefas em listas compactas e manteve as anotações em uma seção separada.
+- Preservou os estados de loading, erro, ausência parcial de dados e permissões.
 
-## Decisões ainda em aberto
+## Decisões de implementação
 
-- Se a sidebar deve aparecer já nesta fase ou somente quando as demais rotas estiverem implementadas.
-- Se o dashboard deve priorizar tarefas em aberto, serviços recentes ou manter a hierarquia atual.
-- Proporções, espaçamentos, tamanhos tipográficos e comportamento responsivo.
-- Tratamento detalhado de estados de foco, erro, carregamento e listas vazias.
+- O wireframe é uma referência de composição e hierarquia, não uma especificação pixel-perfect.
+- Cores, tipografia, bordas e espaçamentos usam os tokens e componentes já existentes no frontend.
+- Não foram adicionadas dependências.
+- O contrato da API e as regras de acesso do backend não foram alterados.
+- A implementação não resolve a otimização do payload do endpoint; essa questão permanece registrada para avaliação futura.
 
 ## Próxima revisão
 
-1. Revisar o wireframe no MagicPath.
-2. Corrigir hierarquia e conteúdo antes de adicionar detalhes visuais.
-3. Registrar decisões aprovadas nos briefings individuais.
-4. Só então preparar o mockup visual de alta fidelidade e implementar.
+1. Executar o build do frontend.
+2. Validar login e dashboard no navegador em desktop e mobile.
+3. Conferir estados de loading, erro e listas vazias.
+4. Comparar a implementação com a composição no MagicPath e ajustar o que não funcionar na prática.
 
-**Importante:** nenhum código do frontend foi alterado nesta exploração.
+**Branch:** `feat/frontend-auth-pages`  
+**Importante:** esta é a primeira implementação visual; o refinamento final depende da validação no navegador.

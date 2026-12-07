@@ -64,7 +64,7 @@ function ensureOwnProfileUpdateInput(
     payload.email = input.email;
   }
 
-  if (input.password !== undefined) {
+  if (input.password !== undefined && input.password.length > 0) {
     payload.password = input.password;
   }
 

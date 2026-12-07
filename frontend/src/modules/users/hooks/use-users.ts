@@ -26,8 +26,6 @@ export const userKeys = {
   detail: (userId: string) => [...userKeys.details(), userId] as const,
 };
 
-const currentUserKey = ["auth", "current-user"] as const;
-
 export function useUsers(filters: UserFilters = {}) {
   return useQuery({
     queryKey: userKeys.list(filters),
@@ -79,8 +77,9 @@ export function useUpdateOwnUser() {
     mutationFn: (input: UpdateOwnUserInput) => updateOwnUser(input),
     onSuccess: (user) => {
       queryClient.setQueryData(userKeys.detail(user.id), user);
-      queryClient.setQueryData(currentUserKey, user);
+      queryClient.setQueryData(["auth", "current-user"], user);
       queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
   });
 }

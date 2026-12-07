@@ -51,38 +51,10 @@ export async function updateUser(
   return response.data.data;
 }
 
-function ensureOwnProfileUpdateInput(
-  input: UpdateOwnUserInput,
-): UpdateOwnUserInput {
-  const payload: UpdateOwnUserInput = {};
-
-  if (input.name !== undefined) {
-    payload.name = input.name;
-  }
-
-  if (input.email !== undefined) {
-    payload.email = input.email;
-  }
-
-  if (input.password !== undefined) {
-    payload.password = input.password;
-  }
-
-  if (Object.keys(payload).length === 0) {
-    throw new Error("At least one profile field must be provided.");
-  }
-
-  return payload;
-}
-
 export async function updateOwnUser(
   input: UpdateOwnUserInput,
 ): Promise<User> {
-  const payload = ensureOwnProfileUpdateInput(input);
-  const response = await api.patch<ApiSuccessResponse<User>>(
-    "/users/me",
-    payload,
-  );
+  const response = await api.patch<ApiSuccessResponse<User>>("/users/me", input);
 
   return response.data.data;
 }

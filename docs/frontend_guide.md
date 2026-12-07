@@ -686,3 +686,36 @@ O guia continua sendo a referência técnica da implementação. A pasta `/desig
 - Priorizar a solução mais simples que mantenha o código legível e fácil de explicar.
 
 Este guia define a direção inicial. Mudanças serão feitas de forma consciente, documentadas e alinhadas com a evolução real do backend.
+
+
+## 18. Administração de usuários — implementação frontend
+
+A página de administração está disponível em `/users`, com acesso visual restrito ao papel `ADMIN`.
+
+### Permissões e navegação
+
+- O item “Usuários” permanece visível na sidebar para todos os usuários autenticados.
+- A rota usa `ProtectedRoute` com `allowedRoles={["ADMIN"]}`. Usuários autenticados sem esse papel recebem a tela `AccessDeniedPage`, com retorno ao Dashboard; não são redirecionados silenciosamente.
+- `RoleGate` é o componente reutilizável para condicionar ações e elementos da interface a um ou mais papéis.
+- Essas verificações são somente de experiência do usuário. A API continua sendo a autoridade para permitir ou negar operações.
+
+### Dados e operações
+
+- A página usa `useUsers`, `useDeleteUser` e os hooks de criação/edição já existentes no módulo.
+- A listagem usa `GET /api/users/find-users-by-filters` com paginação real (`page`, `limit`, `total`, `totalPages`).
+- O campo de pesquisa única direciona o texto para `email` quando contém `@`; nos demais casos, usa `name`. Isso respeita o contrato atual, que não oferece um parâmetro `search` nem uma busca OR entre nome e email.
+- O filtro de papel é aplicado separadamente e reinicia a paginação.
+- Criação envia nome, email, senha e papel. Edição envia somente os campos alterados; senha vazia é omitida.
+- A senha é validada no frontend com mínimo de 8 caracteres e máximo de 72 bytes UTF-8, conforme o backend.
+- Na edição da própria conta por um administrador, o papel é somente leitura e nunca é enviado. A exclusão da própria conta não é apresentada como ação.
+- A exclusão usa o componente compartilhado `ConfirmDialog`, identifica o usuário e mantém o diálogo aberto durante a operação ou em caso de erro.
+
+### Componentes e arquivos
+
+- `pages/UsersPage.tsx`: página, filtros, tabela, paginação e ações.
+- `pages/AccessDeniedPage.tsx`: estado de acesso restrito.
+- `components/shared/RoleGate.tsx`: gate reutilizável por papel.
+- `modules/users/components/UserFormDialog.tsx`: formulário de criação e edição.
+- `modules/users/hooks/use-users.ts`: queries, mutations e invalidação de cache.
+
+A página mantém o padrão Dark Technical, com tabela responsiva por rolagem horizontal controlada, estados de carregamento/erro/vazio, feedback de sucesso e confirmação de exclusão. A validação final de lint, build e comportamento visual deve ocorrer no ambiente local.

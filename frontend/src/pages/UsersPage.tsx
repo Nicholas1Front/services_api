@@ -438,7 +438,7 @@ export function UsersPage() {
       </div>
 
       <UserFormDialog
-        key={editingUser?.id ?? "new-user"}
+        key={`${isFormOpen ? "open" : "closed"}-${editingUser?.id ?? "new-user"}`}
         open={isFormOpen}
         onOpenChange={setIsFormOpen}
         user={editingUser}

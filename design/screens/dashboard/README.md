@@ -1,6 +1,6 @@
 # Dashboard — Briefing de design
 
-**Status:** Exploração estrutural 01 criada — aguardando revisão e aprovação.
+**Status:** Primeira implementação visual aplicada em `feat/frontend-auth-pages` — aguardando validação no navegador.
 
 ## Objetivo
 
@@ -8,11 +8,9 @@ Oferecer uma visão operacional rápida e personalizada para o usuário autentic
 
 ## Contexto funcional existente
 
-A primeira versão da tela já consome `GET /api/dashboard` e apresenta informações de serviços, tarefas e anotações conforme a visibilidade aplicada pelo backend.
+A tela consome `GET /api/dashboard` e apresenta informações de serviços, tarefas e anotações conforme a visibilidade aplicada pelo backend.
 
-A proposta visual deve considerar os dados e limites reais da resposta. Não criar indicadores, gráficos, ações ou informações que não tenham suporte nos contratos atuais.
-
-Antes de fechar o layout, conferir novamente:
+A implementação deve respeitar:
 
 - Estrutura real da resposta do endpoint.
 - Regras de visibilidade por usuário/papel.
@@ -20,48 +18,51 @@ Antes de fechar o layout, conferir novamente:
 - Conteúdo e ordenação das anotações recentes.
 - Estados de carregamento, erro e ausência de registros.
 
+Não criar indicadores, gráficos, ações ou informações que não tenham suporte nos contratos atuais.
+
 ## Direção visual
 
 Aplicar Dark Technical, densidade equilibrada e minimalismo funcional. O dashboard deve parecer uma ferramenta de trabalho, não uma landing page ou painel genérico de métricas.
 
-## Exploração 01 no MagicPath
+## Referência no MagicPath
 
-Foi criado um wireframe estrutural com proposta de sidebar, resumo e áreas de atividade recente.
+O wireframe estrutural apresenta uma sidebar, resumo e áreas de atividade recente.
 
 - [Abrir o projeto no MagicPath](https://www.magicpath.ai/files/479976342516011008)
 - Registro da exploração: [magicpath-exploration-01.md](../../references/magicpath-exploration-01.md)
 
-**Atenção:** os números apresentados no wireframe são fictícios e servem apenas para representar a hierarquia dos indicadores. Não representam dados reais do banco/API. Os itens de navegação adicionais são previstos no guia, mas não devem ser tratados como rotas já implementadas.
+A implementação usa o wireframe como referência de composição e hierarquia, adaptando os detalhes aos tokens e componentes existentes. Não é uma reprodução pixel a pixel.
 
-## Princípios de conteúdo
+## Decisões da primeira implementação
 
-- Priorizar informações que ajudem a decidir o que fazer em seguida.
-- Manter rótulos e status claros; não depender apenas das cores.
-- Evitar gráficos decorativos e métricas sem ação associada.
-- Não transformar cada dado em um card independente.
-- Preservar espaço para evolução da navegação, sem desenhar módulos ainda inexistentes como se estivessem prontos.
+- Sidebar fixa no desktop e drawer em telas menores.
+- Somente Dashboard aparece como navegação funcional, pois é a única rota de módulo implementada nesta etapa. Não exibir destinos falsos para Services, Tasks, Notes ou Users.
+- Os três indicadores usam os agrupamentos reais da resposta: serviços visíveis, tarefas em aberto e anotações.
+- Os números são calculados com os dados retornados pela API; nenhum valor de exemplo do wireframe foi utilizado.
+- Serviços e tarefas aparecem em listas compactas, com status e metadados disponíveis no contrato.
+- Anotações aparecem em uma seção própria, mantendo título, conteúdo, data e tipo de referência.
 
-## Estados obrigatórios
+## Estados preservados
 
 - Carregamento inicial.
 - Erro ao carregar e ação de tentar novamente.
 - Dashboard sem serviços, tarefas ou anotações.
-- Dados parciais (por exemplo, uma seção sem registros e outras preenchidas).
+- Dados parciais.
 - Conteúdo com nomes/títulos longos.
 - Diferentes permissões e quantidades de dados.
 - Layout em largura reduzida.
 
 ## Observação técnica
 
-A implementação atual recebe a coleção retornada pelo endpoint, embora a interface exiba apenas uma parte dos registros recentes. A proposta visual não deve esconder essa consideração de performance. Em uma etapa futura, avaliar paginação/limites ou agregações no backend se o volume justificar.
+O endpoint retorna coleções completas por status, embora a interface mostre somente uma parte dos registros recentes. A implementação visual não altera esse contrato. Em uma etapa futura, avaliar paginação/limites ou agregações no backend se o volume justificar.
 
-## Aprovação
+## Validação pendente
 
-- [ ] Estrutura de conteúdo e prioridades revisadas.
-- [ ] Wireframe revisado e hierarquia aprovada.
-- [ ] Dados e permissões conferidos com o backend.
-- [ ] Estados e responsividade avaliados.
-- [ ] Mockup visual aprovado e artefatos registrados.
-- [ ] Implementação comparada com o modelo aprovado.
+- [x] Estrutura e hierarquia inicial aplicadas.
+- [x] Dados e permissões alinhados ao contrato atual.
+- [x] Navegação sem destinos não implementados.
+- [ ] Conferir visualmente em desktop, tablet e mobile.
+- [ ] Testar loading, erro, listas vazias e dados parciais.
+- [ ] Ajustar detalhes após validação no navegador.
 
-**Status atual:** exploração estrutural inicial criada; ainda não existe mockup aprovado.
+**Implementação:** `frontend/src/pages/HomePage.tsx` na branch `feat/frontend-auth-pages`.

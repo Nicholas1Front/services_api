@@ -68,6 +68,6 @@ design/
 - [Login](./screens/login/README.md): briefing da tela de autenticação.
 - [Dashboard](./screens/dashboard/README.md): briefing da tela inicial autenticada.
 
-## Status dos artefatos
+- [Meu perfil](./screens/profile/README.md): consulta e edição do perfil próprio.\n- [Usuários](./screens/users/README.md): administração de contas, roles e permissões.\n- [Padrões de Dialog](./components/dialogs/README.md): modais de criação, edição e confirmação destrutiva.\n- [Exploração visual 02](./references/users-and-permissions-01.md): wireframes de perfil, usuários e permissões.\n\n## Status dos artefatos
 
 Os briefings de Login e Dashboard foram iniciados, mas ainda **não representam designs aprovados**. Imagens, protótipos e especificações visuais serão adicionados após a etapa de exploração e revisão.

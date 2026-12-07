@@ -483,7 +483,8 @@ Rotas previstas:
 | --- | --- |
 | `/login` | Login |
 | `/` | Redirecionamento para Dashboard |
-| `/dashboard` | Dashboard |\n| `/profile` | Meu perfil |
+| `/dashboard` | Dashboard |
+| `/profile` | Meu perfil |
 | `/services` | Lista de serviços |
 | `/services/:id` | Detalhes do serviço |
 | `/tasks` | Lista de tarefas |
@@ -567,7 +568,8 @@ A fundação técnica foi preparada em uma branch de trabalho. Já estão implem
 - Tela inicial autenticada em `/dashboard`, consumindo `GET /dashboard` para exibir indicadores e registros recentes de serviços, tarefas e anotações conforme as permissões aplicadas no backend.
 - Logout na tela inicial; o token local é descartado mesmo quando a API não responde, conforme a implementação do backend.
 - `QueryClient` e `QueryProvider`, integrados ao `App.tsx`.
-- React Router conectado com rota pública de login, rotas privadas de dashboard e Meu perfil, proteção de sessão e redirecionamento de rotas desconhecidas.\n- Primeira versão da página Meu perfil em `/profile`, com dados do usuário autenticado, edição por Dialog compartilhado e atualização da sessão por TanStack Query.
+- React Router conectado com rota pública de login, rotas privadas de dashboard e Meu perfil, proteção de sessão e redirecionamento de rotas desconhecidas.
+- Primeira versão da página Meu perfil em `/profile`, com dados do usuário autenticado, edição por Dialog compartilhado e atualização da sessão por TanStack Query.
 - Tailwind CSS 4, tokens globais, Inter Variable e shadcn/ui inicializado.
 - Lucide React configurado como biblioteca de ícones. Importar os ícones necessários diretamente de `lucide-react`; não foi criada uma camada de ícones própria porque ela não agregaria valor nesta fase.
 

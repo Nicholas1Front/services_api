@@ -238,7 +238,6 @@ export function UserFormDialog({
               <select
                 id="user-role"
                 name="role"
-                required
                 value={role}
                 disabled={isPending}
                 aria-invalid={Boolean(fieldErrors.role)}
@@ -267,7 +266,6 @@ export function UserFormDialog({
                 name="password"
                 type="password"
                 autoComplete="new-password"
-                required={!isEditing}
                 value={password}
                 disabled={isPending}
                 aria-invalid={Boolean(fieldErrors.password)}
@@ -284,7 +282,6 @@ export function UserFormDialog({
                 name="password-confirmation"
                 type="password"
                 autoComplete="new-password"
-                required={!isEditing}
                 value={confirmation}
                 disabled={isPending}
                 aria-invalid={Boolean(fieldErrors.confirmation)}

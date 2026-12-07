@@ -94,6 +94,8 @@ export function EditOwnProfileDialog({
       if (newPassword !== passwordConfirmation) {
         nextFieldErrors.confirmation = "A confirmação da senha não corresponde.";
       }
+    } else if (passwordConfirmation) {
+      nextFieldErrors.password = "Informe a nova senha para confirmar a alteração.";
     }
 
     if (Object.keys(nextFieldErrors).length > 0) {
@@ -173,7 +175,7 @@ export function EditOwnProfileDialog({
                 setFormError(null);
                 setFieldErrors((current) => ({ ...current, name: undefined }));
               }}
-              className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+              className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive"
             />
             {fieldErrors.name && (
               <p id="profile-name-error" className="text-xs text-destructive" role="alert">

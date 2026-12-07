@@ -165,10 +165,12 @@ export function EditOwnProfileDialog({
               required
               maxLength={100}
               value={name}
+              disabled={updateOwnUser.isPending}
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby={fieldErrors.name ? "profile-name-error" : undefined}
               onChange={(event) => {
                 setName(event.target.value);
+                setFormError(null);
                 setFieldErrors((current) => ({ ...current, name: undefined }));
               }}
               className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
@@ -191,10 +193,12 @@ export function EditOwnProfileDialog({
               autoComplete="email"
               required
               value={email}
+              disabled={updateOwnUser.isPending}
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? "profile-email-error" : undefined}
               onChange={(event) => {
                 setEmail(event.target.value);
+                setFormError(null);
                 setFieldErrors((current) => ({ ...current, email: undefined }));
               }}
               className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
@@ -231,10 +235,12 @@ export function EditOwnProfileDialog({
                 autoComplete="new-password"
                 maxLength={72}
                 value={password}
+                disabled={updateOwnUser.isPending}
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={fieldErrors.password ? "profile-password-error" : undefined}
                 onChange={(event) => {
                   setPassword(event.target.value);
+                  setFormError(null);
                   setFieldErrors((current) => ({ ...current, password: undefined }));
                 }}
                 className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
@@ -260,10 +266,12 @@ export function EditOwnProfileDialog({
                 autoComplete="new-password"
                 maxLength={72}
                 value={confirmation}
+                disabled={updateOwnUser.isPending}
                 aria-invalid={Boolean(fieldErrors.confirmation)}
                 aria-describedby={fieldErrors.confirmation ? "profile-confirmation-error" : undefined}
                 onChange={(event) => {
                   setConfirmation(event.target.value);
+                  setFormError(null);
                   setFieldErrors((current) => ({ ...current, confirmation: undefined }));
                 }}
                 className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"

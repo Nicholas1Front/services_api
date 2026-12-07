@@ -203,7 +203,7 @@ export function EditOwnProfileDialog({
                 setFormError(null);
                 setFieldErrors((current) => ({ ...current, email: undefined }));
               }}
-              className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+              className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive"
             />
             {fieldErrors.email && (
               <p id="profile-email-error" className="text-xs text-destructive" role="alert">
@@ -245,7 +245,7 @@ export function EditOwnProfileDialog({
                   setFormError(null);
                   setFieldErrors((current) => ({ ...current, password: undefined }));
                 }}
-                className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive"
               />
               {fieldErrors.password && (
                 <p id="profile-password-error" className="text-xs text-destructive" role="alert">
@@ -276,7 +276,7 @@ export function EditOwnProfileDialog({
                   setFormError(null);
                   setFieldErrors((current) => ({ ...current, confirmation: undefined }));
                 }}
-                className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive"
               />
               {fieldErrors.confirmation && (
                 <p id="profile-confirmation-error" className="text-xs text-destructive" role="alert">

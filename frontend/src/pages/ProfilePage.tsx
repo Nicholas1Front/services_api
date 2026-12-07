@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { AlertCircle, Check, ChevronRight, KeyRound, LayoutDashboard, LoaderCircle, Mail, Menu, PencilLine, ShieldCheck, UserRound, X } from "lucide-react";
+import { AlertCircle, Check, ChevronRight, KeyRound, Layers3, LayoutDashboard, LoaderCircle, Mail, Menu, PencilLine, ShieldCheck, UserRound, X } from "lucide-react";
 import { ApiError } from "@/api/api.error";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -208,7 +208,7 @@ export function ProfilePage() {
       <aside className={`${isSidebarOpen ? "flex" : "hidden"} fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex`}>
         <div className="flex h-16 items-center gap-3 border-b border-sidebar-border px-5">
           <div className="flex size-9 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-            <span className="text-xs font-bold tracking-tight">SA</span>
+            <Layers3 className="size-[18px]" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold tracking-tight">Services API</p>

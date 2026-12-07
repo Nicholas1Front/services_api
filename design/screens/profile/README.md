@@ -1,6 +1,6 @@
 # Meu perfil — Briefing de design
 
-**Status:** Wireframe estrutural criado no MagicPath; aguardando revisão e aprovação.
+**Status:** Primeira implementação frontend concluída; aguardando validação visual e funcional no ambiente local.
 
 ## Objetivo
 
@@ -55,3 +55,15 @@ O wireframe usa dados ilustrativos apenas para indicar campos. O role mostrado d
 - Não expor senha.
 - Não adicionar upload de avatar, preferências ou outros campos sem suporte no backend.
 - Não tratar permissões visuais como substitutas da autorização da API.
+
+## Implementação frontend — primeira versão
+
+- Rota protegida: `/profile`.
+- Os dados de nome, email e papel vêm do usuário autenticado no `AuthProvider`, carregado por `GET /api/users/me`; não há uma segunda chamada redundante na página.
+- O modal utiliza os componentes compartilhados `Dialog` e `DialogContent`.
+- A mutation usa `useUpdateOwnUser` e atualiza o cache da sessão para refletir as mudanças na página e na identificação da conta.
+- A edição envia somente os campos realmente alterados. A senha permanece opcional, exige confirmação, respeita o mínimo de 8 caracteres e o limite de 72 bytes do backend.
+- O papel é apresentado como informação somente leitura e nunca faz parte do payload.
+- A área de conta no rodapé da sidebar do Dashboard agora navega para Meu perfil.
+
+A página ainda precisa de validação visual em desktop/mobile e execução local de lint/build. Não considerar a etapa aprovada antes desses testes.

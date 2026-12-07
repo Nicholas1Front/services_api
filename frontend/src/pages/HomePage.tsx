@@ -304,17 +304,23 @@ export function HomePage() {
         </nav>
 
         <div className="border-t border-sidebar-border p-4">
-          <div className="flex items-center gap-3 rounded-lg px-2 py-2">
+          <Link
+            to="/profile"
+            onClick={() => setIsSidebarOpen(false)}
+            aria-label="Abrir meu perfil"
+            className="flex items-center gap-3 rounded-lg px-2 py-2 outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          >
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-xs font-semibold text-sidebar-accent-foreground">
               {user?.name?.charAt(0).toUpperCase() ?? "U"}
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{user?.name ?? "Usuário"}</p>
               <p className="truncate text-xs text-sidebar-foreground/55">
                 {user?.role ?? "Conta autenticada"}
               </p>
             </div>
-          </div>
+            <span className="text-xs text-sidebar-foreground/50">Perfil</span>
+          </Link>
         </div>
       </aside>
 

@@ -24,9 +24,7 @@ export const authService = {
 
     const token = jwt.sign(
       {
-        name: user.name,
-        email: user.email,
-        role: user.role,
+        tokenVersion: user.tokenVersion,
       },
       env.JWT_SECRET,
       {

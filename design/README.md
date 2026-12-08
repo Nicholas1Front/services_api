@@ -64,7 +64,13 @@ design/
 │   │   └── README.md
 │   ├── profile/
 │   │   └── README.md
-│   └── users/
+│   ├── users/
+│   │   └── README.md
+│   ├── services/
+│   │   └── README.md
+│   ├── tasks/
+│   │   └── README.md
+│   └── notes/
 │       └── README.md
 └── components/
     └── dialogs/

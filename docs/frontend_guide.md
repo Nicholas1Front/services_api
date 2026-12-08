@@ -750,3 +750,18 @@ Não oferecer filtros, operações ou metadados sem suporte no backend. Em parti
 2. Criar types, funções Axios e hooks TanStack Query por módulo.
 3. Implementar listagens, detalhes e formulários conforme os designs aprovados.
 4. Integrar navegação e revisar estados, permissões, responsividade, lint e build.
+
+
+## 20. Estado da camada de dados — Services, Tasks e Notes
+
+A primeira camada de integração dos três módulos foi criada seguindo a estrutura definida neste guia:
+
+- `modules/services/types/service.types.ts`, `api/services.api.ts` e `hooks/use-services.ts`.
+- `modules/tasks/types/task.types.ts`, `api/tasks.api.ts` e `hooks/use-tasks.ts`.
+- `modules/notes/types/note.types.ts`, `api/notes.api.ts` e `hooks/use-notes.ts`.
+
+As funções de API usam a instância Axios compartilhada e os envelopes reais de sucesso/paginação. Os hooks centralizam query keys, queries de listagem/detalhe, mutations e invalidação do Dashboard.
+
+A referência resumida de usuário usada nos relacionamentos foi adicionada em `modules/users/types/user.types.ts` como `UserSummary`, evitando repetir a mesma estrutura em cada domínio.
+
+**Importante:** esta etapa implementa a camada de dados, não as páginas finais. Os fluxos visuais estão especificados em `/design/screens/services`, `tasks` e `notes`. A construção das páginas e formulários deve seguir esses documentos e continuar respeitando as permissões do backend.

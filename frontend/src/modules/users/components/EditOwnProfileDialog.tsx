@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { AlertCircle, Check, KeyRound, LoaderCircle } from "lucide-react";
 import { ApiError } from "@/api/api.error";
+import { useAuth } from "@/modules/auth/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -30,6 +31,7 @@ export function EditOwnProfileDialog({
   onSuccess,
 }: EditOwnProfileDialogProps) {
   const updateOwnUser = useUpdateOwnUser();
+  const { logout } = useAuth();
   const [name, setName] = useState(initialName);
   const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState("");
@@ -129,6 +131,11 @@ export function EditOwnProfileDialog({
 
     try {
       await updateOwnUser.mutateAsync(payload);
+
+      if (newPassword) {
+        await logout();
+      }
+
       onOpenChange(false);
       onSuccess();
     } catch (error) {

@@ -767,7 +767,7 @@ A referência resumida de usuário usada nos relacionamentos foi adicionada em `
 **Importante:** esta etapa implementa a camada de dados, não as páginas finais. Os fluxos visuais estão especificados em `/design/screens/services`, `tasks` e `notes`. A construção das páginas e formulários deve seguir esses documentos e continuar respeitando as permissões do backend.
 
 
-## 8. Implementação dos módulos Services, Tasks e Notes
+## 21. Implementação dos módulos Services, Tasks e Notes
 
 - As páginas dos módulos usam WorkspaceLayout para manter navegação, header, sidebar responsiva e sessão consistentes.
 - Formulários usam o Dialog já existente em components/ui/dialog; confirmações destrutivas reutilizam ConfirmDialog. Não criar modais paralelos sem necessidade.

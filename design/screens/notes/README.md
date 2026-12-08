@@ -1,0 +1,82 @@
+# Notes — Design e fluxo
+
+**Status:** Especificação funcional e visual registrada; implementação pendente.
+
+## Objetivo
+
+Oferecer um espaço simples para registrar contexto e observações vinculadas a usuários, serviços ou tarefas. Notes é uma área de consulta e manutenção de registros, não um editor de documentos complexo.
+
+## Usuários e permissões
+
+| Ação | Quem pode executar |
+| --- | --- |
+| Listar/consultar | ADMIN vê todas; demais usuários veem somente as próprias |
+| Criar | Qualquer usuário autenticado |
+| Editar | Somente autor da anotação |
+| Excluir | Somente autor da anotação |
+
+Mesmo ADMIN não pode editar ou excluir anotações de outra pessoa. A listagem de ADMIN pode filtrar por autor; para usuários comuns, o filtro de autor não é apresentado porque a API ignora essa dimensão e restringe o resultado ao próprio usuário.
+
+## Contrato disponível
+
+- Listagem: `GET /notes/find-notes-by-filters`
+- Detalhe: `GET /notes/:id`
+- Criação: `POST /notes`
+- Edição: `PATCH /notes/:id`
+- Exclusão: `DELETE /notes/:id`
+
+Filtros: `title`, `entityId`, `entityTable`, `userId`, `page`, `limit`. A busca é por título; não há busca por conteúdo.
+
+Campos: título (1–150), conteúdo (1–10.000), referência obrigatória (`entityTable` e `entityId`). Entidades permitidas: `users`, `services`, `tasks`.
+
+## Estrutura da tela
+
+### Listagem
+
+- Cabeçalho “Notes”, com frase de apoio e ação “New note”.
+- Barra de filtros: título, tipo de referência e, somente para ADMIN, autor.
+- Conteúdo em lista vertical de registros, não em grade. Cada item mostra título, trecho do conteúdo, tipo e nome da referência, autor e data de atualização.
+- A referência deve ser clicável somente quando houver uma rota de destino implementada para a entidade; até lá, apresentar como metadado legível sem link quebrado.
+- Paginação real da API.
+- Não criar pastas, tags, notificações, lembretes, anexos ou editor rico: nada disso existe no modelo/contrato atual.
+
+### Editor
+
+Dialog de criação/edição com título, conteúdo em textarea e seleção da referência.
+- Referência: escolher primeiro o tipo (Usuário, Serviço ou Tarefa), depois selecionar uma entidade carregada por API real.
+- A lista de serviços e tarefas deve respeitar a visibilidade retornada pelo backend.
+- Para referências a usuários, usuários comuns só devem receber a própria conta como opção; ADMIN pode consultar usuários pela API administrativa.
+- Na edição, título e conteúdo são editáveis pelo autor; a referência permanece fixa porque o endpoint de update não aceita `entityId` nem `entityTable`.
+- Exibir limite de caracteres de forma discreta e validar antes do envio.
+
+### Leitura
+
+A lista deve permitir expandir o conteúdo completo sem sair da página. Manter texto legível e quebras de linha; evitar renderização HTML de conteúdo do usuário. O editor não precisa de toolbar ou formatação rica.
+
+## Linguagem visual
+
+- Lista vertical com divisores discretos e ritmo tipográfico consistente.
+- Título com destaque, trecho de conteúdo em segundo plano e referência em metadado.
+- Sem grade de cards, pastas coloridas, ícones decorativos ou aparência de aplicativo de notas genérico.
+- O conteúdo da anotação deve ser o foco; o restante fornece contexto.
+
+## Estados
+
+- Loading: skeleton de linhas de texto.
+- Empty inicial: explicar que ainda não existem anotações e oferecer “New note”.
+- Empty com filtro: informar que não houve correspondência e permitir limpar filtros.
+- Error: mensagem e retry.
+- Sem entidades para referência: explicar que é necessário existir um usuário/serviço/tarefa selecionável.
+- Após criar/editar/excluir, atualizar listagem, detalhe e dashboard.
+- Erros de autorização devem manter o conteúdo digitado e apresentar mensagem próxima ao formulário.
+
+## Responsividade e acessibilidade
+
+A lista mantém largura de leitura confortável. Em telas estreitas, metadados podem quebrar em linhas adicionais; não truncar conteúdo completo quando o item estiver expandido. Dialog deve ter título, descrição, labels, foco visível e uso por teclado.
+
+## Decisões que não devem ser inventadas no frontend
+
+- Não adicionar pastas, tags, anexos, notificações, datas de lembrete ou compartilhamento.
+- Não permitir alterar referência durante a edição, pois o endpoint não aceita esses campos.
+- Não apresentar busca por conteúdo, pois o backend filtra somente por título.
+- Não permitir edição/exclusão de nota alheia, nem mesmo para ADMIN.

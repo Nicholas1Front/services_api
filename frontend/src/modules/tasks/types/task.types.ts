@@ -1,7 +1,7 @@
 import type { ApiPagination } from "@/api/api.types";
 import type { UserRole } from "@/modules/auth/types/auth.types";
 import type { UserSummary } from "@/modules/users/types/user.types";
-import type { ServiceStatus, ServiceVisibility } from "@/modules/services/types/service.types";
+import type { ServiceVisibility } from "@/modules/services/types/service.types";
 
 export type TaskStatus =
   | "PENDING"
@@ -33,7 +33,7 @@ export interface Task {
   observations: string | null;
   createdAt: string;
   updatedAt: string;
-  service: TaskServiceReference & { status?: ServiceStatus };
+  service: TaskServiceReference;
   creator: UserSummary;
   assignedTo: UserSummary | null;
   visibility: TaskVisibility[];

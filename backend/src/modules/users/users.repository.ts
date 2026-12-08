@@ -58,10 +58,16 @@ export const usersRepository = {
       passwordHash?: string;
       role?: string;
     },
+    invalidateSessions: boolean,
   ) {
     return prisma.user.update({
       where: { id },
-      data,
+      data: {
+        ...data,
+        ...(invalidateSessions && {
+          tokenVersion: { increment: 1 },
+        }),
+      },
       select: userSelect,
     });
   },

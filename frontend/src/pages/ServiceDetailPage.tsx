@@ -63,7 +63,7 @@ export function ServiceDetailPage() {
           </aside>
         </div>
         <ServiceFormDialog key={`edit-${service.id}-${formOpen}`} open={formOpen} onOpenChange={setFormOpen} service={service} onSaved={setMessage} />
-        <ServiceVisibilityDialog key={`visibility-${service.id}`} service={service} open={visibilityOpen} onOpenChange={setVisibilityOpen} onSaved={setMessage} />
+        <ServiceVisibilityDialog key={`visibility-${service.id}`} service={service} open={visibilityOpen} onOpenChange={setVisibilityOpen} onSaved={() => setMessage("Visibilidade atualizada.")} />
         <ConfirmDialog open={deleteOpen} onOpenChange={setDeleteOpen} title="Excluir serviço" description={<>Excluir <strong>{service.title}</strong>? As tarefas vinculadas também serão removidas. Esta ação não pode ser desfeita.</>} confirmLabel="Excluir serviço" isPending={removeMutation.isPending} onConfirm={() => void confirmDelete()} />
       </>}
     </div>

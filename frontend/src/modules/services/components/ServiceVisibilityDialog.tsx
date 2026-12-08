@@ -14,7 +14,7 @@ const roles: { value: UserRole; label: string }[] = [
   { value: "SALES", label: "Comercial" },
 ];
 
-interface Props { service: Service | null; open: boolean; onOpenChange: (open: boolean) => void; onSaved: (message: string) => void; }
+interface Props { service: Service | null; open: boolean; onOpenChange: (open: boolean) => void; onSaved: (service: Service) => void; }
 
 export function ServiceVisibilityDialog({ service, open, onOpenChange, onSaved }: Props) {
   const mutation = useUpdateServiceVisibility();
@@ -24,8 +24,8 @@ export function ServiceVisibilityDialog({ service, open, onOpenChange, onSaved }
     if (!service) return;
     setError(null);
     try {
-      await mutation.mutateAsync({ serviceId: service.id, input: { roles: selected } });
-      onSaved("Visibilidade atualizada.");
+      const updatedService = await mutation.mutateAsync({ serviceId: service.id, input: { roles: selected } });
+      onSaved(updatedService);
       onOpenChange(false);
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : "Não foi possível atualizar a visibilidade.");

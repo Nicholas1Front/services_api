@@ -42,12 +42,14 @@ export function TasksPage() {
   const [error, setError] = useState<string | null>(null);
   const tasksQuery = useTasks(filters);
   const ownedServicesQuery = useServices({ ownerId: user?.id, page: 1, limit: 100 });
-  const usersQuery = useUsers({ page: 1, limit: 100 });
-  const services = ownedServicesQuery.data?.services ?? [];
+  const visibleServicesQuery = useServices({ page: 1, limit: 100 });
+  const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);
+  const ownedServices = ownedServicesQuery.data?.services ?? [];
+  const services = visibleServicesQuery.data?.services ?? [];
   const users = isAdmin ? usersQuery.data?.users ?? [] : [];
   const tasks = tasksQuery.data?.tasks ?? [];
   const pagination = tasksQuery.data?.pagination;
-  const canCreate = services.length > 0;
+  const canCreate = ownedServices.length > 0;
 
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,7 +72,7 @@ export function TasksPage() {
 
   return <WorkspaceLayout title="Tasks">
     <section className="flex flex-col gap-4 border-b border-border pb-7 sm:flex-row sm:items-end sm:justify-between"><div className="max-w-2xl space-y-2"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Execução</p><h1 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">Tasks</h1><p className="text-sm leading-6 text-muted-foreground">Acompanhe tarefas e atualize o trabalho conforme sua relação com cada serviço.</p></div><Button onClick={() => { setEditing(null); setFormOpen(true); }} disabled={!canCreate}><Plus className="size-4" />New task</Button></section>
-    {!canCreate && <p className="rounded-lg border border-border bg-muted/20 px-4 py-3 text-sm text-muted-foreground">A criação de tarefas está disponível somente para proprietários de serviços. Nenhum serviço de sua propriedade foi encontrado.</p>}
+    {!ownedServicesQuery.isPending && !canCreate && <p className="rounded-lg border border-border bg-muted/20 px-4 py-3 text-sm text-muted-foreground">A criação de tarefas está disponível somente para proprietários de serviços. Nenhum serviço de sua propriedade foi encontrado.</p>}
     {(message || error) && <div role={error ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border px-4 py-3 text-sm ${error ? "border-destructive/25 bg-destructive/5 text-destructive" : "border-success/25 bg-success/5 text-success"}`}><AlertCircle className="mt-0.5 size-4 shrink-0" /><p className="flex-1">{error ?? message}</p><button onClick={() => { setError(null); setMessage(null); }} aria-label="Dispensar mensagem"><X className="size-4" /></button></div>}
     <section className="overflow-hidden rounded-xl border border-border bg-card">
       <form onSubmit={applyFilters} className="grid gap-3 border-b border-border p-4 sm:grid-cols-2 lg:grid-cols-[minmax(200px,1fr)_170px_210px_210px_auto] lg:items-end">
@@ -88,7 +90,7 @@ export function TasksPage() {
     </section>
     <footer className="flex items-center gap-2 border-t border-border pt-5 text-xs text-muted-foreground"><ShieldCheck className="size-3.5 text-success" />Ser ADMIN concede visibilidade ampla, não permissão irrestrita de edição.</footer>
     <Dialog open={Boolean(selected)} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="max-h-[min(90svh,760px)] overflow-y-auto"><DialogHeader><DialogTitle>{selected?.title}</DialogTitle><DialogDescription>Detalhes e permissões desta tarefa.</DialogDescription></DialogHeader>{selected && <div className="space-y-5"><div className="flex flex-wrap items-center gap-2"><span className={`rounded-md border px-2 py-1 text-xs ${statusStyles[selected.status]}`}>{statusLabels[selected.status]}</span><span className="text-xs text-muted-foreground">Atualizada em {dateLabel(selected.updatedAt)}</span></div><section className="space-y-2"><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Descrição</h3><p className="whitespace-pre-wrap text-sm leading-6">{selected.description}</p></section>{selected.observations && <section className="space-y-2"><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Observações</h3><p className="whitespace-pre-wrap text-sm leading-6">{selected.observations}</p></section>}<div className="grid gap-4 border-t border-border pt-4 sm:grid-cols-2"><div><p className="text-xs text-muted-foreground">Serviço</p><p className="mt-1 text-sm">{selected.service.title}</p></div><div><p className="text-xs text-muted-foreground">Criador</p><p className="mt-1 text-sm">{selected.creator.name}</p></div><div><p className="text-xs text-muted-foreground">Responsável</p><p className="mt-1 text-sm">{selected.assignedTo?.name ?? "Não atribuída"}</p></div><div><p className="text-xs text-muted-foreground">Entrega</p><p className="mt-1 text-sm">{dateLabel(selected.deliveryDate)}</p></div></div><div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">{canEdit(selected) && <Button variant="outline" onClick={() => { setEditing(selected); setFormOpen(true); setSelected(null); }}>Editar</Button>}{selected.creatorId === user?.id && <Button variant="destructive" onClick={() => setDeleting(selected)}>Excluir</Button>}</div></div>}</DialogContent></Dialog>
-    <TaskFormDialog key={`${formOpen ? "open" : "closed"}-${editing?.id ?? "new"}`} open={formOpen} onOpenChange={setFormOpen} task={editing} services={services} users={users} onSaved={setMessage} />
+    <TaskFormDialog key={`${formOpen ? "open" : "closed"}-${editing?.id ?? "new"}`} open={formOpen} onOpenChange={setFormOpen} task={editing} services={ownedServices} users={users} onSaved={setMessage} />
     <ConfirmDialog open={Boolean(deleting)} onOpenChange={open => { if (!open) setDeleting(null); }} title="Excluir tarefa" description={<>Excluir <strong>{deleting?.title}</strong>? Esta ação não pode ser desfeita.</>} confirmLabel="Excluir tarefa" isPending={deleteMutation.isPending} onConfirm={() => void confirmDelete()} />
   </WorkspaceLayout>;
 }

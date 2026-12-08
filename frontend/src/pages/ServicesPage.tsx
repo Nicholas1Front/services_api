@@ -41,7 +41,7 @@ export function ServicesPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const servicesQuery = useServices(filters);
-  const usersQuery = useUsers({ page: 1, limit: 100 });
+  const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);
   const deleteMutation = useDeleteService();
   const services = servicesQuery.data?.services ?? [];
   const pagination = servicesQuery.data?.pagination;

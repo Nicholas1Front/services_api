@@ -32,7 +32,7 @@ export function NotesPage() {
   const notesQuery = useNotes(filters);
   const servicesQuery = useServices({ page: 1, limit: 100 });
   const tasksQuery = useTasks({ page: 1, limit: 100 });
-  const usersQuery = useUsers({ page: 1, limit: 100 });
+  const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);
   const services = servicesQuery.data?.services ?? [];
   const tasks = tasksQuery.data?.tasks ?? [];
   const users = isAdmin ? usersQuery.data?.users ?? [] : [];

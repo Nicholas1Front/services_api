@@ -1,12 +1,20 @@
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 
 process.env.DATABASE_URL = "postgresql://test:test@localhost:5432/services_api_test";
 process.env.REDIS_URL = "redis://localhost:6379";
 process.env.JWT_SECRET = "test-secret-with-at-least-thirty-two-characters";
 
-const findSessionUser = jest.fn();
+const findSessionUser = jest.fn<
+  (id: string) => Promise<{
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+    tokenVersion: number;
+  } | null>
+>();
 
 jest.unstable_mockModule("../modules/auth/auth.repository.js", () => ({
   authRepository: {
@@ -23,7 +31,7 @@ const createRequest = (token: string) =>
     },
   }) as Request;
 
-const runMiddleware = (token: string, next = jest.fn()) => {
+const runMiddleware = (token: string, next: NextFunction = jest.fn()) => {
   const request = createRequest(token);
   const response = {} as Response;
   const result = authMiddleware(request, response, next) as unknown as Promise<void>;

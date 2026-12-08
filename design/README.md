@@ -82,4 +82,4 @@ design/
 
 ## Status dos artefatos
 
-Os briefings de Login e Dashboard foram iniciados, mas ainda **não representam designs aprovados**. Imagens, protótipos e especificações visuais serão adicionados após a etapa de exploração e revisão.
+Os documentos de Services, Tasks e Notes registram a arquitetura de experiência, permissões, estrutura e estados, mas ainda **não representam mockups visuais aprovados**. A exploração visual e a validação no MagicPath permanecem pendentes antes da implementação das páginas.

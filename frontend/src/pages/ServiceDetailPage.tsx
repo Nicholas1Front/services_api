@@ -27,6 +27,7 @@ export function ServiceDetailPage() {
   const [visibilityOpen, setVisibilityOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const service = query.data;
   const isAdmin = user?.role === "ADMIN";
   const isOwner = service?.ownerId === user?.id;
@@ -34,7 +35,7 @@ export function ServiceDetailPage() {
   async function confirmDelete() {
     if (!service || !isAdmin) return;
     try { await removeMutation.mutateAsync(service.id); navigate("/services", { replace: true }); }
-    catch (cause) { setMessage(cause instanceof ApiError ? cause.message : "Não foi possível excluir o serviço."); }
+    catch (cause) { setError(cause instanceof ApiError ? cause.message : "Não foi possível excluir o serviço."); }
   }
 
   return <WorkspaceLayout title={service?.title ?? "Service details"} eyebrow="Services">
@@ -47,7 +48,8 @@ export function ServiceDetailPage() {
           <div className="min-w-0 space-y-3"><div className="flex flex-wrap items-center gap-2"><span className="text-xs text-muted-foreground">Services</span><span className="text-xs text-muted-foreground">/</span><span className="text-xs text-muted-foreground">Detalhes</span></div><h1 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{service.title}</h1><span className={`inline-flex rounded-md border px-2 py-1 text-xs ${statusStyles[service.status]}`}>{statusLabels[service.status]}</span></div>
           <div className="flex flex-wrap gap-2">{isOwner && <Button variant="outline" onClick={() => setVisibilityOpen(true)}>Gerenciar visibilidade</Button>}{isAdmin && <><Button variant="outline" onClick={() => setFormOpen(true)}>Editar serviço</Button><Button variant="destructive" onClick={() => setDeleteOpen(true)}><Trash2 className="size-4" />Excluir</Button></>}</div>
         </header>
-        {message && <p role="alert" className="rounded-lg border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm text-destructive">{message}</p>}
+        {message && <p role="status" className="rounded-lg border border-success/25 bg-success/5 px-4 py-3 text-sm text-success">{message}</p>}
+        {error && <p role="alert" className="rounded-lg border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm text-destructive">{error}</p>}
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <section className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-6">
             <div className="space-y-2"><h2 className="text-sm font-semibold">Descrição</h2><p className="whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{service.description || "Nenhuma descrição informada."}</p></div>

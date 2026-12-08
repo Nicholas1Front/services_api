@@ -1,7 +1,13 @@
 import type { ApiPagination } from "@/api/api.types";
 import type { UserRole } from "@/modules/auth/types/auth.types";
 
-export interface UserSummary {\n  id: string;\n  name: string;\n  role: UserRole;\n}\n\nexport interface User {
+export interface UserSummary {
+  id: string;
+  name: string;
+  role: UserRole;
+}
+
+export interface User {
   id: string;
   name: string;
   email: string;

@@ -6,7 +6,6 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "@/api/api.error";
 import {
   clearAccessToken,
   getAccessToken,
@@ -40,20 +39,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     retry: false,
     staleTime: 30_000,
   });
-
-  const isUnauthorized =
-    currentUserQuery.error instanceof ApiError &&
-    currentUserQuery.error.statusCode === 401;
-
-  useEffect(() => {
-    if (!isUnauthorized) {
-      return;
-    }
-
-    clearAccessToken();
-    setToken(null);
-    queryClient.clear();
-  }, [isUnauthorized, queryClient]);
 
   useEffect(() => {
     const handleSessionExpired = () => {

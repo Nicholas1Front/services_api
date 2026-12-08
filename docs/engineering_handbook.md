@@ -526,3 +526,39 @@ Ao final da primeira versão, a Service API deverá representar uma aplicação 
 - deploy em ambiente de produção.
 
 Mais importante do que a quantidade de funcionalidades implementadas será a qualidade da arquitetura construída durante o processo.
+
+---
+
+# 16. Ciclo de vida das sessões e permissões
+
+A autenticação utiliza JWT com expiração de uma hora e uma versão de sessão armazenada no usuário.
+
+## Como a validação funciona
+
+1. O login gera um JWT contendo o ID do usuário (`sub`) e a versão atual (`tokenVersion`).
+2. Em cada requisição protegida, o middleware valida a assinatura e a expiração do JWT.
+3. O middleware consulta o usuário no PostgreSQL.
+4. Se o usuário não existir ou a versão do token for diferente da versão atual do banco, a requisição é recusada com HTTP 401.
+5. Nome, email e role são carregados do banco. A role nunca é confiada a partir de um valor antigo presente no JWT.
+
+## Quando as sessões são invalidadas
+
+A versão do usuário é incrementada quando:
+
+- a senha é alterada pelo próprio usuário;
+- um administrador altera a senha de outro usuário;
+- um administrador altera a role de outro usuário.
+
+A exclusão do usuário também invalida seus tokens, pois o middleware não encontra mais o registro.
+
+Quando a senha é alterada pelo próprio usuário, o frontend encerra a sessão atual e solicita um novo login.
+
+## Custo e trade-off
+
+A consulta ao PostgreSQL em cada requisição protegida adiciona uma leitura ao banco, mas garante que exclusões e mudanças de permissão sejam aplicadas imediatamente. Para o estágio atual do projeto, essa abordagem é mais simples e previsível do que introduzir uma lista de revogação no Redis.
+
+## Compatibilidade
+
+Após aplicar a migration que adiciona `token_version`, sessões emitidas pela implementação anterior não serão aceitas. Os usuários precisarão fazer login novamente para receber um token no novo formato.
+
+O logout comum continua removendo o token do navegador. Como o JWT é stateless, revogar apenas um dispositivo individual exigiria futuramente uma estrutura de sessões ou uma lista de tokens revogados; a versão atual é destinada à revogação de todas as sessões de um usuário em eventos sensíveis.

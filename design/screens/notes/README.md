@@ -1,6 +1,6 @@
 # Notes — Design e fluxo
 
-**Status:** Especificação funcional e visual registrada; implementação pendente.
+**Status:** Implementação inicial concluída na branch feat/frontend-services-tasks-notes; validação local de build e QA pendente.
 
 ## Objetivo
 
@@ -80,3 +80,14 @@ A lista mantém largura de leitura confortável. Em telas estreitas, metadados p
 - Não permitir alterar referência durante a edição, pois o endpoint não aceita esses campos.
 - Não apresentar busca por conteúdo, pois o backend filtra somente por título.
 - Não permitir edição/exclusão de nota alheia, nem mesmo para ADMIN.
+
+
+## Situação da implementação
+
+- Lista vertical com filtros por título e tipo de referência; filtro por autor somente para ADMIN.
+- Conteúdo expande na própria lista, mantendo texto simples e quebras de linha.
+- Criação exige referência real a usuário, serviço ou tarefa; na edição, a referência fica fixa.
+- Edição e exclusão são exibidas somente para o autor, inclusive quando o leitor é ADMIN.
+- Referências para serviços e tarefas apontam para as respectivas telas de detalhes; referências a usuários permanecem como metadados até existir uma rota de detalhe de usuário.
+- Nenhuma funcionalidade de pastas, tags, anexos, notificações ou lembretes foi adicionada.
+- Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.

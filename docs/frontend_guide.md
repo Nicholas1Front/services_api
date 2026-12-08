@@ -765,3 +765,12 @@ As funções de API usam a instância Axios compartilhada e os envelopes reais d
 A referência resumida de usuário usada nos relacionamentos foi adicionada em `modules/users/types/user.types.ts` como `UserSummary`, evitando repetir a mesma estrutura em cada domínio.
 
 **Importante:** esta etapa implementa a camada de dados, não as páginas finais. Os fluxos visuais estão especificados em `/design/screens/services`, `tasks` e `notes`. A construção das páginas e formulários deve seguir esses documentos e continuar respeitando as permissões do backend.
+
+
+## 8. Implementação dos módulos Services, Tasks e Notes
+
+- As páginas dos módulos usam WorkspaceLayout para manter navegação, header, sidebar responsiva e sessão consistentes.
+- Formulários usam o Dialog já existente em components/ui/dialog; confirmações destrutivas reutilizam ConfirmDialog. Não criar modais paralelos sem necessidade.
+- Listagens operacionais usam tabelas/linhas e paginação retornada pela API. Busca e filtros são aplicados explicitamente.
+- Controles são exibidos conforme as regras do domínio, mas a API continua sendo a fonte de verdade para autorização.
+- A listagem de usuários é ADMIN-only no backend. Não executar consultas de usuários para perfis comuns; use useUsers(filters, enabled) com enabled=false nesses casos. Se um fluxo não tiver um endpoint autorizado para selecionar usuários, não inventar opções locais.

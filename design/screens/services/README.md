@@ -1,6 +1,6 @@
 # Services — Design e fluxo
 
-**Status:** Especificação funcional e visual registrada; implementação pendente.
+**Status:** Implementação inicial concluída na branch feat/frontend-services-tasks-notes; validação local de build e QA pendente.
 
 ## Objetivo
 
@@ -89,3 +89,13 @@ Em telas estreitas, converter a tabela em linhas empilhadas com título primeiro
 - Não oferecer filtros por descrição ou data.
 - Não presumir que todo ADMIN pode gerenciar a visibilidade de qualquer serviço.
 - Não exibir serviços que a API não retornou.
+
+
+## Situação da implementação
+
+- Listagem operacional com filtros explícitos, paginação real, estados de carregamento/erro/vazio e versão responsiva.
+- Detalhes disponíveis em rota própria (/services/:serviceId) e em visualização rápida na listagem.
+- Formulário de criação/edição reutiliza o componente Dialog existente.
+- Exclusão reutiliza ConfirmDialog e informa sobre a remoção em cascata das tarefas.
+- A gestão de visibilidade é separada e só aparece para o proprietário, inclusive quando o usuário também é ADMIN.
+- Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.

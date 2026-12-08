@@ -1,6 +1,6 @@
 # Tasks — Design e fluxo
 
-**Status:** Especificação funcional e visual registrada; implementação pendente.
+**Status:** Implementação inicial concluída na branch feat/frontend-services-tasks-notes; validação local de build e QA pendente.
 
 ## Objetivo
 
@@ -86,3 +86,13 @@ No mobile, cada linha se transforma em bloco compacto com título, status e meta
 - Não oferecer alteração de visibilidade após criação.
 - Não oferecer alteração de responsável ou data a um responsável que não seja o criador.
 - Não usar Kanban como fluxo principal sem endpoint e decisão de produto específicos.
+
+
+## Situação da implementação
+
+- Listagem operacional com filtros, paginação, estados e responsividade; detalhes em rota própria (/tasks/:taskId) e visualização rápida.
+- Criação limita os serviços aos quais o usuário é proprietário e os papéis aos habilitados no serviço.
+- Edição respeita criador/responsável; data de entrega usa o endpoint separado e somente o criador pode alterá-la.
+- Exclusão só é apresentada ao criador. A visibilidade não é editável após a criação.
+- Limitação do contrato atual: a listagem de usuários é ADMIN-only. Por isso, o seletor de responsável só é apresentado quando um ADMIN está criando/atribuindo uma tarefa. Um proprietário não-ADMIN pode criar a tarefa sem responsável, mas não consegue escolher outro usuário sem um endpoint de consulta de usuários autorizado para esse fluxo. Isso não altera a autorização do backend.
+- Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.

@@ -84,7 +84,9 @@ export const usersService = {
       role: input.role,
     });
 
-    return usersRepository.update(userId, data);
+    const invalidateSessions = Boolean(passwordHash) || input.role !== undefined;
+
+    return usersRepository.update(userId, data, invalidateSessions);
   },
 
   async findUsersByFilters(actor: AuthenticatedUser, filters: FindUsersByFiltersInput) {

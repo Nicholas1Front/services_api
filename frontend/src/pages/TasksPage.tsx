@@ -34,7 +34,7 @@ export function TasksPage() {
   const [searchText, setSearchText] = useState("");
   const [statusDraft, setStatusDraft] = useState<TaskStatus | "">("");
   const [serviceDraft, setServiceDraft] = useState("");
-  const [assigneeDraft, setAssigneeDraft] = useState(isAdmin ? "" : user?.id ?? "");
+  const [assigneeDraft, setAssigneeDraft] = useState("");
   const [filters, setFilters] = useState<TaskFilters>({ page: 1, limit: 20 });
   const [selected, setSelected] = useState<Task | null>(null);
   const [editing, setEditing] = useState<Task | null>(null);
@@ -62,7 +62,7 @@ export function TasksPage() {
     if (assigneeDraft) next.assignedToId = assigneeDraft;
     setFilters(next); setMessage(null); setError(null);
   }
-  function clearFilters() { setSearchText(""); setStatusDraft(""); setServiceDraft(""); setAssigneeDraft(isAdmin ? "" : user?.id ?? ""); setFilters({ page: 1, limit: 20 }); }
+  function clearFilters() { setSearchText(""); setStatusDraft(""); setServiceDraft(""); setAssigneeDraft(""); setFilters({ page: 1, limit: 20 }); }
   async function confirmDelete() {
     if (!deleting || deleting.creatorId !== user?.id) return;
     try { await deleteMutation.mutateAsync(deleting.id); setDeleting(null); setSelected(null); setMessage("Tarefa excluída."); setError(null); }
@@ -81,7 +81,7 @@ export function TasksPage() {
         <div className="space-y-2"><label htmlFor="tasks-search" className="text-xs font-medium text-muted-foreground">Título da tarefa</label><div className="relative"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><input id="tasks-search" value={searchText} onChange={e => setSearchText(e.target.value)} placeholder="Buscar por título" className="h-10 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/30" /></div></div>
         <div className="space-y-2"><label htmlFor="tasks-status" className="text-xs font-medium text-muted-foreground">Status</label><select id="tasks-status" value={statusDraft} onChange={e => setStatusDraft(e.target.value as TaskStatus | "")} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm">{statuses.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
         <div className="space-y-2"><label htmlFor="tasks-service" className="text-xs font-medium text-muted-foreground">Serviço</label><select id="tasks-service" value={serviceDraft} onChange={e => setServiceDraft(e.target.value)} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"><option value="">Todos os serviços</option>{(services).map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</select></div>
-        <div className="space-y-2"><label htmlFor="tasks-assignee" className="text-xs font-medium text-muted-foreground">Responsável</label><select id="tasks-assignee" value={assigneeDraft} onChange={e => setAssigneeDraft(e.target.value)} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm">{isAdmin && <option value="">Todos os responsáveis</option>}<option value={user?.id ?? ""}>Atribuídas a mim</option>{isAdmin && users.filter(u => u.id !== user?.id).map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</select></div>
+        <div className="space-y-2"><label htmlFor="tasks-assignee" className="text-xs font-medium text-muted-foreground">Responsável</label><select id="tasks-assignee" value={assigneeDraft} onChange={e => setAssigneeDraft(e.target.value)} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"><option value="">Todos os responsáveis</option><option value={user?.id ?? ""}>Atribuídas a mim</option>{isAdmin && users.filter(u => u.id !== user?.id).map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</select></div>
         <div className="flex gap-2"><Button type="submit" className="flex-1 lg:flex-none"><Search className="size-4" />Buscar</Button><Button type="button" variant="outline" onClick={clearFilters}>Limpar</Button></div>
       </form>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 text-xs text-muted-foreground sm:px-5"><span>{pagination?.total ?? 0} tarefas encontradas</span>{tasksQuery.isFetching && <span>Atualizando…</span>}</div>

@@ -34,6 +34,14 @@ api.interceptors.response.use(
       return Promise.reject(error);
     }
 
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      error.config?.headers?.get("Authorization")
+    ) {
+      window.dispatchEvent(new Event("auth:session-expired"));
+    }
+
     return Promise.reject(normalizeApiError(error));
   },
 );

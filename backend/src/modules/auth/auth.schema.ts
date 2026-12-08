@@ -7,9 +7,7 @@ export const loginSchema = z.object({
 
 export const jwtPayloadSchema = z.object({
   sub: z.string().min(1),
-  name: z.string(),
-  email: z.string().email(),
-  role: z.string().min(1),
+  tokenVersion: z.number().int().nonnegative(),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;

@@ -37,7 +37,7 @@ api.interceptors.response.use(
     if (
       axios.isAxiosError(error) &&
       error.response?.status === 401 &&
-      error.config?.headers?.get("Authorization")
+      error.config?.headers?.get("Authorization") === `Bearer ${getAccessToken()}`
     ) {
       window.dispatchEvent(new Event("auth:session-expired"));
     }

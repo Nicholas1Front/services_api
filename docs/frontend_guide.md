@@ -719,3 +719,34 @@ A página de administração está disponível em `/users`, com acesso visual re
 - `modules/users/hooks/use-users.ts`: queries, mutations e invalidação de cache.
 
 A página mantém o padrão Dark Technical, com tabela responsiva por rolagem horizontal controlada, estados de carregamento/erro/vazio, feedback de sucesso e confirmação de exclusão. A validação final de lint, build e comportamento visual deve ocorrer no ambiente local.
+
+
+## 19. Services, Tasks e Notes — contratos e experiência
+
+As telas e os fluxos dos três módulos foram especificados em `/design/screens`:
+
+- `services`: listagem paginada, detalhe, CRUD administrativo e gerenciamento de visibilidade pelo proprietário.
+- `tasks`: listagem paginada, filtros, detalhe e edição conforme criador/responsável; criação somente pelo proprietário do serviço.
+- `notes`: lista paginada, editor simples e referências a usuários, serviços ou tarefas; edição e exclusão somente pelo autor.
+
+Antes de implementar ou alterar esses módulos, consultar os respectivos READMEs de design e conferir os schemas/controllers/services do backend. Os tipos do frontend devem refletir os DTOs efetivamente retornados, não os modelos Prisma.
+
+### Regras de integração
+
+- Serviços: filtros `title`, `status`, `ownerId`, `page`, `limit`; status `PENDING`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`.
+- Tarefas: filtros `title`, `status`, `serviceId`, `assignedToId`, `page`, `limit`; status `PENDING`, `IN_PROGRESS`, `BLOCKED`, `COMPLETED`, `CANCELLED`.
+- Anotações: filtros `title`, `entityId`, `entityTable`, `userId`, `page`, `limit`; entidades `users`, `services`, `tasks`.
+- Os três módulos usam o envelope de sucesso existente e a paginação real da API.
+- Mutations devem invalidar suas próprias queries e o Dashboard quando a operação afetar os dados agregados.
+- A interface nunca substitui a autorização do backend; gates visuais são apenas UX.
+
+### Limites do contrato atual
+
+Não oferecer filtros, operações ou metadados sem suporte no backend. Em particular: não existe edição de visibilidade da tarefa; a referência de uma anotação não pode ser alterada depois da criação; busca de Notes é por título, não pelo conteúdo; e a visibilidade de Services e Tasks depende das regras de papel documentadas nos designs.
+
+### Ordem da etapa
+
+1. Registrar os fluxos e decisões visuais em `/design/screens/services`, `tasks` e `notes`.
+2. Criar types, funções Axios e hooks TanStack Query por módulo.
+3. Implementar listagens, detalhes e formulários conforme os designs aprovados.
+4. Integrar navegação e revisar estados, permissões, responsividade, lint e build.

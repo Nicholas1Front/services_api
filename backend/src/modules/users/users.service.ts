@@ -18,6 +18,16 @@ const ensureAdmin = (actor: AuthenticatedUser) => {
   }
 };
 
+const findUserOrFail = async (userId: string) => {
+  const user = await usersRepository.findById(userId);
+
+  if (!user) {
+    throw new AppError("User not found", 404, "USER_NOT_FOUND");
+  }
+
+  return user;
+};
+
 const ensureAllowedRole = (role: string) => {
   if (!allowedRoles.includes(role as UserRole)) {
     throw new AppError("Invalid user role", 400, "INVALID_USER_ROLE");
@@ -73,6 +83,8 @@ export const usersService = {
       ensureAllowedRole(input.role);
     }
 
+    await findUserOrFail(userId);
+
     const passwordHash = input.password
       ? await bcrypt.hash(input.password, PASSWORD_SALT_ROUNDS)
       : undefined;
@@ -123,6 +135,8 @@ export const usersService = {
     if (userId === actor.id) {
       throw new AppError("You cannot delete your own account", 400, "SELF_DELETE_NOT_ALLOWED");
     }
+
+    await findUserOrFail(userId);
 
     return usersRepository.delete(userId);
   },

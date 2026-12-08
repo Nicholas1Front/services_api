@@ -34,7 +34,7 @@ export function TaskFormDialog({ open, onOpenChange, task = null, services, user
   const [observations, setObservations] = useState(task?.observations ?? "");
   const [deliveryDate, setDeliveryDate] = useState(task?.deliveryDate?.slice(0, 10) ?? "");
   const [assignedToId, setAssignedToId] = useState(task?.assignedToId ?? "");
-  const [roles, setRoles] = useState<string[]>([]);
+  const [roles, setRoles] = useState<UserRole[]>([]);
   const [error, setError] = useState<string | null>(null);
   const selectedService = services.find(service => service.id === serviceId);
   const canAssign = isEditing && isCreator && isAdmin;
@@ -72,7 +72,7 @@ export function TaskFormDialog({ open, onOpenChange, task = null, services, user
         await createMutation.mutateAsync({
           serviceId, title: cleanTitle, description: cleanDescription, status,
           deliveryDate: deliveryDate ? new Date(`${deliveryDate}T12:00:00`).toISOString() : null,
-          observations: cleanObservations || null, assignedToId: assignedToId || null, roles: roles as UserRole[],
+          observations: cleanObservations || null, assignedToId: assignedToId || null, roles,
         });
         onSaved("Tarefa criada.");
       }

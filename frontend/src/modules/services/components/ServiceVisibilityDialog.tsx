@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AlertCircle, Check, LoaderCircle, ShieldCheck } from "lucide-react";
 import { ApiError } from "@/api/api.error";
 import { Button } from "@/components/ui/button";
@@ -18,13 +18,8 @@ interface Props { service: Service | null; open: boolean; onOpenChange: (open: b
 
 export function ServiceVisibilityDialog({ service, open, onOpenChange, onSaved }: Props) {
   const mutation = useUpdateServiceVisibility();
-  const [selected, setSelected] = useState<UserRole[]>([]);
+  const [selected, setSelected] = useState<UserRole[]>(() => service?.visibility.map(item => item.role) ?? []);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => {
-    if (!service) return;
-    setSelected(service.visibility.map(item => item.role));
-    setError(null);
-  }, [service]);
   async function submit() {
     if (!service) return;
     setError(null);

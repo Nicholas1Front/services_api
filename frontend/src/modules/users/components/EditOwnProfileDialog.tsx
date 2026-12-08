@@ -154,7 +154,8 @@ export function EditOwnProfileDialog({
           <DialogTitle>Editar perfil</DialogTitle>
           <DialogDescription>
             Atualize seus dados de acesso. Seu papel de usuário não pode ser
-            alterado por esta tela.
+            alterado por esta tela. Ao alterar sua senha, você precisará entrar
+            novamente.
           </DialogDescription>
         </DialogHeader>
 

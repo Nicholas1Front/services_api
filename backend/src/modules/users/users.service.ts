@@ -12,6 +12,12 @@ import { usersRepository } from "./users.repository.js";
 
 const PASSWORD_SALT_ROUNDS = 12;
 
+const hasPrismaErrorCode = (error: unknown, code: string) =>
+  typeof error === "object" &&
+  error !== null &&
+  "code" in error &&
+  error.code === code;
+
 const ensureAdmin = (actor: AuthenticatedUser) => {
   if (actor.role !== "ADMIN") {
     throw new AppError("Administrator access required", 403, "FORBIDDEN");
@@ -41,12 +47,20 @@ export const usersService = {
 
     const passwordHash = await bcrypt.hash(input.password, PASSWORD_SALT_ROUNDS);
 
-    return usersRepository.create({
-      name: input.name,
-      email: input.email,
-      passwordHash,
-      role: input.role,
-    });
+    try {
+      return await usersRepository.create({
+        name: input.name,
+        email: input.email,
+        passwordHash,
+        role: input.role,
+      });
+    } catch (error) {
+      if (hasPrismaErrorCode(error, "P2002")) {
+        throw new AppError("Email is already in use", 409, "EMAIL_ALREADY_IN_USE");
+      }
+
+      throw error;
+    }
   },
 
   async getOwnProfile(actor: AuthenticatedUser) {
@@ -98,7 +112,15 @@ export const usersService = {
 
     const invalidateSessions = Boolean(passwordHash) || input.role !== undefined;
 
-    return usersRepository.update(userId, data, invalidateSessions);
+    try {
+      return await usersRepository.update(userId, data, invalidateSessions);
+    } catch (error) {
+      if (hasPrismaErrorCode(error, "P2002")) {
+        throw new AppError("Email is already in use", 409, "EMAIL_ALREADY_IN_USE");
+      }
+
+      throw error;
+    }
   },
 
   async findUsersByFilters(actor: AuthenticatedUser, filters: FindUsersByFiltersInput) {
@@ -138,6 +160,18 @@ export const usersService = {
 
     await findUserOrFail(userId);
 
-    return usersRepository.delete(userId);
+    try {
+      return await usersRepository.delete(userId);
+    } catch (error) {
+      if (hasPrismaErrorCode(error, "P2003")) {
+        throw new AppError(
+          "User cannot be deleted while related records exist",
+          409,
+          "USER_HAS_RELATED_RECORDS",
+        );
+      }
+
+      throw error;
+    }
   },
 };

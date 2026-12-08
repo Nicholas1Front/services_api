@@ -75,7 +75,10 @@ design/
 - [Referências](./references/README.md): referências e observações.
 - [Login](./screens/login/README.md): briefing da tela de autenticação.
 - [Dashboard](./screens/dashboard/README.md): briefing da tela inicial autenticada.
-- [Meu perfil](./screens/profile/README.md): consulta e edição do perfil próprio.\n- [Services](./screens/services/README.md): listagem, detalhe, status e visibilidade por papel.\n- [Tasks](./screens/tasks/README.md): acompanhamento, atribuição, prazos e permissões de edição.\n- [Notes](./screens/notes/README.md): lista vertical, editor simples e referências a entidades.
+- [Meu perfil](./screens/profile/README.md): consulta e edição do perfil próprio.
+- [Services](./screens/services/README.md): listagem, detalhe, status e visibilidade por papel.
+- [Tasks](./screens/tasks/README.md): acompanhamento, atribuição, prazos e permissões de edição.
+- [Notes](./screens/notes/README.md): lista vertical, editor simples e referências a entidades.
 - [Usuários](./screens/users/README.md): administração de contas, roles e permissões.
 - [Padrões de Dialog](./components/dialogs/README.md): modais de criação, edição e confirmação destrutiva.
 - [Exploração visual 02](./references/users-and-permissions-01.md): wireframes de perfil, usuários e permissões.

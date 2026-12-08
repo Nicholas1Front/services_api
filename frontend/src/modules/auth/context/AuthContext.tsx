@@ -6,7 +6,6 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "@/api/api.error";
 import {
   clearAccessToken,
   getAccessToken,
@@ -41,20 +40,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
     staleTime: 30_000,
   });
 
-  const isUnauthorized =
-    currentUserQuery.error instanceof ApiError &&
-    currentUserQuery.error.statusCode === 401;
-
   useEffect(() => {
-    if (!isUnauthorized) {
-      return;
-    }
+    const handleSessionExpired = () => {
+      clearAccessToken();
+      setToken(null);
+      queryClient.clear();
+    };
 
-    clearAccessToken();
-    queryClient.removeQueries({
-      predicate: (query) => query.queryKey[0] !== "auth",
-    });
-  }, [isUnauthorized, queryClient]);
+    window.addEventListener("auth:session-expired", handleSessionExpired);
+
+    return () => {
+      window.removeEventListener("auth:session-expired", handleSessionExpired);
+    };
+  }, [queryClient]);
 
   const {
     mutateAsync: loginAsync,
@@ -81,6 +79,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
       if (token) {
         await logoutRequest();
       }
+    } catch {
+      // Local logout must still work when the server has already invalidated the token.
     } finally {
       clearAccessToken();
       setToken(null);
@@ -90,10 +90,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      user: isUnauthorized ? null : currentUserQuery.data ?? null,
-      isAuthenticated: Boolean(token) && Boolean(currentUserQuery.data) && !isUnauthorized,
-      isLoading:
-        Boolean(token) && !isUnauthorized && currentUserQuery.isPending,
+      user: currentUserQuery.data ?? null,
+      isAuthenticated: Boolean(token) && Boolean(currentUserQuery.data),
+      isLoading: Boolean(token) && currentUserQuery.isPending,
       isLoggingIn,
       login,
       logout,
@@ -102,7 +101,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
       currentUserQuery.data,
       currentUserQuery.isPending,
       isLoggingIn,
-      isUnauthorized,
       token,
       login,
       logout,

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import type { FormEvent } from "react";
 import { AlertCircle, Check, LoaderCircle } from "lucide-react";
 import { ApiError } from "@/api/api.error";
@@ -58,7 +59,8 @@ export function UserFormDialog({
   user = null,
   onSuccess,
 }: UserFormDialogProps) {
-  const { user: currentUser } = useAuth();
+  const { user: currentUser, logout } = useAuth();
+  const queryClient = useQueryClient();
   const createMutation = useCreateUser();
   const updateMutation = useUpdateUser();
   const isEditing = Boolean(user);
@@ -138,7 +140,21 @@ export function UserFormDialog({
           return;
         }
 
-        await updateMutation.mutateAsync({ userId: user.id, input: payload });
+        const updatedUser = await updateMutation.mutateAsync({
+          userId: user.id,
+          input: payload,
+        });
+
+        if (isCurrentUser) {
+          queryClient.setQueryData(["auth", "current-user"], updatedUser);
+
+          if (password) {
+            onOpenChange(false);
+            await logout();
+            return;
+          }
+        }
+
         onSuccess("Usuário atualizado com sucesso.");
       } else {
         const payload: CreateUserInput = {

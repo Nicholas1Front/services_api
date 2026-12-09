@@ -8,6 +8,9 @@ import {
   Check,
   CirclePlus,
   LayoutDashboard,
+  Layers3,
+  FileText,
+  Activity,
   LoaderCircle,
   LogOut,
   Menu,
@@ -226,6 +229,9 @@ export function UsersPage() {
             <LayoutDashboard className="size-4" aria-hidden="true" />
             Dashboard
           </Link>
+          <Link to="/services" onClick={() => setIsSidebarOpen(false)} className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/75 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"><Layers3 className="size-4" />Services</Link>
+          <Link to="/tasks" onClick={() => setIsSidebarOpen(false)} className="mt-1 flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/75 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"><Activity className="size-4" />Tasks</Link>
+          <Link to="/notes" onClick={() => setIsSidebarOpen(false)} className="mt-1 flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/75 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"><FileText className="size-4" />Notes</Link>
           <Link to="/users" onClick={() => setIsSidebarOpen(false)} aria-current="page" className="flex h-10 items-center gap-3 rounded-lg bg-sidebar-accent px-3 text-sm font-medium text-sidebar-accent-foreground outline-none ring-sidebar-ring focus-visible:ring-2">
             <Users className="size-4" aria-hidden="true" />
             Usuários

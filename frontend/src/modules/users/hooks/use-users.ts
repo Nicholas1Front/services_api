@@ -28,10 +28,11 @@ export const userKeys = {
 
 const currentUserKey = ["auth", "current-user"] as const;
 
-export function useUsers(filters: UserFilters = {}) {
+export function useUsers(filters: UserFilters = {}, enabled = true) {
   return useQuery({
     queryKey: userKeys.list(filters),
     queryFn: () => getUsers(filters),
+    enabled,
   });
 }
 

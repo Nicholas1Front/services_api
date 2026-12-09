@@ -243,6 +243,7 @@ export function EditOwnProfileDialog({
                 name="new-password"
                 type="password"
                 autoComplete="new-password"
+                minLength={8}
                 maxLength={72}
                 value={password}
                 disabled={updateOwnUser.isPending}
@@ -274,6 +275,7 @@ export function EditOwnProfileDialog({
                 name="new-password-confirmation"
                 type="password"
                 autoComplete="new-password"
+                minLength={8}
                 maxLength={72}
                 value={confirmation}
                 disabled={updateOwnUser.isPending}

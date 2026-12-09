@@ -127,6 +127,7 @@ Cada commit deve:
 - [x] Transições globais discretas para controles interativos e animação curta de entrada do conteúdo principal.
 - [x] Dialogs com transições de abertura/fechamento; drawers mobile com entrada suave nas telas que possuem navegação própria.
 - [x] Campos com estados globais consistentes de hover, foco, disabled e aria-invalid.
+- [x] Filtros, cabeçalhos de tabelas e linhas de Notes com superfícies/divisores mais perceptíveis, sem converter as listagens em grades de cards.
 - [x] Campos de senha de usuário/perfil alinhados ao mínimo de 8 caracteres e limite de 72 bytes do backend, mantendo validação de bytes com `TextEncoder`.
 - [x] Select de serviço e checkboxes de papéis da Task bloqueados durante o envio para evitar alteração visual do formulário enquanto a mutation está em andamento.
 
@@ -143,7 +144,7 @@ Cada commit deve:
 
 ### Ainda pendente
 
-- Revisar mais profundamente os estados visuais e o espaçamento das páginas de listagem/detalhe.
+- Revisar os detalhes das páginas de detalhe e os estados visuais restantes após validação no navegador.
 - Conferir formulários e estados de erro/empty/loading de cada módulo após a primeira rodada.
 - Fazer validação local de build, lint e testes; esta etapa não foi executada no ambiente do usuário.
 - Fazer inspeção visual em desktop e mobile no navegador.

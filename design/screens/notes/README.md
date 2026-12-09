@@ -89,6 +89,7 @@ A lista mantém largura de leitura confortável. Em telas estreitas, metadados p
 - Criação exige referência real a usuário, serviço ou tarefa; na edição, a referência fica fixa.
 - Edição e exclusão são exibidas somente para o autor, inclusive quando o leitor é ADMIN.
 - Referências para serviços e tarefas apontam para as respectivas telas de detalhes; referências a usuários permanecem como metadados até existir uma rota de detalhe de usuário.
+- A rota `/notes/:noteId` apresenta leitura contextual da anotação e só oferece links para Service/Task quando a API permite consultar a entidade referenciada; em Notes referenciadas a Task, o Service pai aparece apenas quando também está autorizado.
 - Nenhuma funcionalidade de pastas, tags, anexos, notificações ou lembretes foi adicionada.
 - Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.
 

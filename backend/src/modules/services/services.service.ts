@@ -31,7 +31,7 @@ const ensureServiceOwner = (
   ownerId: string,
 ) => {
   if (actor.id !== ownerId) {
-    throw new AppError("Only the service owner can change its visibility", 403, "FORBIDDEN");
+    throw new AppError("Only the service owner can modify this service", 403, "FORBIDDEN");
   }
 };
 

@@ -9,6 +9,8 @@ import { ServiceFormDialog } from "@/modules/services/components/ServiceFormDial
 import { ServiceVisibilityDialog } from "@/modules/services/components/ServiceVisibilityDialog";
 import { useAuth } from "@/modules/auth/hooks/useAuth";
 import { useDeleteService, useService } from "@/modules/services/hooks/use-services";
+import { useTasks } from "@/modules/tasks/hooks/use-tasks";
+import { useNotes } from "@/modules/notes/hooks/use-notes";
 import type { ServiceStatus } from "@/modules/services/types/service.types";
 import type { UserRole } from "@/modules/auth/types/auth.types";
 
@@ -22,6 +24,8 @@ export function ServiceDetailPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const query = useService(serviceId);
+  const tasksQuery = useTasks({ serviceId, page: 1, limit: 100 });
+  const notesQuery = useNotes({ entityTable: "services", entityId: serviceId, page: 1, limit: 100 });
   const removeMutation = useDeleteService();
   const [formOpen, setFormOpen] = useState(false);
   const [visibilityOpen, setVisibilityOpen] = useState(false);
@@ -62,6 +66,26 @@ export function ServiceDetailPage() {
             {isOwner ? <Button variant="outline" className="w-full" onClick={() => setVisibilityOpen(true)}>Editar papéis autorizados</Button> : <p className="text-xs leading-5 text-muted-foreground">Somente o proprietário pode alterar a visibilidade deste serviço.</p>}
           </aside>
         </div>
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-base font-semibold">Tarefas vinculadas</h2><p className="mt-1 text-xs text-muted-foreground">Somente tarefas que sua conta tem autorização para visualizar.</p></div><span className="text-xs tabular-nums text-muted-foreground">{tasksQuery.data?.pagination.total ?? 0} tarefas</span></div>
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            {tasksQuery.isPending ? <div className="space-y-3 p-5" role="status" aria-label="Carregando tarefas"><div className="h-4 w-1/3 animate-pulse rounded bg-muted" /><div className="h-4 w-2/3 animate-pulse rounded bg-muted" /></div>
+            : tasksQuery.isError ? <div className="p-5 text-sm text-destructive">Não foi possível carregar as tarefas vinculadas. <button type="button" className="underline underline-offset-4" onClick={() => void tasksQuery.refetch()}>Tentar novamente</button></div>
+            : !tasksQuery.data?.tasks.length ? <p className="p-5 text-sm text-muted-foreground">Nenhuma tarefa vinculada disponível para sua conta.</p>
+            : <ul className="divide-y divide-border">{tasksQuery.data.tasks.map(task => <li key={task.id}><Link to={"/tasks/" + task.id} className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-muted/30 sm:flex-row sm:items-center sm:justify-between"><span className="min-w-0"><span className="block truncate text-sm font-medium text-foreground">{task.title}</span><span className="mt-1 block text-xs text-muted-foreground">Criada por {task.creator.name}{task.assignedTo ? " · Responsável: " + task.assignedTo.name : ""}</span></span><span className="text-xs text-muted-foreground">{task.status === "PENDING" ? "Pendente" : task.status === "IN_PROGRESS" ? "Em andamento" : task.status === "BLOCKED" ? "Bloqueada" : task.status === "COMPLETED" ? "Concluída" : "Cancelada"}</span></Link></li>)}</ul>}
+            {tasksQuery.data && tasksQuery.data.pagination.total > tasksQuery.data.tasks.length && <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">Exibindo as primeiras {tasksQuery.data.tasks.length} tarefas de {tasksQuery.data.pagination.total}. Use a listagem de Tasks para consultar o restante.</p>}
+          </div>
+        </section>
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-base font-semibold">Anotações relacionadas</h2><p className="mt-1 text-xs text-muted-foreground">Notas vinculadas a este serviço. A autoria continua definindo quem pode editá-las ou excluí-las.</p></div><span className="text-xs tabular-nums text-muted-foreground">{notesQuery.data?.pagination.total ?? 0} anotações</span></div>
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            {notesQuery.isPending ? <div className="space-y-3 p-5" role="status" aria-label="Carregando anotações"><div className="h-4 w-1/3 animate-pulse rounded bg-muted" /><div className="h-4 w-2/3 animate-pulse rounded bg-muted" /></div>
+            : notesQuery.isError ? <div className="p-5 text-sm text-destructive">Não foi possível carregar as anotações relacionadas. <button type="button" className="underline underline-offset-4" onClick={() => void notesQuery.refetch()}>Tentar novamente</button></div>
+            : !notesQuery.data?.notes.length ? <p className="p-5 text-sm text-muted-foreground">Nenhuma anotação relacionada disponível para sua conta.</p>
+            : <ul className="divide-y divide-border">{notesQuery.data.notes.map(note => <li key={note.id} className="px-4 py-3.5"><p className="text-sm font-medium">{note.title}</p><p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">{note.content}</p><p className="mt-2 text-xs text-muted-foreground">Por {note.user.name} · Atualizada em {dateLabel(note.updatedAt)}</p></li>)}</ul>}
+            {notesQuery.data && notesQuery.data.pagination.total > notesQuery.data.notes.length && <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">Exibindo as primeiras {notesQuery.data.notes.length} anotações de {notesQuery.data.pagination.total}.</p>}
+          </div>
+        </section>
         <ServiceFormDialog key={`edit-${service.id}-${formOpen}`} open={formOpen} onOpenChange={setFormOpen} service={service} onSaved={setMessage} />
         <ServiceVisibilityDialog key={`visibility-${service.id}`} service={service} open={visibilityOpen} onOpenChange={setVisibilityOpen} onSaved={() => setMessage("Visibilidade atualizada.")} />
         <ConfirmDialog open={deleteOpen} onOpenChange={setDeleteOpen} title="Excluir serviço" description={<>Excluir <strong>{service.title}</strong>? As tarefas vinculadas também serão removidas. Esta ação não pode ser desfeita.</>} confirmLabel="Excluir serviço" isPending={removeMutation.isPending} onConfirm={() => void confirmDelete()} />

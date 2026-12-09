@@ -42,6 +42,7 @@ export function useTasks(filters: TaskFilters = {}, enabled = true) {
     queryFn: () => getTasks(filters),
     enabled,
   });
+}
 
 export function useTask(taskId: string) {
   return useQuery({

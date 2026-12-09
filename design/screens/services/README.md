@@ -119,3 +119,19 @@ O detalhe do serviço deve funcionar como ponto de acompanhamento do trabalho as
 - Se os filtros/contratos atuais não forem suficientes para carregar essas relações com segurança, não buscar todos os registros e filtrar no frontend. Avaliar o contrato do backend antes da implementação.
 
 A task vinculada deve abrir sua própria rota, e a referência de note ao serviço deve apontar para o detalhe do serviço quando o usuário tiver acesso.
+
+
+## Regra consolidada de acesso e conteúdo agregado
+
+ADMIN pode consultar todos os Services, Tasks e Notes. Isso não significa que todo ADMIN possa alterar qualquer Service.
+
+- O proprietário do Service é o responsável pela gestão de visibilidade. A regra desejada para o produto é que somente esse owner possa editar/excluir o Service.
+- **Divergência atual do backend:** updateService e deleteService exigem apenas ADMIN, permitindo que um ADMIN não proprietário altere/exclua. A gestão de visibilidade já verifica owner. A API precisa ser ajustada para owner-only antes de considerar a regra garantida. Até lá, a UI não deve ser tratada como barreira de segurança.
+- Para usuários comuns, a consulta de Service depende de owner ou role autorizada.
+- No painel agregado, buscar Tasks por serviceId e Notes por referência services + entityId. ADMIN vê todas as correspondências; usuário comum vê Tasks que passam pelas regras de visibilidade e Notes próprias.
+- Criar Task continua restrito ao owner do Service. O criador da Task é o owner do Service. Edição geral fica com criador/responsável; alteração de responsável/data e exclusão ficam com criador.
+- ADMIN não proprietário pode consultar o Service e seu conteúdo agregado, mas não deve receber ações de alteração que pertençam ao owner/creator segundo a regra de produto.
+
+**Auditoria adicional:** o backend atual de Notes permite qualquer usuário autenticado criar uma Note para qualquer entidade existente, pois valida existência, mas não verifica se o autor pode consultar a entidade referenciada. Notes comuns continuam visíveis apenas ao autor; ADMIN vê todas. Decidir se a criação de Note deve validar também o acesso à referência.
+
+Cada seção agregada tem loading, vazio e erro independentes. Não filtrar registros no cliente para simular autorização.

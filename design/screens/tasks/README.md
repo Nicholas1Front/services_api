@@ -101,3 +101,18 @@ No mobile, cada linha se transforma em bloco compacto com título, status e meta
 ## Limite atual dos seletores
 
 A seleção de serviços e usuários carrega até 100 opções por consulta, respeitando o limite máximo dos endpoints atuais. Em workspaces com mais de 100 registros, opções posteriores podem não aparecer. A listagem de tarefas continua usando paginação real; uma evolução futura pode adotar seletores com busca/paginação remota.
+
+
+
+## Navegação contextual e registros relacionados
+
+No detalhe da task, além do conteúdo já previsto:
+
+- **Service relacionado:** exibir o serviço pai como link para `/services/:serviceId`, somente se o usuário puder consultá-lo.
+- **Notes relacionadas:** listar notes cuja referência aponta para a task, respeitando a regra de consulta de Notes (ADMIN consulta todas; demais usuários somente as próprias). Cada note abre sua leitura/detalhe quando disponível.
+- A task não deve conceder acesso ao serviço nem às notes relacionadas. Cada destino e cada query devem respeitar sua autorização própria.
+- O ADMIN pode ter visibilidade da task conforme a regra atual, mas isso não libera edição/exclusão. As permissões de edição permanecem com criador/responsável conforme a matriz acima.
+- O criador/proprietário do serviço não herda permissões sobre a task apenas por ser proprietário do serviço.
+- Loading, vazio e erro de cada relação devem ser tratados independentemente do conteúdo principal.
+
+Se a API não oferecer uma consulta segura para notes por referência à task, registrar a lacuna e avaliar endpoint/ajuste backend; não carregar notes de outros usuários para filtragem no navegador.

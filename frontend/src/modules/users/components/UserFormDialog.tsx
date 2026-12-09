@@ -270,6 +270,9 @@ export function UserFormDialog({
                 name="password"
                 type="password"
                 autoComplete="new-password"
+                required={!isEditing}
+                minLength={8}
+                maxLength={72}
                 value={password}
                 disabled={isPending}
                 aria-invalid={Boolean(fieldErrors.password)}
@@ -286,6 +289,9 @@ export function UserFormDialog({
                 name="password-confirmation"
                 type="password"
                 autoComplete="new-password"
+                required={!isEditing}
+                minLength={8}
+                maxLength={72}
                 value={confirmation}
                 disabled={isPending}
                 aria-invalid={Boolean(fieldErrors.confirmation)}

@@ -98,6 +98,9 @@ Em telas estreitas, converter a tabela em linhas empilhadas com título primeiro
 - Formulário de criação/edição reutiliza o componente Dialog existente.
 - Exclusão reutiliza ConfirmDialog e informa sobre a remoção em cascata das tarefas.
 - A gestão de visibilidade é separada e só aparece para o proprietário, inclusive quando o usuário também é ADMIN.
+- O detalhe agrega até 100 Tasks por serviceId e até 100 Notes por referência; a API mantém os filtros de autorização e cada seção possui loading/empty/error independente.
+- Tasks e Notes relacionadas abrem seus respectivos detalhes; a lista informa quando existem mais de 100 resultados.
+- Ações de editar/excluir Service aparecem somente para o owner, e a API também valida essa propriedade.
 - Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.
 
 

@@ -847,7 +847,7 @@ Esta seção separa **consultar** de **alterar**. Role ADMIN concede consulta gl
 - As regras são aplicadas pelo backend. A navegação agregada deve usar filtros existentes e deixar a API filtrar os resultados, nunca carregar dados amplos para filtrar no navegador.
 
 ### Alteração e criação
-- Service: a regra de produto desejada é que somente o owner/creator possa editar, excluir e gerenciar visibilidade. **Atenção: o backend atual usa apenas ensureAdmin em updateService e deleteService, permitindo que qualquer ADMIN altere/exclua Services de outros ADMINs.** A gestão de visibilidade já verifica ownerId. Até corrigir o backend, o frontend não deve apresentar a regra desejada como se já estivesse garantida pela API.
+- Service: somente o owner pode editar, excluir e gerenciar visibilidade. A criação continua restrita a ADMIN. A API valida ownerId em updateService, deleteService e nas operações de visibilidade; ADMIN não proprietário mantém consulta global, sem permissão de escrita.
 - Task: somente owner do Service pode criar (o backend define creatorId como service.ownerId). Criador e responsável podem editar campos gerais; somente criador pode alterar responsável, data de entrega ou excluir. A visibilidade da Task não pode ser editada depois da criação.
 - Note: qualquer usuário autenticado pode criar uma Note referenciando uma entidade existente. Somente o autor pode editar/excluir, inclusive quando o leitor é ADMIN. ADMIN consulta Notes de qualquer autor; demais usuários consultam somente as próprias.
 

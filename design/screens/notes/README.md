@@ -91,3 +91,8 @@ A lista mantém largura de leitura confortável. Em telas estreitas, metadados p
 - Referências para serviços e tarefas apontam para as respectivas telas de detalhes; referências a usuários permanecem como metadados até existir uma rota de detalhe de usuário.
 - Nenhuma funcionalidade de pastas, tags, anexos, notificações ou lembretes foi adicionada.
 - Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.
+
+
+## Limite atual dos seletores
+
+O editor carrega até 100 serviços, tarefas e usuários por consulta, respeitando o limite máximo dos endpoints. Em bases maiores, referências posteriores podem não aparecer no seletor mesmo existindo. A listagem de anotações permanece paginada. Para eliminar essa limitação será necessário um seletor com busca/paginação remota usando os filtros já disponíveis.

@@ -96,3 +96,8 @@ No mobile, cada linha se transforma em bloco compacto com título, status e meta
 - Exclusão só é apresentada ao criador. A visibilidade não é editável após a criação.
 - Limitação do contrato atual: a listagem de usuários é ADMIN-only. Por isso, o seletor de responsável só é apresentado quando um ADMIN está criando/atribuindo uma tarefa. Um proprietário não-ADMIN pode criar a tarefa sem responsável, mas não consegue escolher outro usuário sem um endpoint de consulta de usuários autorizado para esse fluxo. Isso não altera a autorização do backend.
 - Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.
+
+
+## Limite atual dos seletores
+
+A seleção de serviços e usuários carrega até 100 opções por consulta, respeitando o limite máximo dos endpoints atuais. Em workspaces com mais de 100 registros, opções posteriores podem não aparecer. A listagem de tarefas continua usando paginação real; uma evolução futura pode adotar seletores com busca/paginação remota.

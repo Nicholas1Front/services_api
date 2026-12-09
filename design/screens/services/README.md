@@ -99,3 +99,8 @@ Em telas estreitas, converter a tabela em linhas empilhadas com título primeiro
 - Exclusão reutiliza ConfirmDialog e informa sobre a remoção em cascata das tarefas.
 - A gestão de visibilidade é separada e só aparece para o proprietário, inclusive quando o usuário também é ADMIN.
 - Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.
+
+
+## Limite atual dos seletores
+
+Os filtros e formulários que precisam listar proprietários, serviços ou tarefas carregam até 100 opções por consulta, respeitando o limite máximo do endpoint. Em workspaces com mais de 100 registros, algumas opções podem não aparecer nesses seletores, mesmo existindo no backend. A listagem principal continua paginada normalmente. Uma evolução futura deve usar seletores com busca/paginação remota, sem alterar as permissões.

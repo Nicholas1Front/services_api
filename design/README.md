@@ -92,3 +92,27 @@ design/
 ## Status dos artefatos
 
 Os documentos de Services, Tasks e Notes registram a arquitetura de experiência, permissões, estrutura e estados, mas ainda **não representam mockups visuais aprovados**. A exploração visual e a validação no MagicPath permanecem pendentes antes da implementação das páginas.
+
+
+
+## Navegação contextual e motion
+
+As telas de detalhe de Services, Tasks e Notes devem formar uma rede de contexto navegável, respeitando a autorização de cada entidade:
+
+- Service: lista de tasks vinculadas e notes referenciadas ao service.
+- Task: link para o service pai e lista de notes referenciadas à task.
+- Note: link para a entidade referenciada (user, service ou task), quando houver rota e acesso; exibir contexto relacionado adicional somente quando retornado pela API e autorizado.
+- Dashboard: tornar clicáveis apenas itens que representam registros individuais com destino válido; métricas e gráficos permanecem informativos.
+
+O frontend não deve inferir autorização por relacionamento, papel ou autoria. As queries precisam consumir respostas já filtradas pelo backend; nunca carregar registros indiscriminadamente para filtrar no cliente. ADMIN pode consultar conforme as regras atuais, mas não recebe poderes extras de edição. Notes continuam editáveis/excluíveis apenas pelo autor. O proprietário do service não herda permissões sobre tasks/notes associadas.
+
+### Animações
+
+Direção: motion discreto e funcional, nunca decorativo. Preferir CSS/Tailwind nativos no primeiro momento, sem instalar biblioteca de animação. Aplicar transições curtas a hover/focus/active, expansão de seções, abertura/fechamento de dialogs e feedback de carregamento quando isso melhorar a compreensão da interação.
+
+- Animar principalmente opacity e transform; evitar animar propriedades que provoquem reflow contínuo.
+- Não atrasar navegação, feedback, submissões ou disponibilidade do conteúdo para aguardar animações.
+- Respeitar `prefers-reduced-motion`, removendo ou reduzindo movimento não essencial.
+- Evitar animações repetitivas, parallax, bounce, efeitos de entrada em cada linha e transições longas.
+- Manter foco, leitura por tecnologia assistiva e interação por teclado durante transições.
+- Adotar biblioteca somente se surgir requisito concreto que CSS não resolva de forma simples (por exemplo, transições coordenadas complexas entre layouts).

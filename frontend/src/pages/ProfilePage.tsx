@@ -1,20 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   Check,
   ChevronRight,
   KeyRound,
-  Layers3,
-  LayoutDashboard,
   Mail,
-  Menu,
   PencilLine,
   ShieldCheck,
   UserRound,
-  Users,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
 import { EditOwnProfileDialog } from "@/modules/users/components/EditOwnProfileDialog";
 import { useAuth } from "@/modules/auth/hooks/useAuth";
 import type { UserRole } from "@/modules/auth/types/auth.types";
@@ -69,7 +65,6 @@ function ProfileField({
 
 export function ProfilePage() {
   const { user } = useAuth();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
@@ -193,6 +188,9 @@ export function ProfilePage() {
         </header>
 
         <main className="mx-auto w-full max-w-screen-xl space-y-8 px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+    <WorkspaceLayout title="Meu perfil" eyebrow="Conta">
+      <div className="mx-auto w-full max-w-screen-xl space-y-8">
+
           <section className="flex flex-col gap-5 border-b border-border pb-7 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
@@ -322,9 +320,7 @@ export function ProfilePage() {
             <ShieldCheck className="size-3.5 shrink-0 text-success" aria-hidden="true" />
             Seu papel de acesso é somente leitura nesta página.
           </footer>
-        </main>
       </div>
-
       <EditOwnProfileDialog
         key={isEditOpen ? "editing" : "closed"}
         open={isEditOpen}
@@ -333,6 +329,6 @@ export function ProfilePage() {
         initialEmail={user.email}
         onSuccess={() => setSuccessMessage("Seu perfil foi atualizado.")}
       />
-    </div>
+    </WorkspaceLayout>
   );
 }

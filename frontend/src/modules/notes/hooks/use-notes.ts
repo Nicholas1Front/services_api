@@ -40,6 +40,7 @@ export function useNotes(filters: NoteFilters = {}, enabled = true) {
     queryFn: () => getNotes(filters),
     enabled,
   });
+}
 
 export function useNote(noteId: string) {
   return useQuery({

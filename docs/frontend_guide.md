@@ -859,7 +859,7 @@ Esta seção separa **consultar** de **alterar**. Role ADMIN concede consulta gl
 - Falha/403/404 em uma seção relacionada não deve ocultar as demais nem revelar se um registro inacessível existe.
 
 ### Auditoria obrigatória antes do release
-1. Corrigir ou decidir explicitamente a divergência de updateService/deleteService: owner-only é a regra desejada; hoje a API permite qualquer ADMIN.
+1. Regra owner-only de updateService/deleteService aplicada no backend e coberta por testes; confirmar a execução desses testes no ambiente local antes do release.
 2. Verificar se createNote deve validar que o autor tem acesso à entidade referenciada. Hoje o backend valida existência, mas não verifica a visibilidade do Service/Task/User de referência. A Note criada continua privada ao autor para usuários comuns.
 3. Testar combinações de ADMIN não proprietário, owner, criador, responsável, role autorizada e usuário sem acesso em consultas e mutations.
 4. Não considerar ocultar botões no frontend como controle de segurança. A API deve rejeitar operações não autorizadas.

@@ -293,7 +293,7 @@ export function UsersPage() {
           )}
 
           <section className="overflow-hidden rounded-xl border border-border bg-card">
-            <div className="border-b border-border px-4 py-4 sm:px-5">
+            <div className="border-b border-border bg-muted/10 px-4 py-4 sm:px-5">
               <form onSubmit={handleSearch} className="flex flex-col gap-3 lg:flex-row lg:items-end">
                 <div className="min-w-0 flex-1 space-y-2">
                   <label htmlFor="users-search" className="text-xs font-medium text-muted-foreground">Pesquisar por nome ou email</label>
@@ -366,7 +366,7 @@ export function UsersPage() {
               <>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[720px] border-collapse text-left">
-                    <thead className="border-y border-border bg-muted/25">
+                    <thead className="border-y border-border bg-muted/40">
                       <tr className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                         <th scope="col" className="px-5 py-3">Usuário</th>
                         <th scope="col" className="px-4 py-3">Papel</th>
@@ -378,7 +378,7 @@ export function UsersPage() {
                       {users.map((item) => {
                         const isCurrentUser = item.id === user?.id;
                         return (
-                          <tr key={item.id} className="transition-colors hover:bg-muted/20">
+                          <tr key={item.id} className="transition-colors hover:bg-muted/30">
                             <td className="px-5 py-3.5">
                               <div className="flex min-w-0 items-center gap-3">
                                 <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-muted/60 text-xs font-semibold text-muted-foreground">{getInitials(item.name) || "U"}</div>

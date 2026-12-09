@@ -116,3 +116,16 @@ No detalhe da task, além do conteúdo já previsto:
 - Loading, vazio e erro de cada relação devem ser tratados independentemente do conteúdo principal.
 
 Se a API não oferecer uma consulta segura para notes por referência à task, registrar a lacuna e avaliar endpoint/ajuste backend; não carregar notes de outros usuários para filtragem no navegador.
+
+
+## Matriz de acesso e navegação relacionada
+
+- ADMIN consulta todas as Tasks. Usuários comuns consultam Tasks se forem criadores, responsáveis ou tiverem role autorizada simultaneamente na Task e no Service pai.
+- Criar Task: somente owner do Service. O backend atribui o owner como creator.
+- Editar campos gerais: criador ou responsável.
+- Alterar responsável/data de entrega ou excluir: somente criador.
+- A visibilidade da Task não é editável após a criação.
+
+No detalhe, buscar Notes por referência tasks + entityId=taskId. ADMIN verá Notes de todos os autores; usuário comum verá somente as próprias Notes. O Service pai deve ser consultado/navegado com sua própria regra de acesso; não presumir que visualizar a Task concede automaticamente qualquer outra permissão.
+
+Um ADMIN não proprietário pode consultar a Task, mas não ganha permissão de edição/exclusão por ser ADMIN. A mesma regra vale para o conteúdo relacionado: cada módulo mantém sua própria autorização.

@@ -771,6 +771,6 @@ A referência resumida de usuário usada nos relacionamentos foi adicionada em `
 
 - As páginas dos módulos usam WorkspaceLayout para manter navegação, header, sidebar responsiva e sessão consistentes.
 - Formulários usam o Dialog já existente em components/ui/dialog; confirmações destrutivas reutilizam ConfirmDialog. Não criar modais paralelos sem necessidade.
-- Listagens operacionais usam tabelas/linhas e paginação retornada pela API. Busca e filtros são aplicados explicitamente.
+- Listagens operacionais usam tabelas/linhas e paginação retornada pela API. A seleção de uma linha abre a rota de detalhes correspondente; busca e filtros são aplicados explicitamente.
 - Controles são exibidos conforme as regras do domínio, mas a API continua sendo a fonte de verdade para autorização.
 - A listagem de usuários é ADMIN-only no backend. Não executar consultas de usuários para perfis comuns; use useUsers(filters, enabled) com enabled=false nesses casos. Se um fluxo não tiver um endpoint autorizado para selecionar usuários, não inventar opções locais.

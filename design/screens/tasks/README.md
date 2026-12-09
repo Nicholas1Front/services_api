@@ -90,7 +90,7 @@ No mobile, cada linha se transforma em bloco compacto com título, status e meta
 
 ## Situação da implementação
 
-- Listagem operacional com filtros, paginação, estados e responsividade; detalhes em rota própria (/tasks/:taskId) e visualização rápida.
+- Listagem operacional com filtros, paginação, estados e responsividade; a linha abre diretamente os detalhes em (/tasks/:taskId).
 - Criação limita os serviços aos quais o usuário é proprietário e os papéis aos habilitados no serviço.
 - Edição respeita criador/responsável; data de entrega usa o endpoint separado e somente o criador pode alterá-la.
 - Exclusão só é apresentada ao criador. A visibilidade não é editável após a criação.

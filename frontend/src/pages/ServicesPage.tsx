@@ -6,13 +6,11 @@ import { ApiError } from "@/api/api.error";
 import { Button } from "@/components/ui/button";
 import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
 import { ServiceFormDialog } from "@/modules/services/components/ServiceFormDialog";
-import { useServices } from "@/modules/services/hooks/use-services";
 import { useAuth } from "@/modules/auth/hooks/useAuth";
-
+import { useServices } from "@/modules/services/hooks/use-services";
 import { useUsers } from "@/modules/users/hooks/use-users";
-import type { ServiceFilters, ServiceStatus } from "@/modules/services/types/service.types";
-
 import type { UserRole } from "@/modules/auth/types/auth.types";
+import type { ServiceFilters, ServiceStatus } from "@/modules/services/types/service.types";
 
 const statuses: { value: ServiceStatus | ""; label: string }[] = [
   { value: "", label: "Todos os status" }, { value: "PENDING", label: "Pendente" },
@@ -79,6 +77,6 @@ export function ServicesPage() {
     </section>
     <footer className="flex items-center gap-2 border-t border-border pt-5 text-xs text-muted-foreground"><ShieldCheck className="size-3.5 text-success" />A API determina quais serviços estão disponíveis para cada usuário.</footer>
 
-    <ServiceFormDialog open={formOpen} onOpenChange={setFormOpen} onSaved={setMessage} />
+    <ServiceFormDialog key={formOpen ? "open" : "closed"} open={formOpen} onOpenChange={setFormOpen} onSaved={message => { setMessage(message); setError(null); }} />
   </WorkspaceLayout>;
 }

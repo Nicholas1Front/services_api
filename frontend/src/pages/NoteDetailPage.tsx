@@ -18,8 +18,8 @@ export function NoteDetailPage() {
   const note = noteQuery.data;
   const serviceQuery = useService(note?.entityTable === "services" ? note.entityId : "");
   const taskQuery = useTask(note?.entityTable === "tasks" ? note.entityId : "");
-  const taskServiceQuery = useService(note?.entityTable === "tasks" ? taskQuery.data?.service.id ?? "" : "");
   const canViewTaskService = Boolean(taskQuery.data && (user?.role === "ADMIN" || taskQuery.data.service.ownerId === user?.id || taskQuery.data.service.visibility.some(item => item.role === user?.role)));
+  const taskServiceQuery = useService(canViewTaskService ? taskQuery.data?.service.id ?? "" : "");
 
   return (
     <WorkspaceLayout title={note?.title ?? "Note details"} eyebrow="Notes">

@@ -36,12 +36,12 @@ async function invalidateTaskData(
   ]);
 }
 
-export function useTasks(filters: TaskFilters = {}) {
+export function useTasks(filters: TaskFilters = {}, enabled = true) {
   return useQuery({
     queryKey: taskKeys.list(filters),
     queryFn: () => getTasks(filters),
+    enabled,
   });
-}
 
 export function useTask(taskId: string) {
   return useQuery({

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
 import { TaskFormDialog } from "@/modules/tasks/components/TaskFormDialog";
 import { useAuth } from "@/modules/auth/hooks/useAuth";
+import { useTasks } from "@/modules/tasks/hooks/use-tasks";
 import { useServices } from "@/modules/services/hooks/use-services";
 import { useUsers } from "@/modules/users/hooks/use-users";
 import type { TaskFilters, TaskStatus } from "@/modules/tasks/types/task.types";

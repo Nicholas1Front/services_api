@@ -863,3 +863,8 @@ Esta seção separa **consultar** de **alterar**. Role ADMIN concede consulta gl
 2. Verificar se createNote deve validar que o autor tem acesso à entidade referenciada. Hoje o backend valida existência, mas não verifica a visibilidade do Service/Task/User de referência. A Note criada continua privada ao autor para usuários comuns.
 3. Testar combinações de ADMIN não proprietário, owner, criador, responsável, role autorizada e usuário sem acesso em consultas e mutations.
 4. Não considerar ocultar botões no frontend como controle de segurança. A API deve rejeitar operações não autorizadas.
+
+
+## 22. Refinamento visual e revisão de formulários
+
+A etapa de refinamento visual, microinterações, acessibilidade e auditoria de inputs está planejada em [`frontend_visual_refinement.md`](./frontend_visual_refinement.md). Consultar esse documento antes de alterar estilos globais, componentes de formulário ou páginas nesta etapa. Ele complementa, mas não substitui, os requisitos de cada tela em `/design/screens`.

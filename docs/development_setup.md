@@ -38,14 +38,20 @@ Abra o `.env` e substitua os valores de exemplo, principalmente a senha do Postg
 node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 ```
 
-Copie o resultado para `JWT_SECRET`. Não compartilhe esse valor, não o envie ao Git e não reutilize o segredo de desenvolvimento em produção.
+Copie o resultado para `JWT_SECRET`. Gere um segundo valor, independente, para `POSTGRES_PASSWORD` (a saída base64url também é adequada para a URL de conexão montada pelo Compose):
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+Não compartilhe esses valores, não os envie ao Git e não reutilize os segredos de desenvolvimento em produção.
 
 ### Variáveis do .env
 
 | Variável | Obrigatória | Finalidade |
 | --- | --- | --- |
 | `POSTGRES_USER` | Sim | Usuário criado no container PostgreSQL. |
-| `POSTGRES_PASSWORD` | Sim | Senha desse usuário. O Compose exige que esteja definida. |
+| `POSTGRES_PASSWORD` | Sim | Senha desse usuário. O Compose exige que esteja definida. Prefira caracteres URL-safe, pois o valor é interpolado na URL interna do PostgreSQL. |
 | `POSTGRES_DB` | Sim | Nome do banco criado pelo PostgreSQL. |
 | `JWT_SECRET` | Sim | Segredo usado para assinar e validar JWT. Deve possuir no mínimo 32 caracteres. |
 | `CORS_ORIGIN` | Não | Origem permitida pelo CORS. Padrão: `http://localhost:5173`. |

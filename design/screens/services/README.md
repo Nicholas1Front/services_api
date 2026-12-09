@@ -125,8 +125,8 @@ A task vinculada deve abrir sua própria rota, e a referência de note ao servi�
 
 ADMIN pode consultar todos os Services, Tasks e Notes. Isso não significa que todo ADMIN possa alterar qualquer Service.
 
-- O proprietário do Service é o responsável pela gestão de visibilidade. A regra desejada para o produto é que somente esse owner possa editar/excluir o Service.
-- **Divergência atual do backend:** updateService e deleteService exigem apenas ADMIN, permitindo que um ADMIN não proprietário altere/exclua. A gestão de visibilidade já verifica owner. A API precisa ser ajustada para owner-only antes de considerar a regra garantida. Até lá, a UI não deve ser tratada como barreira de segurança.
+- O proprietário do Service é o responsável por editar, excluir e gerenciar a visibilidade.
+- A API valida ownerId em updateService, deleteService e nas operações de visibilidade. A criação continua ADMIN-only; ADMIN não proprietário consulta globalmente, mas não recebe ações de escrita.
 - Para usuários comuns, a consulta de Service depende de owner ou role autorizada.
 - No painel agregado, buscar Tasks por serviceId e Notes por referência services + entityId. ADMIN vê todas as correspondências; usuário comum vê Tasks que passam pelas regras de visibilidade e Notes próprias.
 - Criar Task continua restrito ao owner do Service. O criador da Task é o owner do Service. Edição geral fica com criador/responsável; alteração de responsável/data e exclusão ficam com criador.

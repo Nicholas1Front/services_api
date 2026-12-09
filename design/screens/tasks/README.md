@@ -94,6 +94,8 @@ No mobile, cada linha se transforma em bloco compacto com título, status e meta
 - Criação limita os serviços aos quais o usuário é proprietário e os papéis aos habilitados no serviço.
 - Edição respeita criador/responsável; data de entrega usa o endpoint separado e somente o criador pode alterá-la.
 - Exclusão só é apresentada ao criador. A visibilidade não é editável após a criação.
+- O detalhe apresenta o Service pai como link somente quando a regra de acesso ao Service permite a consulta e agrega até 100 Notes próprias (ou todas para ADMIN) por referência à Task.
+- Notes relacionadas abrem a rota de leitura contextual da anotação.
 - Limitação do contrato atual: a listagem de usuários é ADMIN-only. Por isso, o seletor de responsável só é apresentado quando um ADMIN está criando/atribuindo uma tarefa. Um proprietário não-ADMIN pode criar a tarefa sem responsável, mas não consegue escolher outro usuário sem um endpoint de consulta de usuários autorizado para esse fluxo. Isso não altera a autorização do backend.
 - Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.
 

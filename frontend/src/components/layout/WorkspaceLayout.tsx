@@ -34,8 +34,8 @@ export function WorkspaceLayout({ title, eyebrow = "Workspace", children }: Work
 
   return (
     <div className="min-h-svh bg-background">
-      {isSidebarOpen && <button type="button" className="fixed inset-0 z-30 bg-background/70 backdrop-blur-[2px] md:hidden" onClick={() => setIsSidebarOpen(false)} aria-label="Fechar menu de navegação" />}
-      <aside className={`${isSidebarOpen ? "flex" : "hidden"} fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex`}>
+      {isSidebarOpen && <button type="button" className="fixed inset-0 z-30 animate-in fade-in-0 duration-150 bg-background/70 backdrop-blur-[2px] md:hidden" onClick={() => setIsSidebarOpen(false)} aria-label="Fechar menu de navegação" />}
+      <aside className={`${isSidebarOpen ? "flex animate-in slide-in-from-left duration-200" : "hidden"} fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex md:animate-none`}>
         <div className="flex h-16 items-center gap-3 border-b border-sidebar-border px-5">
           <div className="flex size-9 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"><Layers3 className="size-[18px]" aria-hidden="true" /></div>
           <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold tracking-tight">Services API</p><p className="text-[10px] font-medium uppercase tracking-[0.14em] text-sidebar-foreground/55">Workspace</p></div>

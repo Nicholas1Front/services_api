@@ -128,7 +128,7 @@ Direção: motion discreto e funcional, nunca decorativo. Preferir CSS/Tailwind 
 - Task: somente owner do Service cria. Criador e responsável editam campos gerais; somente criador altera responsável/data e exclui.
 - Note: qualquer autenticado pode criar referência a uma entidade existente; somente autor edita/exclui.
 
-**Divergência conhecida a resolver no backend:** a regra de produto esperada para Service é owner-only em edição/exclusão, mas a implementação atual de updateService e deleteService verifica apenas ADMIN. A gestão de visibilidade já verifica owner. Corrigir e testar a API antes do release se owner-only for confirmado.
+**Permissão de Service:** updateService, deleteService e gestão de visibilidade são restritos ao owner. A criação permanece ADMIN-only. ADMIN não proprietário tem consulta global, mas não permissão de escrita; essa regra foi aplicada no backend e coberta por testes de serviço.
 
 ### Consultas das áreas agregadas
 - Service: Tasks por serviceId; Notes por referência services + entityId. ADMIN recebe todas as correspondências; usuário comum recebe somente resultados autorizados pela API (Tasks visíveis e Notes próprias).

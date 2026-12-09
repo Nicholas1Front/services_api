@@ -7,6 +7,7 @@ import {
   PencilLine,
   ShieldCheck,
   UserRound,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
@@ -222,4 +223,4 @@ export function ProfilePage() {
       />
     </WorkspaceLayout>
   );
-}}
+}

@@ -111,3 +111,16 @@ A note mantém sua referência imutável, mas a leitura deve facilitar a navega�
 - Se ainda não houver rota de detalhe de usuário, a referência a usuário permanece como metadado não clicável.
 
 A navegação deve ser clara e discreta, sem transformar o conteúdo da note em um grande conjunto de cards.
+
+
+## Matriz de acesso e navegação relacionada
+
+- ADMIN consulta todas as Notes, independentemente do autor.
+- Usuário comum consulta somente Notes próprias.
+- Qualquer usuário autenticado pode criar Note referenciando uma entidade existente.
+- Somente o autor pode editar ou excluir, inclusive quando o leitor é ADMIN.
+- A Note não concede acesso à entidade referenciada; o link só deve navegar quando a rota existir e a API permitir a consulta.
+
+No detalhe de Service, ADMIN verá Notes de todos os autores que referenciam aquele Service; usuário comum verá somente as próprias Notes correspondentes. No detalhe de Task, aplica-se a mesma regra filtrando pela referência à Task.
+
+**Ponto de auditoria do backend:** hoje createNote valida que a entidade referenciada existe, mas não valida se o autor tem permissão para consultá-la. Decidir se essa validação adicional faz parte da regra de produto. Não presumir que a criação da Note conceda acesso ao Service ou Task.

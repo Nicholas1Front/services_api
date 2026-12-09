@@ -94,7 +94,7 @@ Em telas estreitas, converter a tabela em linhas empilhadas com título primeiro
 ## Situação da implementação
 
 - Listagem operacional com filtros explícitos, paginação real, estados de carregamento/erro/vazio e versão responsiva.
-- Detalhes disponíveis em rota própria (/services/:serviceId) e em visualização rápida na listagem.
+- Detalhes disponíveis em rota própria (/services/:serviceId); a seleção de uma linha abre diretamente essa rota.
 - Formulário de criação/edição reutiliza o componente Dialog existente.
 - Exclusão reutiliza ConfirmDialog e informa sobre a remoção em cascata das tarefas.
 - A gestão de visibilidade é separada e só aparece para o proprietário, inclusive quando o usuário também é ADMIN.

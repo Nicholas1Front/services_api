@@ -88,7 +88,8 @@ A lista mantém largura de leitura confortável. Em telas estreitas, metadados p
 - Conteúdo expande na própria lista, mantendo texto simples e quebras de linha.
 - Criação exige referência real a usuário, serviço ou tarefa; na edição, a referência fica fixa.
 - Edição e exclusão são exibidas somente para o autor, inclusive quando o leitor é ADMIN.
-- Referências para serviços e tarefas apontam para as respectivas telas de detalhes; referências a usuários permanecem como metadados até existir uma rota de detalhe de usuário.
+- Referências para serviços e tarefas apontam para as respectivas telas de detalhes somente quando a consulta da entidade correspondente está disponível para a conta; referências a usuários permanecem como metadados até existir uma rota de detalhe de usuário.
+- Na listagem, os links de referência dependem das entidades retornadas pelas consultas de opções (limite atual de 100); a tela de detalhe da Note faz uma consulta individual da referência e pode oferecer o link mesmo quando a entidade não está entre as primeiras 100 opções.
 - A rota `/notes/:noteId` apresenta leitura contextual da anotação e só oferece links para Service/Task quando a API permite consultar a entidade referenciada; em Notes referenciadas a Task, o Service pai aparece apenas quando também está autorizado.
 - Nenhuma funcionalidade de pastas, tags, anexos, notificações ou lembretes foi adicionada.
 - Pendente: executar build/lint no ambiente local e validar visualmente em desktop/mobile.

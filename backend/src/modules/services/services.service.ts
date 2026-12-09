@@ -85,8 +85,8 @@ export const servicesService = {
     serviceId: string,
     input: UpdateServiceInput,
   ) {
-    ensureAdmin(actor);
-    await findServiceOrFail(serviceId);
+    const service = await findServiceOrFail(serviceId);
+    ensureServiceOwner(actor, service.ownerId);
 
     const updatedService = await servicesRepository.update(serviceId, input);
 
@@ -96,8 +96,8 @@ export const servicesService = {
   },
 
   async deleteService(actor: AuthenticatedUser, serviceId: string) {
-    ensureAdmin(actor);
-    await findServiceOrFail(serviceId);
+    const service = await findServiceOrFail(serviceId);
+    ensureServiceOwner(actor, service.ownerId);
 
     const deletedService = await servicesRepository.delete(serviceId);
 

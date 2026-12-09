@@ -43,6 +43,7 @@ export function TasksPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const tasksQuery = useTasks(filters);
+  const deleteMutation = useDeleteTask();
   const ownedServicesQuery = useServices({ ownerId: user?.id, page: 1, limit: 100 });
   const visibleServicesQuery = useServices({ page: 1, limit: 100 });
   const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);

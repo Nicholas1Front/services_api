@@ -64,9 +64,10 @@ export function TaskFormDialog({ open, onOpenChange, task = null, services, user
         if (canAssign && assignedToId !== (task.assignedToId ?? "")) input.assignedToId = assignedToId || null;
         if (Object.keys(input).length) await updateMutation.mutateAsync({ taskId: task.id, input });
         const nextDate = deliveryDate ? new Date(`${deliveryDate}T12:00:00`).toISOString() : null;
-        const oldDate = task.deliveryDate ? new Date(task.deliveryDate).toISOString() : null;
-        if (isCreator && nextDate !== oldDate) await deliveryMutation.mutateAsync({ taskId: task.id, input: { deliveryDate: nextDate } });
-        if (!Object.keys(input).length && (!isCreator || nextDate === oldDate)) { setError("Nenhuma alteração foi identificada."); return; }
+        const oldDate = task.deliveryDate ? task.deliveryDate.slice(0, 10) : "";
+        const hasDeliveryDateChanged = isCreator && deliveryDate !== oldDate;
+        if (hasDeliveryDateChanged) await deliveryMutation.mutateAsync({ taskId: task.id, input: { deliveryDate: nextDate } });
+        if (!Object.keys(input).length && !hasDeliveryDateChanged) { setError("Nenhuma alteração foi identificada."); return; }
         onSaved("Tarefa atualizada.");
       } else {
         if (!selectedService || !availableRoles.length || !roles.length) {

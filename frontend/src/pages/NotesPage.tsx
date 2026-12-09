@@ -31,6 +31,7 @@ export function NotesPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const notesQuery = useNotes(filters);
+  const deleteMutation = useDeleteNote();
   const servicesQuery = useServices({ page: 1, limit: 100 });
   const tasksQuery = useTasks({ page: 1, limit: 100 });
   const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);

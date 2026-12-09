@@ -5,10 +5,10 @@
   "description": "Services API backend",
   "scripts": {
     "dev": "npm run prisma:generate && tsx watch src/server.ts",
-    "build": "npm run prisma:generate && tsc",
+    "build": "npm run prisma:generate && tsc && node -e \"console.log('\\n✓ Build do backend concluída: Prisma Client gerado e TypeScript compilado sem erros.')\"",
     "start": "node dist/server.js",
-    "typecheck": "npm run prisma:generate && tsc --noEmit",
-    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "typecheck": "npm run prisma:generate && tsc --noEmit && node -e \"console.log('\\n✓ TypeScript: nenhum erro de tipagem encontrado no backend.')\"",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand && node -e \"console.log('\\n✓ Testes automatizados: Jest finalizado sem falhas.')\"",
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",

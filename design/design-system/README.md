@@ -37,3 +37,18 @@ Os padrões compartilhados serão registrados aqui conforme forem aprovados, inc
 - Skeletons, estados vazios e mensagens de erro.
 
 Não documentar componentes apenas por antecipação. Adicionar decisões quando houver uma proposta validada e necessidade real de reutilização.
+
+
+## Refinamento visual em andamento
+
+A etapa atual está detalhada em `docs/frontend_visual_refinement.md`. As decisões compartilhadas para esta etapa são:
+
+- Manter Dark Technical e tema escuro fixo.
+- Melhorar distinção entre fundo, superfícies, áreas agrupadas e conteúdo interativo com tokens semânticos.
+- Reservar cor primária para ação/foco/seleção; estados semânticos devem continuar distinguíveis também por texto ou ícone.
+- Usar divisores e espaçamento para estruturar listas e formulários antes de recorrer a novos cards.
+- Aplicar microinterações discretas somente a controles e mudanças reais de estado.
+- Respeitar `prefers-reduced-motion`, foco visível, teclado e responsividade.
+- Manter inputs coerentes com o tipo de dado e com os limites dos contratos backend.
+
+Os valores concretos dos tokens serão revisados no CSS global e registrados aqui após a inspeção da implementação. Não criar valores paralelos diretamente nos componentes.

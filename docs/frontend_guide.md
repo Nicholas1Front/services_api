@@ -774,3 +774,35 @@ A referência resumida de usuário usada nos relacionamentos foi adicionada em `
 - Listagens operacionais usam tabelas/linhas e paginação retornada pela API. A seleção de uma linha abre a rota de detalhes correspondente; busca e filtros são aplicados explicitamente.
 - Controles são exibidos conforme as regras do domínio, mas a API continua sendo a fonte de verdade para autorização.
 - A listagem de usuários é ADMIN-only no backend. Não executar consultas de usuários para perfis comuns; use useUsers(filters, enabled) com enabled=false nesses casos. Se um fluxo não tiver um endpoint autorizado para selecionar usuários, não inventar opções locais.
+
+
+
+## 15. Navegação contextual entre Services, Tasks e Notes
+
+As páginas de detalhe devem permitir navegar pelos registros relacionados sem transformar essa navegação em uma forma alternativa de conceder acesso.
+
+### Relações e conteúdo esperado
+
+- **Service detail:** apresentar as tasks pertencentes ao serviço e as notes cuja referência aponta para esse serviço. Para o proprietário do serviço — inclusive quando ele for ADMIN e tiver criado o registro — essa área oferece uma visão agregada do trabalho associado.
+- **Task detail:** apresentar o serviço ao qual a task pertence e as notes cuja referência aponta para a task. O serviço deve abrir sua página de detalhe somente quando o usuário tiver acesso a ele.
+- **Note detail/leitura:** apresentar a entidade referenciada (usuário, serviço ou task) como contexto navegável quando existir rota de destino e o usuário tiver autorização. Para referências a service ou task, mostrar também o contexto pai/filho que já esteja disponível e autorizado; não criar relações novas no frontend.
+- **Dashboard:** cards ou linhas que representam um registro específico podem abrir seu detalhe. Indicadores agregados, contadores e gráficos não devem parecer clicáveis quando não tiverem um destino individual coerente.
+
+### Autorização e filtragem
+
+- A API continua sendo a fonte de verdade. A existência de um relacionamento não concede acesso ao registro relacionado.
+- Cada lista agregada deve usar endpoints/queries que já apliquem as regras de visibilidade do respectivo módulo. Se o contrato atual não permitir filtrar com segurança, não buscar dados amplos para filtrar no navegador: documentar a lacuna e avaliar um endpoint específico no backend.
+- Usuários comuns só podem ver tasks quando as regras de visibilidade da task e do serviço forem satisfeitas, além das exceções existentes para criador/responsável.
+- ADMIN tem a visibilidade ampla prevista nas regras atuais, mas isso não concede automaticamente permissão para editar ou excluir registros.
+- Notes continuam privadas por autor para usuários comuns; ADMIN pode consultar todas, mas somente o autor pode editar ou excluir uma note.
+- Ser proprietário/criador de um service concede somente os poderes já definidos para o service. Não amplia automaticamente as permissões de edição das tasks ou notes associadas.
+- Em caso de 403/404, exibir estado neutro de indisponibilidade/acesso negado, sem revelar dados ou confirmar a existência de registros não visíveis.
+- Não renderizar links para registros que a API não retornou ou que não tenham destino implementado. A API deve validar novamente toda operação.
+
+### Apresentação
+
+- Usar seções compactas de “Tasks relacionadas”, “Notes relacionadas” e “Service relacionado”, com contagem quando ela vier de uma resposta confiável.
+- Cada item deve mostrar informação suficiente para identificar o registro e abrir seu detalhe; manter listas operacionais, sem grades decorativas.
+- Estados loading, vazio e erro são independentes por seção. Uma falha ao carregar notes não deve esconder o detalhe principal ou a lista de tasks.
+- Links e linhas clicáveis devem ter foco visível, suporte a teclado e áreas de interação claras. Menus e botões internos não devem disparar a navegação do item pai.
+- Navegação de retorno deve preservar um breadcrumb/contexto claro, sem depender do histórico do navegador para ser compreensível.

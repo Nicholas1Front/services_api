@@ -853,7 +853,7 @@ Esta seção separa **consultar** de **alterar**. Role ADMIN concede consulta gl
 
 ### Agregações e navegação
 - Service detail: buscar Tasks por serviceId e Notes por entityTable=services + entityId=serviceId. ADMIN vê todas as Tasks e Notes correspondentes; usuário comum recebe somente Tasks autorizadas pelo filtro do backend e as próprias Notes correspondentes.
-- Task detail: linkar o Service pai e buscar Notes por entityTable=tasks + entityId=taskId. A Task visível não concede acesso ao Service ou às Notes; cada consulta continua sujeita à regra própria.
+- Task detail: linkar o Service pai e buscar Notes por entityTable=tasks + entityId=taskId. A Task visível não concede acesso ao Service ou às Notes; cada consulta continua sujeita à regra própria. Quando o usuário não puder consultar o Service, não exibir seu título nem oferecer link; usar um estado neutro. A mesma cautela vale para a listagem de Tasks. No Dashboard, usar rótulo genérico para o Service relacionado porque o DTO agregado não traz dados suficientes para validar sua visibilidade.
 - Note: navegar para a entidade de referência quando houver rota e o usuário puder consultá-la. Não expandir automaticamente todas as relações dentro da Note.
 - Dashboard: links somente em itens que representem um registro individual e cujo destino seja uma rota de detalhe existente.
 - Falha/403/404 em uma seção relacionada não deve ocultar as demais nem revelar se um registro inacessível existe.

@@ -22,7 +22,7 @@ Este documento será a referência para decisões visuais compartilhadas entre a
 
 A implementação técnica dos tokens permanece em `frontend/src/styles/globals.css`. Este documento registra as decisões de design e não deve criar uma segunda fonte de valores conflitante.
 
-Os valores concretos de cores, tipografia, espaçamento, raios e elevação serão revisados e documentados após a exploração visual no MagicPath. Até essa aprovação, usar os tokens já existentes no frontend e evitar inventar uma nova paleta diretamente nos componentes.
+Os valores concretos de cores, tipografia, espaçamento e raios são definidos em `frontend/src/styles/globals.css`. A paleta escura foi refinada nesta etapa, mantendo os tokens semânticos como única fonte de verdade.
 
 ## Componentes
 
@@ -52,3 +52,30 @@ A etapa atual está detalhada em `docs/frontend_visual_refinement.md`. As decis�
 - Manter inputs coerentes com o tipo de dado e com os limites dos contratos backend.
 
 Os valores concretos dos tokens serão revisados no CSS global e registrados aqui após a inspeção da implementação. Não criar valores paralelos diretamente nos componentes.
+
+
+### Tokens escuros atuais
+
+Valores OKLCH de referência do tema fixo:
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--background` | `oklch(0.145 0.014 255)` | Fundo geral |
+| `--card` | `oklch(0.195 0.016 255)` | Superfícies de conteúdo |
+| `--popover` | `oklch(0.205 0.016 255)` | Menus e dialogs |
+| `--sidebar` | `oklch(0.175 0.015 255)` | Navegação lateral |
+| `--primary` | `oklch(0.72 0.16 255)` | Ação principal, foco e seleção |
+| `--muted-foreground` | `oklch(0.74 0.014 255)` | Texto secundário |
+| `--accent` | `oklch(0.285 0.04 255)` | Hover e seleção de superfície |
+| `--border` | `oklch(1 0 0 / 12%)` | Divisores e contornos |
+| `--input` | `oklch(1 0 0 / 17%)` | Contorno de campos |
+
+Os valores devem continuar centralizados no CSS global. Ajustes futuros devem considerar contraste real e revisão em telas desktop/mobile.
+
+### Microinterações
+
+- Controles interativos compartilham transições de 160 ms com curva suave.
+- O estado active de botões/links apresenta deslocamento mínimo, sem bounce.
+- Seleção de texto usa a cor primária com transparência.
+- A regra global de `prefers-reduced-motion` reduz animações e transições não essenciais.
+- Transições não devem atrasar ações ou navegação.

@@ -10,7 +10,7 @@ import { useAuth } from "@/modules/auth/hooks/useAuth";
 
 import { useServices } from "@/modules/services/hooks/use-services";
 import { useUsers } from "@/modules/users/hooks/use-users";
-import type { Task, TaskFilters, TaskStatus } from "@/modules/tasks/types/task.types";
+import type { TaskFilters, TaskStatus } from "@/modules/tasks/types/task.types";
 
 const statuses: { value: TaskStatus | ""; label: string }[] = [
   { value: "", label: "Todos os status" }, { value: "PENDING", label: "Pendente" },
@@ -62,7 +62,7 @@ export function TasksPage() {
   const last = pagination ? Math.min(pagination.page * pagination.limit, pagination.total) : 0;
 
   return <WorkspaceLayout title="Tasks">
-    <section className="flex flex-col gap-4 border-b border-border pb-7 sm:flex-row sm:items-end sm:justify-between"><div className="max-w-2xl space-y-2"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Execução</p><h1 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">Tasks</h1><p className="text-sm leading-6 text-muted-foreground">Acompanhe tarefas e atualize o trabalho conforme sua relação com cada serviço.</p></div><Button onClick={() => setFormOpen(true) disabled={!canCreate}><Plus className="size-4" />New task</Button></section>
+    <section className="flex flex-col gap-4 border-b border-border pb-7 sm:flex-row sm:items-end sm:justify-between"><div className="max-w-2xl space-y-2"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Execução</p><h1 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">Tasks</h1><p className="text-sm leading-6 text-muted-foreground">Acompanhe tarefas e atualize o trabalho conforme sua relação com cada serviço.</p></div><Button onClick={() => setFormOpen(true)} disabled={!canCreate}><Plus className="size-4" />New task</Button></section>
     {!ownedServicesQuery.isPending && !canCreate && <p className="rounded-lg border border-border bg-muted/20 px-4 py-3 text-sm text-muted-foreground">A criação de tarefas está disponível somente para proprietários de serviços. Nenhum serviço de sua propriedade foi encontrado.</p>}
     {(message || error) && <div role={error ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border px-4 py-3 text-sm ${error ? "border-destructive/25 bg-destructive/5 text-destructive" : "border-success/25 bg-success/5 text-success"}`}><AlertCircle className="mt-0.5 size-4 shrink-0" /><p className="flex-1">{error ?? message}</p><button onClick={() => { setError(null); setMessage(null); }} aria-label="Dispensar mensagem"><X className="size-4" /></button></div>}
     <section className="overflow-hidden rounded-xl border border-border bg-card">

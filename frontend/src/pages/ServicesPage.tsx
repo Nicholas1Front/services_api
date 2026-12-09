@@ -6,9 +6,11 @@ import { ApiError } from "@/api/api.error";
 import { Button } from "@/components/ui/button";
 import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
 import { ServiceFormDialog } from "@/modules/services/components/ServiceFormDialog";
+import { useServices } from "@/modules/services/hooks/use-services";
 import { useAuth } from "@/modules/auth/hooks/useAuth";
 
 import { useUsers } from "@/modules/users/hooks/use-users";
+import type { ServiceFilters, ServiceStatus } from "@/modules/services/types/service.types";
 
 import type { UserRole } from "@/modules/auth/types/auth.types";
 
@@ -39,6 +41,8 @@ export function ServicesPage() {
   const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);
   const services = servicesQuery.data?.services ?? [];
   const pagination = servicesQuery.data?.pagination;
+
+  function openCreate() { setFormOpen(true); setMessage(null); setError(null); }
 
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -76,6 +80,5 @@ export function ServicesPage() {
     <footer className="flex items-center gap-2 border-t border-border pt-5 text-xs text-muted-foreground"><ShieldCheck className="size-3.5 text-success" />A API determina quais serviços estão disponíveis para cada usuário.</footer>
 
     <ServiceFormDialog open={formOpen} onOpenChange={setFormOpen} onSaved={setMessage} />
-    <ServiceVisibilityDialog key={selected?.id ?? "no-service"} service={selected} open={visibilityOpen} onOpenChange={setVisibilityOpen} onSaved={updated => { setSelected(updated); setMessage("Visibilidade atualizada."); }} />
   </WorkspaceLayout>;
 }

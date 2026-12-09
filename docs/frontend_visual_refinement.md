@@ -115,3 +115,35 @@ Cada commit deve:
 - Alterar contratos ou regras de negócio apenas para facilitar a UI.
 - Considerar validação frontend como substituta da validação backend.
 - Introduzir tema claro, preferência de tema ou mudança na identidade aprovada.
+
+
+## 8. Progresso da implementação
+
+### Entregas realizadas
+
+- [x] Documento de escopo criado antes das alterações visuais.
+- [x] Guia do frontend e Design System vinculados a este plano.
+- [x] Tokens do tema escuro refinados no CSS global para aumentar a separação entre fundo, cards, popovers e sidebar, além de reforçar bordas, inputs e texto secundário.
+- [x] Transições globais discretas para controles interativos e animação curta de entrada do conteúdo principal.
+- [x] Dialogs com transições de abertura/fechamento; drawers mobile com entrada suave nas telas que possuem navegação própria.
+- [x] Campos com estados globais consistentes de hover, foco, disabled e aria-invalid.
+- [x] Campos de senha de usuário/perfil alinhados ao mínimo de 8 caracteres e limite de 72 bytes do backend, mantendo validação de bytes com `TextEncoder`.
+- [x] Select de serviço e checkboxes de papéis da Task bloqueados durante o envio para evitar alteração visual do formulário enquanto a mutation está em andamento.
+
+### Resultado da primeira auditoria de inputs
+
+- Email usa `type="email"`, `required` e normalização/validação compatível com o backend.
+- Nome de usuário tem limite de 100 caracteres.
+- Títulos de Service, Task e Note têm limite de 150 caracteres.
+- Descrição de Service tem limite de 2.000; descrição e observações de Task também respeitam 2.000.
+- Conteúdo de Note respeita 10.000 caracteres.
+- Campos de data usam o controle nativo `type="date"`; não foi encontrada regra de negócio que justifique impor uma data mínima/máxima adicional.
+- **Não existem campos numéricos de digitação nas telas/formulários atuais.** A paginação é controlada por botões e os parâmetros numéricos `page`/`limit` não são digitados pelo usuário. Portanto, não foi adicionado filtro numérico artificial a campos que não são numéricos.
+- As validações do backend permanecem obrigatórias; atributos HTML e verificações frontend são apenas a primeira camada de experiência.
+
+### Ainda pendente
+
+- Revisar mais profundamente os estados visuais e o espaçamento das páginas de listagem/detalhe.
+- Conferir formulários e estados de erro/empty/loading de cada módulo após a primeira rodada.
+- Fazer validação local de build, lint e testes; esta etapa não foi executada no ambiente do usuário.
+- Fazer inspeção visual em desktop e mobile no navegador.

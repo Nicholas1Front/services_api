@@ -9,6 +9,7 @@ import { TaskDetailPage } from "@/pages/TaskDetailPage";
 import { ServicesPage } from "@/pages/ServicesPage";
 import { TasksPage } from "@/pages/TasksPage";
 import { NotesPage } from "@/pages/NotesPage";
+import { NoteDetailPage } from "@/pages/NoteDetailPage";
 
 export function AppRouter() {
   return (
@@ -23,6 +24,7 @@ export function AppRouter() {
         <Route path="/tasks" element={<TasksPage />} />
         <Route path="/tasks/:taskId" element={<TaskDetailPage />} />
         <Route path="/notes" element={<NotesPage />} />
+        <Route path="/notes/:noteId" element={<NoteDetailPage />} />
       </Route>
       <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
         <Route path="/users" element={<UsersPage />} />

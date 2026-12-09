@@ -806,3 +806,30 @@ As páginas de detalhe devem permitir navegar pelos registros relacionados sem t
 - Estados loading, vazio e erro são independentes por seção. Uma falha ao carregar notes não deve esconder o detalhe principal ou a lista de tasks.
 - Links e linhas clicáveis devem ter foco visível, suporte a teclado e áreas de interação claras. Menus e botões internos não devem disparar a navegação do item pai.
 - Navegação de retorno deve preservar um breadcrumb/contexto claro, sem depender do histórico do navegador para ser compreensível.
+
+
+
+## 16. Animações e microinterações
+
+A implementação inicial deve usar CSS nativo e as classes/transições do Tailwind já instalado. Não adicionar Framer Motion, Motion ou outra biblioteca antes de existir uma necessidade concreta que CSS não cubra de forma simples.
+
+### Onde usar
+
+- Hover, focus-visible e active de botões, links, linhas e itens realmente interativos.
+- Abertura/fechamento de Dialogs e menus, com transições discretas.
+- Expansão/recolhimento de seções e conteúdo de Notes.
+- Feedback visual breve em estados de loading, sucesso e seleção, sem atrasar a resposta da ação.
+
+### Regras de movimento
+
+- Priorizar transições curtas e previsíveis, principalmente em `opacity` e `transform`.
+- Evitar animar propriedades que provoquem reflow contínuo, como dimensões e posicionamento, quando houver alternativa.
+- Não usar bounce, parallax, animação constante, entrada animada em cada linha ou efeitos puramente decorativos.
+- Não bloquear cliques, navegação, feedback, submissões ou exibição de conteúdo até a animação terminar.
+- Respeitar `prefers-reduced-motion`; movimento não essencial deve ser removido ou reduzido para usuários que configurarem essa preferência.
+- Manter foco visível, ordem de tabulação e acessibilidade durante abertura/fechamento de elementos.
+- Evitar dependência de JavaScript para transições simples de estado visual.
+
+### Quando considerar uma biblioteca
+
+Reavaliar somente se surgir uma necessidade real de transições coordenadas entre páginas/layouts, animações complexas com estados encadeados ou gestos que seriam difíceis de manter em CSS. Antes de instalar, comparar o benefício com o custo de bundle, manutenção e aprendizado. A biblioteca não deve ser adotada apenas para animar hover, modal ou expansão simples.

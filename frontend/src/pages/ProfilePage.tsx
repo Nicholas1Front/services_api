@@ -89,14 +89,14 @@ export function ProfilePage() {
       {isSidebarOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-30 bg-background/70 backdrop-blur-[2px] md:hidden"
+          className="fixed inset-0 z-30 animate-in fade-in-0 duration-150 bg-background/70 backdrop-blur-[2px] md:hidden"
           onClick={() => setIsSidebarOpen(false)}
           aria-label="Fechar menu de navegação"
         />
       )}
 
       <aside
-        className={`${isSidebarOpen ? "flex" : "hidden"} fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex`}
+        className={`${isSidebarOpen ? "flex animate-in slide-in-from-left duration-200" : "hidden"} fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex md:animate-none`}
       >
         <div className="flex h-16 items-center gap-3 border-b border-sidebar-border px-5">
           <div className="flex size-9 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">

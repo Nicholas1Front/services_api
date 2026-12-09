@@ -96,3 +96,18 @@ A lista mantém largura de leitura confortável. Em telas estreitas, metadados p
 ## Limite atual dos seletores
 
 O editor carrega até 100 serviços, tarefas e usuários por consulta, respeitando o limite máximo dos endpoints. Em bases maiores, referências posteriores podem não aparecer no seletor mesmo existindo. A listagem de anotações permanece paginada. Para eliminar essa limitação será necessário um seletor com busca/paginação remota usando os filtros já disponíveis.
+
+
+
+## Navegação contextual e referência
+
+A note mantém sua referência imutável, mas a leitura deve facilitar a navegação pelo contexto relacionado:
+
+- Exibir a entidade referenciada (usuário, serviço ou task) com link para a respectiva rota quando ela existir e o usuário tiver acesso.
+- Para referência a uma task, mostrar o service pai como contexto adicional somente se a task e o service forem retornados/autorizados.
+- Para referência a um service, não listar automaticamente todas as tasks e notes do serviço dentro de cada note; manter a note focada e oferecer o link para o detalhe do service, onde fica a visão agregada.
+- A regra de Notes não muda: usuários comuns consultam somente as próprias; ADMIN pode consultar todas; somente o autor pode editar/excluir, inclusive quando o leitor é ADMIN.
+- A referência não concede permissão sobre a entidade de destino. Tratar 403/404 com estado neutro e não revelar dados da entidade.
+- Se ainda não houver rota de detalhe de usuário, a referência a usuário permanece como metadado não clicável.
+
+A navegação deve ser clara e discreta, sem transformar o conteúdo da note em um grande conjunto de cards.

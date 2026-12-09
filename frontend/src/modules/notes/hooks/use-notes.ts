@@ -34,12 +34,12 @@ async function invalidateNoteData(
   ]);
 }
 
-export function useNotes(filters: NoteFilters = {}) {
+export function useNotes(filters: NoteFilters = {}, enabled = true) {
   return useQuery({
     queryKey: noteKeys.list(filters),
     queryFn: () => getNotes(filters),
+    enabled,
   });
-}
 
 export function useNote(noteId: string) {
   return useQuery({

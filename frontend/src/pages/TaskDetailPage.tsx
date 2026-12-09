@@ -21,7 +21,7 @@ export function TaskDetailPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const query = useTask(taskId);
-  const notesQuery = useNotes({ entityTable: "tasks", entityId: taskId, page: 1, limit: 100 });
+  const notesQuery = useNotes({ entityTable: "tasks", entityId: taskId, page: 1, limit: 100 }, query.isSuccess);
   const removeMutation = useDeleteTask();
   const isAdmin = user?.role === "ADMIN";
   const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);

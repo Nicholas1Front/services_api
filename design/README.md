@@ -116,3 +116,26 @@ Direção: motion discreto e funcional, nunca decorativo. Preferir CSS/Tailwind 
 - Evitar animações repetitivas, parallax, bounce, efeitos de entrada em cada linha e transições longas.
 - Manter foco, leitura por tecnologia assistiva e interação por teclado durante transições.
 - Adotar biblioteca somente se surgir requisito concreto que CSS não resolva de forma simples (por exemplo, transições coordenadas complexas entre layouts).
+
+## Matriz de consulta, alteração e navegação agregada
+
+**ADMIN tem consulta global, não autorização global de escrita.** A interface deve separar claramente os dois conceitos.
+
+- ADMIN consulta todos os Services, Tasks e Notes.
+- Usuário comum consulta Services se for owner ou tiver role incluída na visibilidade.
+- Usuário comum consulta Tasks se for criador, responsável ou tiver role incluída tanto na Task quanto no Service pai.
+- Usuário comum consulta somente as próprias Notes; ADMIN consulta Notes de todos os autores.
+- Task: somente owner do Service cria. Criador e responsável editam campos gerais; somente criador altera responsável/data e exclui.
+- Note: qualquer autenticado pode criar referência a uma entidade existente; somente autor edita/exclui.
+
+**Divergência conhecida a resolver no backend:** a regra de produto esperada para Service é owner-only em edição/exclusão, mas a implementação atual de updateService e deleteService verifica apenas ADMIN. A gestão de visibilidade já verifica owner. Corrigir e testar a API antes do release se owner-only for confirmado.
+
+### Consultas das áreas agregadas
+- Service: Tasks por serviceId; Notes por referência services + entityId. ADMIN recebe todas as correspondências; usuário comum recebe somente resultados autorizados pela API (Tasks visíveis e Notes próprias).
+- Task: Service pai e Notes por referência tasks + entityId; cada destino/consulta mantém sua própria autorização.
+- Note: link para a referência quando houver rota e acesso, sem expandir todas as relações.
+- Dashboard: somente registros individuais com rota de detalhe devem ser clicáveis.
+
+Seção relacionada tem loading/empty/error independente. Não filtrar permissões no navegador, nem revelar registros por mensagens de erro.
+
+Motion: manter CSS/Tailwind, microinterações discretas e prefers-reduced-motion.

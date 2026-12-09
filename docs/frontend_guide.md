@@ -833,3 +833,33 @@ A implementação inicial deve usar CSS nativo e as classes/transições do Tail
 ### Quando considerar uma biblioteca
 
 Reavaliar somente se surgir uma necessidade real de transições coordenadas entre páginas/layouts, animações complexas com estados encadeados ou gestos que seriam difíceis de manter em CSS. Antes de instalar, comparar o benefício com o custo de bundle, manutenção e aprendizado. A biblioteca não deve ser adotada apenas para animar hover, modal ou expansão simples.
+
+
+## 17. Matriz consolidada de acesso e agregações (regra de referência)
+
+Esta seção separa **consultar** de **alterar**. Role ADMIN concede consulta global de Services, Tasks e Notes; não deve ser interpretada como permissão global de edição/exclusão.
+
+### Consulta
+- ADMIN consulta todos os Services, Tasks e Notes.
+- Usuário comum consulta Services quando é owner ou sua role está na visibilidade do Service.
+- Usuário comum consulta Tasks quando é criador, responsável ou quando sua role está simultaneamente na visibilidade da Task e do Service relacionado.
+- Usuário comum consulta somente Notes próprias. ADMIN consulta Notes de qualquer autor.
+- As regras são aplicadas pelo backend. A navegação agregada deve usar filtros existentes e deixar a API filtrar os resultados, nunca carregar dados amplos para filtrar no navegador.
+
+### Alteração e criação
+- Service: a regra de produto desejada é que somente o owner/creator possa editar, excluir e gerenciar visibilidade. **Atenção: o backend atual usa apenas ensureAdmin em updateService e deleteService, permitindo que qualquer ADMIN altere/exclua Services de outros ADMINs.** A gestão de visibilidade já verifica ownerId. Até corrigir o backend, o frontend não deve apresentar a regra desejada como se já estivesse garantida pela API.
+- Task: somente owner do Service pode criar (o backend define creatorId como service.ownerId). Criador e responsável podem editar campos gerais; somente criador pode alterar responsável, data de entrega ou excluir. A visibilidade da Task não pode ser editada depois da criação.
+- Note: qualquer usuário autenticado pode criar uma Note referenciando uma entidade existente. Somente o autor pode editar/excluir, inclusive quando o leitor é ADMIN. ADMIN consulta Notes de qualquer autor; demais usuários consultam somente as próprias.
+
+### Agregações e navegação
+- Service detail: buscar Tasks por serviceId e Notes por entityTable=services + entityId=serviceId. ADMIN vê todas as Tasks e Notes correspondentes; usuário comum recebe somente Tasks autorizadas pelo filtro do backend e as próprias Notes correspondentes.
+- Task detail: linkar o Service pai e buscar Notes por entityTable=tasks + entityId=taskId. A Task visível não concede acesso ao Service ou às Notes; cada consulta continua sujeita à regra própria.
+- Note: navegar para a entidade de referência quando houver rota e o usuário puder consultá-la. Não expandir automaticamente todas as relações dentro da Note.
+- Dashboard: links somente em itens que representem um registro individual e cujo destino seja uma rota de detalhe existente.
+- Falha/403/404 em uma seção relacionada não deve ocultar as demais nem revelar se um registro inacessível existe.
+
+### Auditoria obrigatória antes do release
+1. Corrigir ou decidir explicitamente a divergência de updateService/deleteService: owner-only é a regra desejada; hoje a API permite qualquer ADMIN.
+2. Verificar se createNote deve validar que o autor tem acesso à entidade referenciada. Hoje o backend valida existência, mas não verifica a visibilidade do Service/Task/User de referência. A Note criada continua privada ao autor para usuários comuns.
+3. Testar combinações de ADMIN não proprietário, owner, criador, responsável, role autorizada e usuário sem acesso em consultas e mutations.
+4. Não considerar ocultar botões no frontend como controle de segurança. A API deve rejeitar operações não autorizadas.

@@ -33,11 +33,10 @@ export function ServiceDetailPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const service = query.data;
-  const isAdmin = user?.role === "ADMIN";
   const isOwner = service?.ownerId === user?.id;
 
   async function confirmDelete() {
-    if (!service || !isAdmin) return;
+    if (!service || !isOwner) return;
     try { await removeMutation.mutateAsync(service.id); navigate("/services", { replace: true }); }
     catch (cause) { setError(cause instanceof ApiError ? cause.message : "Não foi possível excluir o serviço."); }
   }
@@ -50,7 +49,7 @@ export function ServiceDetailPage() {
       : <>
         <header className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 space-y-3"><div className="flex flex-wrap items-center gap-2"><span className="text-xs text-muted-foreground">Services</span><span className="text-xs text-muted-foreground">/</span><span className="text-xs text-muted-foreground">Detalhes</span></div><h1 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{service.title}</h1><span className={`inline-flex rounded-md border px-2 py-1 text-xs ${statusStyles[service.status]}`}>{statusLabels[service.status]}</span></div>
-          <div className="flex flex-wrap gap-2">{isOwner && <Button variant="outline" onClick={() => setVisibilityOpen(true)}>Gerenciar visibilidade</Button>}{isAdmin && <><Button variant="outline" onClick={() => setFormOpen(true)}>Editar serviço</Button><Button variant="destructive" onClick={() => setDeleteOpen(true)}><Trash2 className="size-4" />Excluir</Button></>}</div>
+          <div className="flex flex-wrap gap-2">{isOwner && <Button variant="outline" onClick={() => setVisibilityOpen(true)}>Gerenciar visibilidade</Button>}{isOwner && <><Button variant="outline" onClick={() => setFormOpen(true)}>Editar serviço</Button><Button variant="destructive" onClick={() => setDeleteOpen(true)}><Trash2 className="size-4" />Excluir</Button></>}</div>
         </header>
         {message && <p role="status" className="rounded-lg border border-success/25 bg-success/5 px-4 py-3 text-sm text-success">{message}</p>}
         {error && <p role="alert" className="rounded-lg border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm text-destructive">{error}</p>}

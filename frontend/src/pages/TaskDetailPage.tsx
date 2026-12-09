@@ -8,6 +8,7 @@ import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
 import { TaskFormDialog } from "@/modules/tasks/components/TaskFormDialog";
 import { useAuth } from "@/modules/auth/hooks/useAuth";
 import { useDeleteTask, useTask } from "@/modules/tasks/hooks/use-tasks";
+import { useNotes } from "@/modules/notes/hooks/use-notes";
 import { useUsers } from "@/modules/users/hooks/use-users";
 import type { TaskStatus } from "@/modules/tasks/types/task.types";
 
@@ -20,6 +21,7 @@ export function TaskDetailPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const query = useTask(taskId);
+  const notesQuery = useNotes({ entityTable: "tasks", entityId: taskId, page: 1, limit: 100 });
   const removeMutation = useDeleteTask();
   const isAdmin = user?.role === "ADMIN";
   const usersQuery = useUsers({ page: 1, limit: 100 }, isAdmin);
@@ -31,6 +33,7 @@ export function TaskDetailPage() {
   const task = query.data;
   const isCreator = task?.creatorId === user?.id;
   const canEdit = Boolean(task && (isCreator || task.assignedToId === user?.id));
+  const canViewService = Boolean(task && (isAdmin || task.service.ownerId === user?.id || task.service.visibility.some(item => item.role === user?.role)));
 
   async function confirmDelete() {
     if (!task || !isCreator) return;
@@ -49,8 +52,18 @@ export function TaskDetailPage() {
         {error && <p role="alert" className="rounded-lg border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm text-destructive">{error}</p>}
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <section className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-6"><div className="space-y-2"><h2 className="text-sm font-semibold">Descrição</h2><p className="whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{task.description}</p></div>{task.observations && <div className="space-y-2 border-t border-border pt-5"><h2 className="text-sm font-semibold">Observações</h2><p className="whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{task.observations}</p></div>}</section>
-          <aside className="h-fit space-y-4 rounded-xl border border-border bg-card p-5"><h2 className="text-sm font-semibold">Informações da tarefa</h2><dl className="space-y-4"><div><dt className="text-xs text-muted-foreground">Serviço</dt><dd className="mt-1 text-sm font-medium">{task.service.title}</dd></div><div><dt className="text-xs text-muted-foreground">Criador</dt><dd className="mt-1 text-sm">{task.creator.name}</dd></div><div><dt className="text-xs text-muted-foreground">Responsável</dt><dd className="mt-1 text-sm">{task.assignedTo?.name ?? "Não atribuída"}</dd></div><div><dt className="text-xs text-muted-foreground">Data de entrega</dt><dd className="mt-1 text-sm">{dateLabel(task.deliveryDate)}</dd></div><div><dt className="text-xs text-muted-foreground">Criada em</dt><dd className="mt-1 text-sm">{dateLabel(task.createdAt)}</dd></div><div><dt className="text-xs text-muted-foreground">Atualizada em</dt><dd className="mt-1 text-sm">{dateLabel(task.updatedAt)}</dd></div></dl>{!canEdit && <p className="border-t border-border pt-3 text-xs leading-5 text-muted-foreground">Você pode visualizar esta tarefa, mas não é o criador nem o responsável. As permissões de edição são restritas a esses dois papéis.</p>}</aside>
+          <aside className="h-fit space-y-4 rounded-xl border border-border bg-card p-5"><h2 className="text-sm font-semibold">Informações da tarefa</h2><dl className="space-y-4"><div><dt className="text-xs text-muted-foreground">Serviço</dt><dd className="mt-1 text-sm font-medium">{canViewService ? <Link to={"/services/" + task.service.id} className="text-primary underline-offset-4 hover:underline">{task.service.title}</Link> : <span>{task.service.title}</span>}</dd></div><div><dt className="text-xs text-muted-foreground">Criador</dt><dd className="mt-1 text-sm">{task.creator.name}</dd></div><div><dt className="text-xs text-muted-foreground">Responsável</dt><dd className="mt-1 text-sm">{task.assignedTo?.name ?? "Não atribuída"}</dd></div><div><dt className="text-xs text-muted-foreground">Data de entrega</dt><dd className="mt-1 text-sm">{dateLabel(task.deliveryDate)}</dd></div><div><dt className="text-xs text-muted-foreground">Criada em</dt><dd className="mt-1 text-sm">{dateLabel(task.createdAt)}</dd></div><div><dt className="text-xs text-muted-foreground">Atualizada em</dt><dd className="mt-1 text-sm">{dateLabel(task.updatedAt)}</dd></div></dl>{!canEdit && <p className="border-t border-border pt-3 text-xs leading-5 text-muted-foreground">Você pode visualizar esta tarefa, mas não é o criador nem o responsável. As permissões de edição são restritas a esses dois papéis.</p>}</aside>
         </div>
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-base font-semibold">Anotações relacionadas</h2><p className="mt-1 text-xs text-muted-foreground">Notas vinculadas a esta tarefa. Somente o autor pode editá-las ou excluí-las.</p></div><span className="text-xs tabular-nums text-muted-foreground">{notesQuery.data?.pagination.total ?? 0} anotações</span></div>
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            {notesQuery.isPending ? <div className="space-y-3 p-5" role="status" aria-label="Carregando anotações"><div className="h-4 w-1/3 animate-pulse rounded bg-muted" /><div className="h-4 w-2/3 animate-pulse rounded bg-muted" /></div>
+            : notesQuery.isError ? <div className="p-5 text-sm text-destructive">Não foi possível carregar as anotações relacionadas. <button type="button" className="underline underline-offset-4" onClick={() => void notesQuery.refetch()}>Tentar novamente</button></div>
+            : !notesQuery.data?.notes.length ? <p className="p-5 text-sm text-muted-foreground">Nenhuma anotação relacionada disponível para sua conta.</p>
+            : <ul className="divide-y divide-border">{notesQuery.data.notes.map(note => <li key={note.id} className="px-4 py-3.5"><p className="text-sm font-medium">{note.title}</p><p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">{note.content}</p><p className="mt-2 text-xs text-muted-foreground">Por {note.user.name} · Atualizada em {dateLabel(note.updatedAt)}</p></li>)}</ul>}
+            {notesQuery.data && notesQuery.data.pagination.total > notesQuery.data.notes.length && <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">Exibindo as primeiras {notesQuery.data.notes.length} anotações de {notesQuery.data.pagination.total}.</p>}
+          </div>
+        </section>
         <TaskFormDialog key={`edit-${task.id}-${formOpen}`} open={formOpen} onOpenChange={setFormOpen} task={task} services={[]} users={users} onSaved={setMessage} />
         <ConfirmDialog open={deleteOpen} onOpenChange={setDeleteOpen} title="Excluir tarefa" description={<>Excluir <strong>{task.title}</strong>? Esta ação não pode ser desfeita.</>} confirmLabel="Excluir tarefa" isPending={removeMutation.isPending} onConfirm={() => void confirmDelete()} />
       </>}

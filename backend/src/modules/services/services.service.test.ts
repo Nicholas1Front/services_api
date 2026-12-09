@@ -26,7 +26,7 @@ jest.unstable_mockModule("../dashboard/dashboard.cache.js", () => ({
 const { servicesService } = await import("./services.service.js");
 
 const service: ServiceRecord = { id: "service-1", ownerId: "owner-1" };
-const adminOwner = { id: "owner-1", name: "Owner", email: "owner@example.com", role: "ADMIN" as const };
+const serviceOwner = { id: "owner-1", name: "Owner", email: "owner@example.com", role: "DEVELOPER" as const };
 const adminOther = { id: "admin-2", name: "Admin", email: "admin@example.com", role: "ADMIN" as const };
 
 describe("servicesService ownership permissions", () => {
@@ -47,7 +47,7 @@ describe("servicesService ownership permissions", () => {
     expect(update).not.toHaveBeenCalled();
 
     await expect(
-      servicesService.updateService(adminOwner, service.id, { title: "Changed" }),
+      servicesService.updateService(serviceOwner, service.id, { title: "Changed" }),
     ).resolves.toEqual(service);
 
     expect(update).toHaveBeenCalledWith(service.id, { title: "Changed" });
@@ -61,7 +61,7 @@ describe("servicesService ownership permissions", () => {
     expect(remove).not.toHaveBeenCalled();
 
     await expect(
-      servicesService.deleteService(adminOwner, service.id),
+      servicesService.deleteService(serviceOwner, service.id),
     ).resolves.toEqual({ id: service.id });
 
     expect(remove).toHaveBeenCalledWith(service.id);

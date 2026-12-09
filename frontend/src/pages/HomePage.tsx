@@ -151,7 +151,7 @@ function TaskRow({ task }: { task: DashboardTask }) {
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{task.title}</p>
           <p className="mt-1 truncate text-xs text-muted-foreground">
-            Serviço: {task.service.title}
+            Serviço relacionado
           </p>
         </div>
         <StatusBadge status={task.status} />

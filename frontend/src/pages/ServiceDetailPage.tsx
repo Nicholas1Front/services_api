@@ -24,8 +24,8 @@ export function ServiceDetailPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const query = useService(serviceId);
-  const tasksQuery = useTasks({ serviceId, page: 1, limit: 100 });
-  const notesQuery = useNotes({ entityTable: "services", entityId: serviceId, page: 1, limit: 100 });
+  const tasksQuery = useTasks({ serviceId, page: 1, limit: 100 }, query.isSuccess);
+  const notesQuery = useNotes({ entityTable: "services", entityId: serviceId, page: 1, limit: 100 }, query.isSuccess);
   const removeMutation = useDeleteService();
   const [formOpen, setFormOpen] = useState(false);
   const [visibilityOpen, setVisibilityOpen] = useState(false);

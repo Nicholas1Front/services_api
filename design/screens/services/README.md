@@ -104,3 +104,18 @@ Em telas estreitas, converter a tabela em linhas empilhadas com título primeiro
 ## Limite atual dos seletores
 
 Os filtros e formulários que precisam listar proprietários, serviços ou tarefas carregam até 100 opções por consulta, respeitando o limite máximo do endpoint. Em workspaces com mais de 100 registros, algumas opções podem não aparecer nesses seletores, mesmo existindo no backend. A listagem principal continua paginada normalmente. Uma evolução futura deve usar seletores com busca/paginação remota, sem alterar as permissões.
+
+
+
+## Navegação contextual e conteúdo relacionado
+
+O detalhe do serviço deve funcionar como ponto de acompanhamento do trabalho associado. Além dos dados e permissões já descritos, incluir:
+
+- **Tasks relacionadas:** listar somente tarefas que a API permitir que o usuário consulte, com título, status e responsável/data quando disponíveis. Cada item abre o detalhe da task.
+- **Notes relacionadas:** listar somente notes retornadas pela API para referência ao serviço. Cada item abre a leitura/detalhe da note quando disponível.
+- O proprietário do serviço, inclusive o ADMIN que o criou, terá o contexto agregado previsto para o serviço. Isso não transforma propriedade em permissão para editar/excluir tasks ou notes de terceiros.
+- ADMIN pode consultar conforme as regras de visibilidade existentes, mas as ações de edição/exclusão continuam obedecendo às regras específicas de cada módulo.
+- Cada seção tem loading, empty e error próprios; falha em uma seção não bloqueia o restante do detalhe.
+- Se os filtros/contratos atuais não forem suficientes para carregar essas relações com segurança, não buscar todos os registros e filtrar no frontend. Avaliar o contrato do backend antes da implementação.
+
+A task vinculada deve abrir sua própria rota, e a referência de note ao serviço deve apontar para o detalhe do serviço quando o usuário tiver acesso.

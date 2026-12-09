@@ -128,7 +128,7 @@ function EmptyState({ children }: { children: string }) {
 
 function ServiceRow({ service }: { service: DashboardService }) {
   return (
-    <li className="px-4 py-3.5">
+    <li><Link to={"/services/" + service.id} className="block px-4 py-3.5 outline-none transition-colors hover:bg-muted/30 focus-visible:bg-muted/30 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{service.title}</p>
@@ -140,13 +140,13 @@ function ServiceRow({ service }: { service: DashboardService }) {
         </div>
         <StatusBadge status={service.status} />
       </div>
-    </li>
+    </Link></li>
   );
 }
 
 function TaskRow({ task }: { task: DashboardTask }) {
   return (
-    <li className="px-4 py-3.5">
+    <li><Link to={"/tasks/" + task.id} className="block px-4 py-3.5 outline-none transition-colors hover:bg-muted/30 focus-visible:bg-muted/30 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{task.title}</p>
@@ -164,13 +164,13 @@ function TaskRow({ task }: { task: DashboardTask }) {
         </span>
         {task.deliveryDate && <span>Entrega: {formatDate(task.deliveryDate)}</span>}
       </div>
-    </li>
+    </Link></li>
   );
 }
 
 function NoteRow({ note }: { note: DashboardNote }) {
   return (
-    <li className="px-4 py-3.5">
+    <li><Link to={"/notes/" + note.id} className="block px-4 py-3.5 outline-none transition-colors hover:bg-muted/30 focus-visible:bg-muted/30 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
       <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between">
         <p className="min-w-0 text-sm font-medium">{note.title}</p>
         <span className="shrink-0 text-xs text-muted-foreground">
@@ -183,7 +183,7 @@ function NoteRow({ note }: { note: DashboardNote }) {
       <p className="mt-2 text-xs text-muted-foreground">
         Referência: {noteEntityLabels[note.entityTable]}
       </p>
-    </li>
+    </Link></li>
   );
 }
 
